@@ -102,7 +102,12 @@
   .plan li{font-size:13px;color:var(--muted);margin:7px 0}
   .plan .pdesc{font-size:14px;color:var(--ink);font-weight:500;margin:2px 0}
   .plan .krw{font-size:13px;color:var(--mint);font-weight:600;margin-left:6px}
-  .plan-note{color:var(--muted);font-size:13px;margin-top:16px;text-align:center}
+  .plan-note{color:var(--purple-deep);font-size:14.5px;font-weight:600;margin-top:16px;text-align:left}
+  .plan.reco{position:relative;border:0;overflow:visible;transform:translateY(-6px);box-shadow:0 14px 40px rgba(139,111,209,.30)}
+  .plan.reco::before{content:'';position:absolute;inset:0;border-radius:18px;padding:2px;background:linear-gradient(180deg,var(--purple),var(--mint),var(--purple-deep),var(--mint),var(--purple));background-size:100% 300%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:recoShine 3.5s linear infinite;pointer-events:none}
+  @keyframes recoShine{0%{background-position:50% 0%}100%{background-position:50% 300%}}
+  .reco-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--purple),var(--mint));color:#fff;font-size:11px;font-weight:800;padding:5px 14px;border-radius:20px;white-space:nowrap;box-shadow:0 6px 16px rgba(139,111,209,.35);z-index:2}
+  @media (prefers-reduced-motion:reduce){.plan.reco::before{animation:none}}
   .two{grid-template-columns:1fr 1fr;align-items:start}
   .mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(90,70,140,.06)}
   .sub-h{font-family:var(--title);font-weight:700;margin-bottom:10px;font-size:16px}
@@ -119,6 +124,8 @@
   .mvp-cal .c.empty{background:transparent}
   .mvp-cal .c .dd{font-weight:700}
   .mvp-cal .c.win{background:#e4dbfa;color:var(--purple-deep)}
+  .mvp-cal .c.off{background:#fbe3e6;color:#c0485a}
+  .mvp-cal .c.none{background:#eceaf1;color:var(--muted)}
   .mvp-cal .c.today{outline:1px solid var(--mint)}
   .mvp-cal .c .nm{font-size:9px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -294,10 +301,10 @@
 
   <section class="sec reveal" id="records">
     <div class="label">Records</div><h2>기록</h2>
-    <p class="lead">그날의 1등과, 처음의 순간들.</p>
+    <p class="lead">그날의 MVP, 그리고 처음의 순간들.</p>
     <div class="grid two">
       <div class="mini" id="mvpCard">
-        <div class="sub-h">오늘의 MVP</div>
+        <div class="sub-h">오늘의 MVP🥄</div>
         <div class="mvp-cal" id="mvpCal"></div>
       </div>
       <div class="mini" id="firstSpoonCard">
@@ -444,7 +451,7 @@
     if (monthEnd > eow && (monthEnd - eow) < 7 * 86400000) cutoff = monthEnd;
     const startDow = new Date(y, m, 1).getDay();
     const dim = new Date(y, m + 1, 0).getDate();
-    const wd = ['일', '월', '화', '수', '목', '금', '토'];
+    const wd = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
     let html = wd.map((w, i) => `<div class="cal-head" style="color:${i === 0 ? '#d98aa0' : i === 6 ? '#8aa0e0' : 'var(--muted)'}">${w}</div>`).join('');
     for (let i = 0; i < startDow; i++) html += '<div class="cal-cell empty"></div>';
     for (let d = 1; d <= dim; d++) {
@@ -503,7 +510,9 @@
         const usd = Number(p.usd) || 0;
         const krw = krwPerUsd ? `<small class="krw">약 ${Math.round(usd * krwPerUsd).toLocaleString('ko-KR')}원</small>` : '';
         const benefits = (p.benefits || []).map(b => `<li>${esc(b)}</li>`).join('');
-        return `<div class="card plan"><div class="pad">
+        const reco = p.recommend ? ' reco' : '';
+        const badge = p.recommend ? '<span class="reco-badge">주인장 추천!</span>' : '';
+        return `<div class="card plan${reco}">${badge}<div class="pad">
           <span class="pn">${esc(p.pn)}</span><h3>${esc(p.title)}</h3>
           <div class="price">$${usd.toFixed(2)}<small> /월</small>${krw}</div>
           <div class="pdesc">${esc(p.desc)}</div>
@@ -535,9 +544,13 @@
     for (let i = 0; i < startDow; i++) html += '<div class="c empty"></div>';
     for (let d = 1; d <= dim; d++) {
       const e = entries[iso(d)];
-      const win = e && e.name;
-      const cls = 'c' + (win ? ' win' : '') + (d === today ? ' today' : '');
-      const nm = win ? `<span class="nm" title="${esc(e.name)}">${esc(e.name)}</span>` : '';
+      let cls = 'c' + (d === today ? ' today' : '');
+      let nm = '';
+      if (e) {
+        if (e.name) { cls += ' win'; nm = `<span class="nm" title="${esc(e.name)}">${esc(e.name)}</span>`; }
+        else if (e.status === 'off') { cls += ' off'; nm = '<span class="nm">휴방</span>'; }
+        else if (e.status === 'none') { cls += ' none'; nm = '<span class="nm">🙅🏻‍♀️</span>'; }
+      }
       html += `<div class="${cls}"><span class="dd">${d}</span>${nm}</div>`;
     }
     cal.innerHTML = html;
