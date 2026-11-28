@@ -171,6 +171,13 @@
   .dlc{background:linear-gradient(130deg,#efe9fb,#dff1ee);border:1px solid var(--line);border-radius:22px;padding:34px;margin-top:24px}
   .dlc h3{font-family:var(--title);font-size:26px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
   .dlc p{color:#5b5568;max-width:620px;margin-bottom:18px}
+  .loglist{margin-top:20px}
+  .loglist .lh{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+  .loglist a{display:flex;gap:12px;align-items:baseline;padding:10px 4px;border-bottom:1px dashed var(--line);color:inherit}
+  .loglist a:last-child{border-bottom:0}
+  .loglist .v{font-family:var(--mono);font-size:13px;color:var(--purple-deep);font-weight:700;white-space:nowrap}
+  .loglist .t{font-family:var(--title);font-size:15px}
+  .loglist a:hover .t{color:var(--purple)}
   .foot-link{display:inline-flex;gap:8px;color:var(--mint);font-family:var(--mono);font-size:13px;margin-top:10px}
   footer{max-width:1040px;margin:0 auto;padding:40px;color:var(--muted);font-size:13px;text-align:center}
   footer a{color:var(--purple);font-weight:700}
@@ -326,6 +333,7 @@
       <p id="logBody">플랜 2 낭독 캐스트의 '원문'이 되는 글이 여기 담겨요. 함께 들을 노래와 사진까지 실려 있어, 보면서 같이 들어도 좋은 확장판. 매달 한 통, 「서로」.</p>
       <a class="btn p" id="logLink" href="https://maily.so/seoyullog" target="_blank">서율로그 열기</a>
     </div>
+    <div class="loglist" id="logList"></div>
   </section>
 </main>
 
@@ -400,6 +408,19 @@
     const a = document.getElementById('logLink');
     const url = L.url || META.mailyUrl;
     if (a && url) a.href = url;
+  })();
+
+  // ===== 서율로그 지난 호 목록 (최근 소식) =====
+  (function renderLogList() {
+    const box = document.getElementById('logList');
+    if (!box) return;
+    const list = DATA.latest || [];
+    if (!list.length) { box.style.display = 'none'; return; }
+    const maily = META.mailyUrl || 'https://maily.so/seoyullog';
+    box.innerHTML = '<div class="lh">지난 호</div>' + list.slice(0, 6).map(it => {
+      const url = it.url || maily;
+      return `<a href="${esc(url)}" target="_blank" rel="noopener"><span class="v">${esc(it.vol)}</span><span class="t">${esc(it.title)}</span></a>`;
+    }).join('');
   })();
 
   // ===== 스케줄(당월 달력) =====
