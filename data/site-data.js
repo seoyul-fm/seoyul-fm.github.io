@@ -6,7 +6,7 @@ window.SEOYUL = {
     "heroAbout": "매일 밤 열한 시, 다정을 채울 라디오<br>여러분과 함께 그리는 여정을 이곳에 기록합니다 🫧",
     "spoonProfileUrl": "https://www.spooncast.net/kr/channel/5894715/tab/home",
     "subscribeUrl": "https://www.spooncast.net/kr/channel/5894715/tab/home?plan=0",
-    "mailyUrl": "https://maily.so/seoyullog",
+    "mailyUrl": "https://seoyul-fm.github.io/#log",
     "instagramUrl": "https://instagram.com/idledays.yl"
   },
   "schedule": {
@@ -229,7 +229,7 @@ window.SEOYUL = {
   ],
   "log": {
     "heading": "한 달을 건너온 마음을 글과 음악으로 기록합니다 🪶",
-    "body": "매달, 그냥 흘려보내기 아까운 마음 한 조각을 붙잡아 적어요.\n찰나를 기록한 사진과 함께 들을 노래까지. 플랜 2 낭독 캐스트의 '원문'이 되는 글이랍니다 =)",
+    "body": "매달, 그냥 흘려보내기 아까운 마음 한 조각을 붙잡아두어요. 찰나를 기록한 사진과 함께 들을 노래까지. \n플랜 2 낭독 캐스트의 '원문'이 되는 글이랍니다 =)",
     "url": "https://maily.so/seoyullog"
   },
   "latest": [
@@ -249,7 +249,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-11-28T06:44:56.918Z",
+  "updatedAt": "2026-11-28T06:51:52.375Z",
   "guide": {
     "body": "처음 오셨다면, 반가워요 🤍\n서율의 밤 열한 시입니다. 부담 없이 들러서 편하게 머물다 가면 되어요. \n조용히 듣기만 해도 좋고, 당신의 오늘 하루를 저와 함께 나누셔도 좋아요. \n사연이나 신청곡을 건네주면 더 반가울지도 =)\n\n[함께 지켜요]\n📢 욕설·도배·홍보·과도한 개인정보 질문은 안 돼요.\n📸 DJ 사진이나 방송 화면을 허락없이 캡처해 퍼가는 것도 금지예요.\n🤍 무엇보다, 서로 배려하며 즐겨주세요 =)"
   }
