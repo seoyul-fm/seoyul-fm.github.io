@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>서율 · bio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ef; --ink:#33303a; --muted:#8a8498;
+    --purple:#8b6fd1; --purple-soft:#efe9fb; --green:#6fae8e; --green-soft:#e6f2ea; --mint:#7fc9cf;
+    --line:#e9e4ee; --card:#fff;
+    --serif:'Gowun Batang',serif; --sans:'Noto Sans KR',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px}
+  .top{display:flex;align-items:center;height:64px}
+  .brand{font-family:var(--serif);font-weight:700;color:var(--purple);font-size:18px}
+  .lang{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:var(--muted);line-height:1.6;font-family:'Song Myung',serif;letter-spacing:.1em}
+  .lang b{color:var(--ink)}
+  .num{font-family:'Song Myung',serif;font-size:12px;letter-spacing:.3em;color:var(--purple);margin-top:30px}
+  h1{font-family:'Song Myung',serif;font-size:58px;letter-spacing:.08em;margin:22px 0 8px}
+  .read{font-family:'Song Myung',serif;color:var(--muted);letter-spacing:.3em;font-size:16px}
+  hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+  .tag{font-family:var(--serif);font-size:19px;color:#4f4a5c}
+  section{padding:10px 0 40px}
+  .issue{display:flex;gap:10px;padding:12px 4px;border-bottom:1px dashed var(--line);font-size:14px}
+  .issue .v{font-family:'Song Myung',serif;color:var(--purple);white-space:nowrap}
+  .issue .t{font-family:var(--serif)}
+  .btns{display:flex;gap:10px;margin-top:16px}
+  .btn{padding:11px 20px;border-radius:24px;font-size:13px;font-weight:700;text-decoration:none}
+  .btn.p{background:var(--purple);color:#fff}.btn.g{background:#fff;border:1px solid var(--green);color:var(--green)}
+  .doors{display:grid;gap:12px;margin-top:8px}
+  .door{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink)}
+  .door:hover{border-color:var(--purple)}
+  .door .emo{font-size:26px}
+  .door .t{font-family:var(--serif);font-size:18px}
+  .door .d{color:var(--muted);font-size:12px}
+  .door .ar{margin-left:auto;color:var(--purple);font-weight:700}
+  .door.dim{opacity:.6}
+  footer{padding:46px 0 60px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:30px}
+  footer a{color:var(--purple);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">서율</div>
+    <div class="lang"><b>KR</b><span>JP</span><span>ENG</span></div>
+  </div>
+
+  <section>
+    <div class="num">01 — INTRO</div>
+    <h1>서 율</h1>
+    <div class="read">S E O Y U L · セ ユ ル</div>
+    <hr>
+    <p class="tag">당신의 하루가 적정 온도로 저물기를.</p>
+  </section>
+
+  <section>
+    <div class="num">02 — 서율로그 🪶</div>
+    <p class="tag" style="font-size:15px;color:var(--muted);margin:8px 0 14px">매달 한 통, 「서로」 — 한 달을 건너온 마음을 글과 음악으로.</p>
+    <div id="latestList">
+    <div class="issue"><span class="v">Vol.013</span><span class="t">〈서율로그를 쉬어갑니다〉</span></div>
+    <div class="issue"><span class="v">Vol.012</span><span class="t">〈다른 세계가 부르는 소리〉</span></div>
+    <div class="issue"><span class="v">Vol.011</span><span class="t">〈한 줄쯤 늘어 있는〉</span></div>
+    </div>
+    <div class="btns">
+      <a class="btn p" href="https://maily.so/seoyullog" target="_blank">구독하기</a>
+      <a class="btn g" href="https://maily.so/seoyullog" target="_blank">전체 보기</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">03 — WHERE TO GO</div>
+    <div class="doors">
+      <a class="door" href="./spoon.html">
+        <span class="emo">🎙️</span>
+        <span><span class="t">스푼 라디오</span><br><span class="d">방송 식구들을 위한 공간 — 구독·MVP·신청곡·스케줄</span></span>
+        <span class="ar">열기 →</span>
+      </a>
+      <a class="door dim" href="#">
+        <span class="emo">🎛️</span>
+        <span><span class="t">컨트롤 대시보드</span><br><span class="d">비공개 · 운영용</span></span>
+        <span class="ar">🔒</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © 서율 &nbsp;·&nbsp; <a href="https://instagram.com/idledays.yl" target="_blank">📷 @idledays.yl</a>
+  </footer>
+</div>
+<script src="./data/site-data.js"></script>
+<script>
+  // 최근 소식(서율로그 Vol.)을 컨트롤 센터 데이터로 렌더. 없으면 기존 HTML 유지.
+  (function () {
+    var data = window.SEOYUL || {};
+    var list = (data.latest && data.latest.length) ? data.latest : null;
+    var box = document.getElementById('latestList');
+    if (!list || !box) return;
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    box.innerHTML = list.slice(0, 3).map(function (it) {
+      return '<div class="issue"><span class="v">' + esc(it.vol) + '</span><span class="t">' + esc(it.title) + '</span></div>';
+    }).join('');
+  })();
+</script>
+</body>
+</html>

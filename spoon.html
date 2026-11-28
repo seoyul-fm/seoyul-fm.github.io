@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>서율 · SPOON FM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5fb; --card:#ffffff; --card2:#f3f0fa;
+    --line:#e8e3f1; --ink:#322d3f; --muted:#8c86a0;
+    --purple:#8b6fd1; --purple-deep:#6f54bd; --green:#5fa87a; --mint:#3fb0ba;
+    --sans:'Noto Sans KR',sans-serif; --title:'Gowun Batang',serif; --hero:'Song Myung',serif; --mono:'Song Myung',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
+  body{font-family:var(--sans);color:var(--ink);line-height:1.65;background-color:#d6dbf1;
+    background-image:radial-gradient(680px 380px at 85% -8%,rgba(139,111,209,.10),transparent),
+                     radial-gradient(640px 440px at 6% 84%,rgba(63,176,186,.08),transparent),
+                     linear-gradient(180deg,#f7f7fe 0,#f7f7fe 60vh,#e6e8f7 116vh,#d6dbf1 210vh);
+    background-repeat:no-repeat}
+  a{color:inherit;text-decoration:none}
+
+  /* ===== 상단 바 (스크롤 숨김) ===== */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:transform .4s ease,background .3s,box-shadow .3s;background:transparent}
+  .nav.scrolled{background:rgba(247,245,251,.5);backdrop-filter:blur(10px)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:0 28px;height:62px;display:flex;align-items:center;gap:24px}
+  .brand{font-weight:800;font-size:19px;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px}
+  .brand b{color:var(--purple)}
+  .brand .freq{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mint)}
+  .links{margin-left:auto;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
+  .links::-webkit-scrollbar{display:none}
+  .links a{font-family:var(--sans);font-weight:500;font-size:14px;letter-spacing:0;color:var(--muted);white-space:nowrap;padding:6px 2px;position:relative;transition:color .25s}
+  .links a::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--mint));transform:scaleX(0);transform-origin:center;transition:transform .3s}
+  .links a:hover{color:var(--ink)}
+  .links a.active{color:var(--purple-deep);font-weight:700;text-shadow:0 0 14px rgba(139,111,209,.45)}
+  .links a.active::after{transform:scaleX(1)}
+  .nav-dial{height:2px;background:linear-gradient(90deg,transparent,var(--purple),var(--mint),transparent);opacity:0;transition:opacity .3s}
+  .nav.scrolled .nav-dial{opacity:.6}
+
+  main{max-width:1040px;margin:0 auto;padding:0 40px}
+  .sec{padding:96px 0}
+  .label{font-family:var(--mono);display:inline-block;font-size:16px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+    background:linear-gradient(90deg,var(--purple),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent;transition:filter .4s}
+  h2{font-family:var(--title);font-size:36px;font-weight:700;letter-spacing:-.01em;margin:10px 0 6px;transition:text-shadow .4s}
+  .lead{color:var(--muted);font-size:15px;max-width:620px}
+  .sec.active .label{filter:drop-shadow(0 0 10px rgba(110,120,220,.45))}
+  .sec.active h2{text-shadow:0 0 22px rgba(139,111,209,.28)}
+
+  /* 리빌 */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;min-height:86vh}
+  .hero .htext{position:relative;z-index:3}
+  .hero h1{font-family:var(--hero);font-size:72px;letter-spacing:.03em;line-height:1.05;margin:0 0 16px}
+  .hero .tag{font-size:19px;color:var(--ink);font-weight:500}
+  .hero .about{margin-top:20px;color:var(--muted);font-size:15px;line-height:1.95}
+  .hero .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{padding:13px 24px;border-radius:30px;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer}
+  .btn.p{background:linear-gradient(120deg,var(--purple),var(--mint));color:#fff}
+  .btn.pl{background:linear-gradient(120deg,#c6b5ec,#9ed8dd);color:#fff}
+  .btn.o{border-color:var(--line);color:var(--ink);background:#fff}
+  .portrait{width:112%;margin-right:-10%;height:min(560px,74vh);object-fit:cover;object-position:50% 38%;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);
+    mask-composite:intersect}
+  .fx{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .bfly{position:absolute;width:30px;height:30px;opacity:0;animation:drift 15s ease-in-out infinite}
+  .bfly img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 4px 7px rgba(90,70,160,.26));transform-origin:center;animation:flutter .6s ease-in-out infinite alternate}
+  .bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff,rgba(185,167,245,.5));filter:blur(.6px);opacity:.15;animation:tw 4.5s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.2)}}
+  @keyframes flutter{from{transform:scaleX(.8)}to{transform:scaleX(1.02)}}
+  @keyframes drift{0%{opacity:0;transform:translate(0,14px) rotate(-6deg)}18%{opacity:.85}52%{transform:translate(-28px,-26px) rotate(8deg)}86%{opacity:.6}100%{opacity:0;transform:translate(-54px,-6px) rotate(-3deg)}}
+  .scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;text-align:center}
+  .scroll .t{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--mint);display:block;margin-bottom:-2px;line-height:1}
+  .scroll .ch{display:inline-block;width:9px;height:9px;border-right:1.6px solid var(--purple);border-bottom:1.6px solid var(--purple);animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.45}50%{transform:rotate(45deg) translate(3px,3px);opacity:1}}
+
+  .grid{display:grid;gap:16px;margin-top:30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(90,70,140,.06)}
+  .img{height:150px;background:linear-gradient(140deg,#efe9fb,#dff1ee);display:flex;align-items:center;justify-content:center;font-size:40px}
+  .pad{padding:18px}
+  .cat{font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--mint);font-weight:700}
+  .ct-title{font-family:var(--title);font-size:21px;font-weight:700;margin:6px 0}
+  .desc{color:var(--muted);font-size:14px}
+  .badge{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;background:#efe9fb;color:var(--purple-deep)}
+  .badge.g{background:#e3f3ea;color:var(--green)}
+  .c4{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:repeat(3,1fr)}
+  .plan .pad{display:flex;flex-direction:column;gap:6px}
+  .plan .pn{font-family:var(--mono);font-size:12px;color:var(--purple)}
+  .plan h3{font-family:var(--title);font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .plan .price{font-size:30px;font-weight:800}.plan .price small{font-size:13px;color:var(--muted);font-weight:400}
+  .plan .sb{display:block;text-align:center;text-decoration:none;margin:8px 0;padding:12px;border-radius:12px;background:var(--purple);color:#fff;font-weight:800;border:0;cursor:pointer}
+  .plan .sb:hover{background:var(--purple-deep)}
+  .plan ul{list-style:none;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+  .plan li{font-size:13px;color:var(--muted);margin:7px 0}
+  .plan .pdesc{font-size:14px;color:var(--ink);font-weight:500;margin:2px 0}
+  .plan .krw{font-size:13px;color:var(--mint);font-weight:600;margin-left:6px}
+  .plan-note{color:var(--muted);font-size:13px;margin-top:16px;text-align:center}
+  .two{grid-template-columns:1fr 1fr;align-items:start}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(90,70,140,.06)}
+  .sub-h{font-family:var(--title);font-weight:700;margin-bottom:10px;font-size:16px}
+  .toggle{display:flex;gap:6px;margin-bottom:12px}
+  .toggle span{font-family:var(--sans);font-size:12px;padding:6px 12px;border-radius:16px;border:1px solid var(--line);color:var(--muted)}
+  .toggle .on{background:var(--purple);color:#fff;border-color:transparent}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+  .days .d{padding:8px 0;border-radius:8px;font-size:12px;background:var(--card2);color:var(--muted)}
+  .days .mvp{background:#e4dbfa;color:var(--purple-deep);font-weight:700}
+  .days .today{outline:1px solid var(--mint)}
+  .mvp-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .mvp-cal .h{font-family:var(--mono);font-size:10px;text-align:center;color:var(--muted);padding-bottom:2px}
+  .mvp-cal .c{min-height:42px;border-radius:7px;background:var(--card2);padding:3px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;overflow:hidden;font-size:11px;color:var(--muted)}
+  .mvp-cal .c.empty{background:transparent}
+  .mvp-cal .c .dd{font-weight:700}
+  .mvp-cal .c.win{background:#e4dbfa;color:var(--purple-deep)}
+  .mvp-cal .c.today{outline:1px solid var(--mint)}
+  .mvp-cal .c .nm{font-size:9px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .tabs span{font-size:12px;padding:6px 12px;border-radius:16px;border:1px solid var(--line);color:var(--muted)}
+  .tabs .on{background:var(--green);color:#fff;border-color:transparent}
+  .hall{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .sp{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center}
+  .sp .e{font-size:24px}.sp .a{font-size:11px;color:var(--muted)}.sp .w{font-size:13px;color:var(--purple-deep);margin-top:4px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+  .legend span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:8px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:118px;box-shadow:0 10px 30px rgba(90,70,140,.05)}
+  .day .dn{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:8px}
+  .ev{font-size:12px;padding:6px 8px;border-radius:8px}
+  .ev.reg{background:#e4dbfa;color:var(--purple-deep)}
+  .ev.off{background:#efecf5;color:var(--muted)}
+  .day.now{outline:2px solid var(--purple);box-shadow:0 0 0 4px rgba(139,111,209,.14),0 10px 30px rgba(90,70,140,.08)}
+  .day.now .dn{color:var(--purple-deep);font-weight:700}
+  .ev.bday{background:#d7eff1;color:var(--mint)}
+  .ev.event{background:#e3f3ea;color:var(--green)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}
+  .cal-head{font-family:var(--mono);font-size:12px;text-align:center;padding-bottom:2px}
+  .cal-cell{min-height:82px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(90,70,140,.04)}
+  .cal-cell.empty{background:transparent;border:0;box-shadow:none}
+  .cal-cell.future{opacity:.5}
+  .cal-cell.now{outline:2px solid var(--purple);box-shadow:0 0 0 4px rgba(139,111,209,.14),0 10px 30px rgba(90,70,140,.08)}
+  .cal-cell .cd{font-size:12px;color:var(--muted);font-weight:700}
+  .cal-cell.now .cd{color:var(--purple-deep)}
+  .cal-ev{font-size:11px;padding:3px 6px;border-radius:7px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal-ev.reg{background:#e4dbfa;color:var(--purple-deep)}
+  .cal-ev.off{background:#efecf5;color:var(--muted)}
+  .cal-ev.bday{background:#d7eff1;color:var(--mint)}
+  .cal-ev.event{background:#e3f3ea;color:var(--green)}
+  @media(max-width:600px){.cal-cell{min-height:54px;padding:5px}.cal-ev{font-size:10px;padding:2px 4px}}
+  .reel-wrap{position:relative}
+  .content-reel{display:flex;gap:16px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x proximity;scroll-behavior:smooth;scrollbar-width:none}
+  .content-reel::-webkit-scrollbar{display:none}
+  .reel-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(4px);color:var(--purple-deep);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(90,70,140,.14)}
+  .reel-nav:hover{background:#fff;color:var(--purple)}
+  .reel-nav.prev{left:-10px}.reel-nav.next{right:-10px}
+  @media(max-width:760px){.reel-nav{display:none}}
+  .ccard{flex:0 0 266px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(90,70,140,.06);color:inherit;transition:transform .25s,box-shadow .25s}
+  .ccard:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(90,70,140,.12)}
+  .ccard .th{height:150px;background:linear-gradient(140deg,#efe9fb,#dff1ee);display:flex;align-items:center;justify-content:center;font-size:44px}
+  .ccard .cbody{padding:16px}
+  .ccard .ctitle{font-family:var(--title);font-size:20px;font-weight:700;margin:6px 0}
+  .reel{display:flex;gap:14px;overflow:hidden;margin-top:24px}
+  .reel .m{min-width:150px;height:200px;border-radius:16px;background:linear-gradient(160deg,var(--mint),var(--purple));display:flex;align-items:flex-end;padding:12px;font-size:13px;font-weight:700;color:#fff;opacity:.92}
+  .dlc{background:linear-gradient(130deg,#efe9fb,#dff1ee);border:1px solid var(--line);border-radius:22px;padding:34px;margin-top:24px}
+  .dlc h3{font-family:var(--title);font-size:26px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+  .dlc p{color:#5b5568;max-width:620px;margin-bottom:18px}
+  .foot-link{display:inline-flex;gap:8px;color:var(--mint);font-family:var(--mono);font-size:13px;margin-top:10px}
+  footer{max-width:1040px;margin:0 auto;padding:40px;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--purple);font-weight:700}
+
+  @media(max-width:760px){
+    .nav-in{gap:12px;padding:0 16px}.links{gap:12px}
+    main{padding:0 20px}.sec{padding:64px 0}
+    .hero{grid-template-columns:1fr;gap:24px;min-height:auto;padding-top:90px;padding-bottom:40px}
+    .hero h1{font-size:54px}
+    .portrait{width:100%;margin:0;height:300px;-webkit-mask-image:none;mask-image:none;border-radius:16px;-webkit-mask-composite:unset;mask-composite:unset}
+    .fx,.scroll{display:none}
+    .c4,.plans,.two{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#home">서율 <b>FM</b> <span class="freq">23.0MHz</span></a>
+    <nav class="links" id="links">
+      <a href="#home">HOME</a>
+      <a href="#guide">설명서</a>
+      <a href="#schedule">스케줄</a>
+      <a href="#onair">콘텐츠</a>
+      <a href="#join">구독</a>
+      <a href="#records">기록</a>
+      <a href="#archive">아카이브</a>
+      <a href="#reactions">리액션 북</a>
+      <a href="#log">서율로그</a>
+    </nav>
+  </div>
+  <div class="nav-dial"></div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="sec hero" id="home">
+    <div class="htext">
+      <h1>서율</h1>
+      <p class="tag" id="heroTag">당신의 하루가 적정 온도로 저물기를.</p>
+      <p class="about" id="heroAbout">매일 밤 열한 시, 다정을 채울 라디오<br>여러분과 함께 그리는 여정을 이곳에 기록합니다 🫧</p>
+      <div class="cta">
+        <a class="btn p" id="heroSpoonLink" href="https://www.spooncast.net/kr/channel/5894715/tab/home" target="_blank">스푼 프로필</a>
+        <a class="btn pl" href="#log">서율로그</a>
+        <a class="btn o" href="#schedule">방송 스케줄</a>
+      </div>
+    </div>
+    <img class="portrait" src="./scene.jpg" alt="서율" />
+    <div class="fx" aria-hidden="true">
+      <span class="bfly" style="right:14%;top:26%"><img src="./butterfly.png" alt=""></span>
+      <span class="bfly" style="right:7%;top:56%;width:26px;height:26px;animation-delay:5s"><img src="./butterfly.png" alt=""></span>
+      <span class="bfly" style="right:30%;top:15%;width:34px;height:34px;animation-delay:9s"><img src="./butterfly.png" alt=""></span>
+      <span class="bfly" style="left:6%;top:66%;width:30px;height:30px;animation-delay:2.5s"><img src="./butterfly.png" alt=""></span>
+      <span class="bfly" style="left:22%;top:20%;width:22px;height:22px;animation-delay:7.5s"><img src="./butterfly.png" alt=""></span>
+      <i class="bokeh" style="right:21%;top:24%;width:7px;height:7px"></i>
+      <i class="bokeh" style="right:12%;top:40%;width:5px;height:5px;animation-delay:1.1s"></i>
+      <i class="bokeh" style="right:34%;top:33%;width:6px;height:6px;animation-delay:2s"></i>
+      <i class="bokeh" style="left:9%;top:46%;width:5px;height:5px;animation-delay:1.6s"></i>
+      <i class="bokeh" style="left:27%;top:74%;width:4px;height:4px;animation-delay:.7s"></i>
+      <i class="bokeh" style="left:3%;top:32%;width:5px;height:5px;animation-delay:2.4s"></i>
+    </div>
+    <div class="scroll"><span class="t">SCROLL</span><span class="ch"></span></div>
+  </section>
+
+  <section class="sec reveal" id="guide">
+    <div class="label">Guide</div><h2>설명서</h2>
+    <p class="lead" id="guideBody">방송 이용 안내와 규정이 곧 채워져요.</p>
+  </section>
+
+  <section class="sec reveal" id="schedule">
+    <div class="label">Schedule</div><h2 id="sch-title">스케줄</h2>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--purple)"></i> 정규</span>
+      <span><i class="dot" style="background:var(--mint)"></i> 생일</span>
+      <span><i class="dot" style="background:var(--green)"></i> 이벤트</span>
+      <span><i class="dot" style="background:var(--muted)"></i> 휴방</span>
+    </div>
+    <div class="cal-grid" id="cal"></div>
+    <p class="lead" style="margin-top:18px">스케줄은 이번 주까지 공개돼요. 당일 변동사항은 스푼 공지, 율무들에게는 단톡방 공지로 안내됩니다.</p>
+  </section>
+
+  <section class="sec reveal" id="onair">
+    <div class="label">On Air</div><h2>콘텐츠</h2>
+    <p class="lead">서율의 방에서 만나는 이야기들.</p>
+    <div class="reel-wrap">
+      <button class="reel-nav prev" id="reelPrev" aria-label="이전">‹</button>
+      <div class="content-reel" id="reel">
+        <a class="ccard" href="#"><div class="th">☁️</div><div class="cbody">
+          <div class="cat">정규 방송</div><div class="ctitle">밤 열한 시</div>
+          <div class="desc">매일 밤 열한 시, 당신의 하루가 적정 온도로 저물기를.</div></div></a>
+        <a class="ccard" href="#"><div class="th">✈️</div><div class="cbody">
+          <div class="cat">플랜 전용 라이브</div><div class="ctitle">Welcome Aboard</div>
+          <div class="desc">입장료를 지불하고 탑승하는 정규방송과는 사뭇 다른 분위기의 구독방송.</div>
+          <span class="badge">구독 전용</span></div></a>
+        <a class="ccard" href="https://www.spooncast.net/kr/cast/2673410" target="_blank"><div class="th">🎬</div><div class="cbody">
+          <div class="cat">영화 리뷰</div><div class="ctitle">서율 시네마</div>
+          <div class="desc">영화 몰아보기 뺨치는, 서율의 영화 읽어주기.</div></div></a>
+        <a class="ccard" href="#"><div class="th">📖</div><div class="cbody">
+          <div class="cat">오디오북</div><div class="ctitle">책 읽어주는 밤</div>
+          <div class="desc">폭닥폭닥, 서율의 목소리로 듣는 책.</div></div></a>
+      </div>
+      <button class="reel-nav next" id="reelNext" aria-label="다음">›</button>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="join">
+    <div class="label">Join</div><h2>구독</h2>
+    <p class="lead">정규 방송에서는 볼 수 없는, 전혀 다른 느낌의 방송.</p>
+    <div class="grid plans" id="planGrid"></div>
+    <p class="plan-note" id="planNote"></p>
+    <div style="text-align:center;margin-top:26px"><a class="btn p" id="subscribeLink" href="https://www.spooncast.net/kr/channel/5894715/tab/home?plan=0" target="_blank">구독하러 가기 →</a></div>
+  </section>
+
+  <section class="sec reveal" id="records">
+    <div class="label">Records</div><h2>기록</h2>
+    <p class="lead">그날의 1등과, 처음의 순간들.</p>
+    <div class="grid two">
+      <div class="mini" id="mvpCard">
+        <div class="sub-h">오늘의 MVP</div>
+        <div class="mvp-cal" id="mvpCal"></div>
+      </div>
+      <div class="mini" id="firstSpoonCard">
+        <div class="sub-h">첫 스푼의 주인공</div>
+        <div class="tabs"></div>
+        <div class="hall"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="archive">
+    <div class="label">Archive</div><h2>아카이브</h2>
+    <p class="lead">함께한 반짝이는 순간들.</p>
+    <div class="reel">
+      <div class="m">💍 순간</div><div class="m">⭐ 순간</div><div class="m">🌸 순간</div><div class="m">🎆 순간</div><div class="m">🐢 순간</div><div class="m">🤍 순간</div>
+    </div>
+    <div style="margin-top:18px"><a class="btn pl" id="archiveSubmit" href="#" target="_blank" rel="noopener" style="display:none">📸 내 순간 기록하기</a></div>
+  </section>
+
+  <section class="sec reveal" id="reactions">
+    <div class="label">Reactions</div><h2>리액션 북</h2>
+    <p class="lead">스푼 룰렛과 후원으로 요청할 수 있는 리액션 메뉴판. 요청 캐스트는 여기서 시작돼요.</p>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card"><div class="pad"><div class="cat">Roulette</div><div class="ct-title">룰렛 메뉴판</div><div class="desc">스푼을 쏘면 돌아가는 룰렛 — 당첨 리액션 목록.</div></div></div>
+      <div class="card"><div class="pad"><div class="cat">Request</div><div class="ct-title">후원 리액션</div><div class="desc">후원으로 바로 요청 가능한 리액션 메뉴.</div></div></div>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="log">
+    <div class="label">Log · Expansion</div><h2>서율로그</h2>
+    <div class="dlc">
+      <h3 id="logHeading">스푼 안에서보다, 한 뼘 더 🪶</h3>
+      <p id="logBody">플랜 2 낭독 캐스트의 '원문'이 되는 글이 여기 담겨요. 함께 들을 노래와 사진까지 실려 있어, 보면서 같이 들어도 좋은 확장판. 매달 한 통, 「서로」.</p>
+      <a class="btn p" id="logLink" href="https://maily.so/seoyullog" target="_blank">서율로그 열기</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 서율 · 스푼 라디오 &nbsp;·&nbsp; <a href="./index.html">← 허브로</a></footer>
+
+<script src="./data/site-data.js"></script>
+<script>
+  const nav = document.getElementById('nav');
+  const links = [...document.querySelectorAll('.links a')];
+  const map = {};
+  links.forEach(a => map[a.getAttribute('href').slice(1)] = a);
+  const sections = [...document.querySelectorAll('main section')];
+
+  // 리빌(스르륵 등장)
+  const ioReveal = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ioReveal.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.reveal').forEach(s => ioReveal.observe(s));
+
+  // 스크롤 위치로 현재 섹션 판정 → 메뉴/섹션 빛남 (바는 숨기지 않음)
+  function onScroll() {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 24);
+    const line = y + 150;
+    let cur = sections[0];
+    for (const s of sections) { if (s.offsetTop <= line) cur = s; }
+    sections.forEach(s => s.classList.toggle('active', s === cur));
+    links.forEach(l => l.classList.remove('active'));
+    if (cur && map[cur.id]) map[cur.id].classList.add('active');
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('load', onScroll);
+  onScroll();
+
+  // ===== 컨트롤 센터 데이터 =====
+  // data/site-data.js 가 window.SEOYUL 을 채웁니다. 없으면 아래 기본값으로 폴백합니다.
+  const DATA = window.SEOYUL || {};
+  const META = DATA.meta || {};
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const resolveUrl = (u) => (u === '@subscribeUrl')
+    ? (META.subscribeUrl || 'https://www.spooncast.net/kr/channel/5894715/tab/home?plan=0')
+    : (u || '');
+
+  // ===== 공통 텍스트/링크 (meta) =====
+  (function applyMeta() {
+    const tag = document.getElementById('heroTag');
+    if (tag && META.heroTag) tag.textContent = META.heroTag;
+    const about = document.getElementById('heroAbout');
+    if (about && META.heroAbout) about.innerHTML = META.heroAbout; // <br> 허용(관리 저장 시 안전화)
+    const sp = document.getElementById('heroSpoonLink');
+    if (sp && META.spoonProfileUrl) sp.href = META.spoonProfileUrl;
+    const sub = document.getElementById('subscribeLink');
+    if (sub && META.subscribeUrl) sub.href = META.subscribeUrl;
+    const asub = document.getElementById('archiveSubmit');
+    if (asub) { if (META.archiveSubmitUrl) { asub.href = META.archiveSubmitUrl; asub.style.display = ''; } else { asub.style.display = 'none'; } }
+  })();
+
+  // ===== 설명서 섹션 =====
+  (function renderGuide() {
+    const g = DATA.guide || {};
+    const box = document.getElementById('guideBody');
+    if (box && g.body && g.body.trim()) box.innerHTML = esc(g.body).replace(/\n/g, '<br>');
+  })();
+
+  // ===== 서율로그 섹션 =====
+  (function renderLog() {
+    const L = DATA.log || {};
+    const h = document.getElementById('logHeading');
+    if (h && L.heading) h.textContent = L.heading;
+    const b = document.getElementById('logBody');
+    if (b && L.body) b.innerHTML = esc(L.body).replace(/\n/g, '<br>'); // 줄바꿈 보존
+    const a = document.getElementById('logLink');
+    const url = L.url || META.mailyUrl;
+    if (a && url) a.href = url;
+  })();
+
+  // ===== 스케줄(당월 달력) =====
+  // 생일: 한 번만 넣으면 매년 자동 표시 ({ month, day, name })
+  const BIRTHDAYS = DATA.birthdays || [];
+  // 기본 패턴(정규 요일/시간)을 깔고, 예외(휴방/이벤트/시간변경)만 덮어써요. 이번 주 토요일 이후는 숨김.
+  const SCHED = DATA.schedule || {};
+  const REGULAR = SCHED.regular || { weekdays: [0, 1, 2, 3, 4, 5, 6], time: '23:00', label: '정규' };
+  const EVENTS = SCHED.events || {};
+  (function renderMonth() {
+    const cal = document.getElementById('cal');
+    if (!cal) return;
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth();
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const tIso = iso(now);
+    const eow = new Date(now); eow.setDate(now.getDate() + (6 - now.getDay())); eow.setHours(23, 59, 59, 999); // 이번 주 토요일
+    // 월말에 다음 주가 '통으로' 남지 않고 며칠만 남으면(7일 미만), 그 며칠은 이번 주와 함께 보여줘요.
+    const monthEnd = new Date(y, m + 1, 0, 23, 59, 59, 999);
+    let cutoff = eow;
+    if (monthEnd > eow && (monthEnd - eow) < 7 * 86400000) cutoff = monthEnd;
+    const startDow = new Date(y, m, 1).getDay();
+    const dim = new Date(y, m + 1, 0).getDate();
+    const wd = ['일', '월', '화', '수', '목', '금', '토'];
+    let html = wd.map((w, i) => `<div class="cal-head" style="color:${i === 0 ? '#d98aa0' : i === 6 ? '#8aa0e0' : 'var(--muted)'}">${w}</div>`).join('');
+    for (let i = 0; i < startDow; i++) html += '<div class="cal-cell empty"></div>';
+    for (let d = 1; d <= dim; d++) {
+      const date = new Date(y, m, d);
+      const diso = iso(date);
+      const future = date > cutoff;
+      const bday = BIRTHDAYS.find(b => b.month === m + 1 && b.day === d);
+      let ev = (!future && EVENTS[diso]) ? EVENTS[diso] : null;
+      if (!ev && !future && REGULAR && Array.isArray(REGULAR.weekdays) && REGULAR.weekdays.includes(date.getDay())) {
+        ev = { type: 'reg', label: REGULAR.label || '정규', time: REGULAR.time || '23:00' };
+      }
+      let chips = '';
+      if (ev) {
+        const t = ev.time || (ev.type === 'reg' ? '23:00' : ''); // 정규 기본 23:00, 대시보드에서 변경 가능
+        chips += `<div class="cal-ev ${ev.type}">${esc(ev.label)}${t ? ' ' + esc(t) : ''}</div>`;
+      }
+      if (bday) chips += `<div class="cal-ev bday">🎂 ${esc(bday.name || '생일')}</div>`;
+      html += `<div class="cal-cell${diso === tIso ? ' now' : ''}${future ? ' future' : ''}"><div class="cd">${d}</div>${chips}</div>`;
+    }
+    cal.innerHTML = html;
+    const title = document.getElementById('sch-title');
+    if (title) title.textContent = `${m + 1}월 스케줄`;
+  })();
+
+  // ===== 콘텐츠 카드 =====
+  (function renderCards() {
+    const reel = document.getElementById('reel');
+    if (!reel) return;
+    const cards = DATA.contentCards || [
+      { emoji: '☁️', category: '정규 방송', title: '밤 열한 시', desc: '매일 밤 열한 시, 당신의 하루가 적정 온도로 저물기를.', url: '', badge: '' },
+      { emoji: '✈️', category: '플랜 전용 라이브', title: 'Welcome Aboard', desc: '입장료를 지불하고 탑승하는 정규방송과는 사뭇 다른 분위기의 구독방송.', url: '@subscribeUrl', badge: '구독 전용' },
+      { emoji: '🎬', category: '영화 리뷰', title: '서율 시네마', desc: '영화 몰아보기 뺨치는, 서율의 영화 읽어주기.', url: 'https://www.spooncast.net/kr/cast/2673410', badge: '' },
+      { emoji: '📖', category: '오디오북', title: '책 읽어주는 밤', desc: '폭닥폭닥, 서율의 목소리로 듣는 책.', url: '', badge: '' }
+    ];
+    reel.innerHTML = cards.map(c => {
+      const url = resolveUrl(c.url);
+      const href = url ? esc(url) : '#';
+      const tgt = url ? ' target="_blank"' : '';
+      const badge = c.badge ? `<span class="badge">${esc(c.badge)}</span>` : '';
+      return `<a class="ccard" href="${href}"${tgt}><div class="th">${esc(c.emoji)}</div><div class="cbody">
+          <div class="cat">${esc(c.category)}</div><div class="ctitle">${esc(c.title)}</div>
+          <div class="desc">${esc(c.desc)}</div>${badge}</div></a>`;
+    }).join('');
+  })();
+
+  // ===== 구독 플랜 (실시간 환율 + 폴백) =====
+  (function renderPlans() {
+    const grid = document.getElementById('planGrid');
+    if (!grid) return;
+    const plans = DATA.plans || { fxFallbackKrwPerUsd: 1450, note: '', items: [] };
+    const items = plans.items || [];
+    const note = document.getElementById('planNote');
+    if (note) note.textContent = plans.note || '';
+    const draw = (krwPerUsd) => {
+      grid.innerHTML = items.map(p => {
+        const usd = Number(p.usd) || 0;
+        const krw = krwPerUsd ? `<small class="krw">약 ${Math.round(usd * krwPerUsd).toLocaleString('ko-KR')}원</small>` : '';
+        const benefits = (p.benefits || []).map(b => `<li>${esc(b)}</li>`).join('');
+        return `<div class="card plan"><div class="pad">
+          <span class="pn">${esc(p.pn)}</span><h3>${esc(p.title)}</h3>
+          <div class="price">$${usd.toFixed(2)}<small> /월</small>${krw}</div>
+          <div class="pdesc">${esc(p.desc)}</div>
+          <ul>${benefits}</ul>
+        </div></div>`;
+      }).join('');
+    };
+    draw(plans.fxFallbackKrwPerUsd || 1450); // 먼저 폴백 환율로 표시
+    // 실시간 환율 시도(공개 사이트에서만 동작, 실패 시 폴백 유지)
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { const rate = j && j.rates && j.rates.KRW; if (rate) draw(rate); })
+      .catch(() => {});
+  })();
+
+  // ===== 오늘의 MVP (당월 달력, MVP인 날에 이름 표시) =====
+  (function renderMVP() {
+    const cal = document.getElementById('mvpCal');
+    if (!cal) return;
+    const entries = (DATA.mvp && DATA.mvp.entries) || {};
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth();
+    const iso = d => y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const today = now.getDate();
+    const startDow = new Date(y, m, 1).getDay();
+    const dim = new Date(y, m + 1, 0).getDate();
+    const wd = ['일', '월', '화', '수', '목', '금', '토'];
+    let html = wd.map(w => `<div class="h">${w}</div>`).join('');
+    for (let i = 0; i < startDow; i++) html += '<div class="c empty"></div>';
+    for (let d = 1; d <= dim; d++) {
+      const e = entries[iso(d)];
+      const win = e && e.name;
+      const cls = 'c' + (win ? ' win' : '') + (d === today ? ' today' : '');
+      const nm = win ? `<span class="nm" title="${esc(e.name)}">${esc(e.name)}</span>` : '';
+      html += `<div class="${cls}"><span class="dd">${d}</span>${nm}</div>`;
+    }
+    cal.innerHTML = html;
+  })();
+
+  // ===== 첫 스푼의 주인공 (박제판 · 시즌 이미지) =====
+  (function renderFirstSpoon() {
+    const card = document.getElementById('firstSpoonCard');
+    if (!card) return;
+    const tabs = card.querySelector('.tabs');
+    const hall = card.querySelector('.hall');
+    const seasons = (DATA.firstSpoon && DATA.firstSpoon.seasons) || [];
+    if (!seasons.length) {
+      if (tabs) tabs.innerHTML = '';
+      if (hall) hall.innerHTML = '<div class="sp" style="grid-column:1/-1;opacity:.6"><div class="a">아직 등록된 박제가 없어요</div></div>';
+      return;
+    }
+    const show = (i) => {
+      if (tabs) [...tabs.children].forEach((el, k) => el.classList.toggle('on', k === i));
+      if (hall) {
+        const s = seasons[i] || {};
+        hall.innerHTML = s.image
+          ? `<img src="${esc(s.image)}" alt="${esc(s.season || '')}" style="grid-column:1/-1;width:100%;border-radius:12px;display:block">`
+          : '<div class="sp" style="grid-column:1/-1;opacity:.6"><div class="a">이미지 없음</div></div>';
+      }
+    };
+    if (tabs) {
+      tabs.innerHTML = seasons.map((s, i) => `<span${i === 0 ? ' class="on"' : ''} data-i="${i}">${esc(s.season || '')}</span>`).join('');
+      [...tabs.children].forEach((el, i) => el.addEventListener('click', () => show(i)));
+    }
+    show(0);
+  })();
+
+  // ===== 아카이브 (사진) =====
+  (function renderArchive() {
+    const reel = document.querySelector('#archive .reel');
+    if (!reel) return;
+    const items = DATA.archive || [];
+    if (!items.length) {
+      reel.innerHTML = '<div class="m" style="opacity:.5">아직 사진이 없어요</div>';
+      return;
+    }
+    reel.innerHTML = items.map(it => {
+      const bg = it.image
+        ? `background-image:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.4)),url('${esc(it.image)}');background-size:cover;background-position:center;`
+        : '';
+      return `<div class="m" style="${bg}">${esc(it.label || '')}</div>`;
+    }).join('');
+  })();
+
+  // 콘텐츠 가로 캐러셀 화살표
+  const _reel = document.getElementById('reel');
+  const _prev = document.getElementById('reelPrev');
+  const _next = document.getElementById('reelNext');
+  if (_reel && _prev && _next) {
+    const step = () => Math.min(_reel.clientWidth * 0.8, 320);
+    _prev.addEventListener('click', () => _reel.scrollBy({ left: -step(), behavior: 'smooth' }));
+    _next.addEventListener('click', () => _reel.scrollBy({ left: step(), behavior: 'smooth' }));
+  }
+</script>
+</body>
+</html>
