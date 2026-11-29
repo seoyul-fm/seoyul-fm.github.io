@@ -190,6 +190,14 @@
   .loglist .t{font-family:var(--title);font-size:15px}
   .loglist a:hover .t{color:var(--purple)}
   .foot-link{display:inline-flex;gap:8px;color:var(--mint);font-family:var(--mono);font-size:13px;margin-top:10px}
+  .reel .m{cursor:default}
+  .reel-hint{font-size:12px;text-align:center;color:var(--muted);opacity:.85;margin-top:12px;letter-spacing:.02em}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(30,26,45,.86);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:24px}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:92vw;max-height:82vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:block}
+  .lb-cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-family:var(--title);font-size:15px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .lb-close{position:absolute;top:18px;right:20px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer}
+  .lb-close:hover{background:rgba(255,255,255,.35)}
   footer{max-width:1040px;margin:0 auto;padding:40px;color:var(--muted);font-size:13px;text-align:center}
   footer a{color:var(--purple);font-weight:700}
 
@@ -347,9 +355,14 @@
   <section class="sec reveal" id="archive">
     <div class="label">Archive</div><h2>아카이브</h2>
     <p class="lead">함께한 반짝이는 순간들.</p>
-    <div class="reel">
-      <div class="m">💍 순간</div><div class="m">⭐ 순간</div><div class="m">🌸 순간</div><div class="m">🎆 순간</div><div class="m">🐢 순간</div><div class="m">🤍 순간</div>
+    <div class="reel-wrap">
+      <button class="reel-nav prev" id="arcPrev" aria-label="이전">‹</button>
+      <div class="reel">
+        <div class="m">💍 순간</div><div class="m">⭐ 순간</div><div class="m">🌸 순간</div><div class="m">🎆 순간</div><div class="m">🐢 순간</div><div class="m">🤍 순간</div>
+      </div>
+      <button class="reel-nav next" id="arcNext" aria-label="다음">›</button>
     </div>
+    <p class="reel-hint">‹ 좌우로 넘겨 보기 · 사진을 누르면 크게 볼 수 있어요 ›</p>
     <div style="margin-top:18px"><a class="btn pl" id="archiveSubmit" href="#" target="_blank" rel="noopener" style="display:none">📸 내 순간 기록하기</a></div>
   </section>
 
@@ -374,6 +387,12 @@
 </main>
 
 <footer>© 서율 · 스푼 라디오</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
+  <img id="lbImg" src="" alt="" />
+  <div class="lb-cap" id="lbCap"></div>
+</div>
 
 <script src="./data/site-data.js"></script>
 <script>
@@ -638,8 +657,39 @@
       const bg = it.image
         ? `background-image:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.4)),url('${esc(it.image)}');background-size:cover;background-position:center;`
         : '';
-      return `<div class="m" style="${bg}">${esc(it.label || '')}</div>`;
+      const dataAttr = it.image ? ` data-img="${esc(it.image)}" data-label="${esc(it.label || '')}"` : '';
+      const cur = it.image ? 'cursor:pointer;' : '';
+      return `<div class="m"${dataAttr} style="${bg}${cur}">${esc(it.label || '')}</div>`;
     }).join('');
+    reel.querySelectorAll('.m[data-img]').forEach(m => m.addEventListener('click', () => openLightbox(m.getAttribute('data-img'), m.getAttribute('data-label'))));
+  })();
+
+  // 아카이브 라이트박스(팝업 크게보기)
+  function openLightbox(src, cap) {
+    const lb = document.getElementById('lightbox'); if (!lb) return;
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbCap').textContent = cap || '';
+    lb.classList.add('on');
+  }
+  function closeLightbox() {
+    const lb = document.getElementById('lightbox'); if (!lb) return;
+    lb.classList.remove('on'); document.getElementById('lbImg').src = '';
+  }
+  (function () {
+    const lb = document.getElementById('lightbox'); if (!lb) return;
+    lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lbClose') closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  })();
+
+  // 아카이브 좌우 화살표
+  (function () {
+    const r = document.querySelector('#archive .reel');
+    const p = document.getElementById('arcPrev');
+    const n = document.getElementById('arcNext');
+    if (!r || !p || !n) return;
+    const step = () => Math.min(r.clientWidth * 0.8, 320);
+    p.addEventListener('click', () => r.scrollBy({ left: -step(), behavior: 'smooth' }));
+    n.addEventListener('click', () => r.scrollBy({ left: step(), behavior: 'smooth' }));
   })();
 
   // 콘텐츠 가로 캐러셀 화살표
