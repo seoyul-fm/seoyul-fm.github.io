@@ -620,11 +620,16 @@
     show(0);
   })();
 
-  // ===== 아카이브 (사진) =====
+  // ===== 아카이브 (사진) — 라벨의 날짜(M/D [HH:MM])를 읽어 최신순 정렬 =====
+  function archiveKey(label) {
+    const m = String(label || '').match(/(\d{1,2})\s*\/\s*(\d{1,2})(?:\D+(\d{1,2}):(\d{2}))?/);
+    if (!m) return -1;
+    return (+m[1]) * 1000000 + (+m[2]) * 10000 + (m[3] ? +m[3] : 0) * 100 + (m[4] ? +m[4] : 0);
+  }
   (function renderArchive() {
     const reel = document.querySelector('#archive .reel');
     if (!reel) return;
-    const items = DATA.archive || [];
+    const items = (DATA.archive || []).slice().sort((a, b) => archiveKey(b.label) - archiveKey(a.label));
     if (!items.length) {
       reel.innerHTML = '<div class="m" style="opacity:.5">아직 사진이 없어요</div>';
       return;
