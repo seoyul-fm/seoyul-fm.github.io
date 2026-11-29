@@ -203,6 +203,9 @@
   .gfilter span.on{background:var(--purple);color:#fff;border-color:transparent}
   .gacc{display:flex;flex-direction:column;gap:10px}
   .gitem{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(90,70,140,.05)}
+  .gitem.basic{background:rgba(226,220,252,.80);border-color:rgba(160,140,230,.38)}
+  .gitem.rule{background:rgba(252,223,235,.82);border-color:rgba(228,120,162,.36)}
+  .gitem.benefit{background:rgba(253,238,208,.86);border-color:rgba(216,162,58,.40)}
   .ghead{width:100%;display:flex;align-items:center;gap:10px;padding:15px 18px;background:none;border:0;cursor:pointer;text-align:left;font-family:inherit}
   .gcat{font-size:11px;font-weight:800;padding:4px 9px;border-radius:14px;white-space:nowrap}
   .gcat.notice{background:#efe9fb;color:var(--purple-deep)}
@@ -395,12 +398,11 @@
 
   <section class="sec reveal" id="reactions">
     <div class="label">Reactions</div><h2>리액션 북</h2>
-    <p class="lead">스푼 룰렛과 후원으로 요청할 수 있는 리액션 메뉴판. 요청 캐스트는 여기서 시작돼요.</p>
-    <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+    <div class="gacc" id="rxacc"></div>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:20px">
       <div class="card"><div class="pad"><div class="cat">Roulette</div><div class="ct-title">룰렛 메뉴판</div><div class="desc">스푼을 쏘면 돌아가는 룰렛 — 당첨 리액션 목록.</div></div></div>
       <div class="card"><div class="pad"><div class="cat">Request</div><div class="ct-title">후원 리액션</div><div class="desc">후원으로 바로 요청 가능한 리액션 메뉴.</div></div></div>
     </div>
-    <div class="gacc" id="rxacc" style="margin-top:20px"></div>
   </section>
 
   <section class="sec reveal" id="log">
@@ -489,7 +491,7 @@
     const cls = GCLASS[it.category] || 'basic';
     const pin = it.pinned ? '<span class="gpin">📌</span>' : '';
     const body = esc(it.body || '').replace(/\n/g, '<br>');
-    return `<div class="gitem">
+    return `<div class="gitem ${cls}">
         <button class="ghead">
           <span class="gcat ${cls}">${c.emo} ${c.ko}</span>
           ${pin}<span class="gtitle">${esc(it.title || '')}</span>
