@@ -232,6 +232,26 @@ window.SEOYUL = {
     {
       "image": "assets/archive/2026-11-28_kakaotalk-20261128-14293_2a34e3.jpg",
       "label": "9/25 13:00"
+    },
+    {
+      "image": "assets/archive/2026-11-29_kakaotalk-20261129-13083_a7a04d.jpg",
+      "label": "11/5 23:00"
+    },
+    {
+      "image": "assets/archive/2026-11-29_kakaotalk-20261129-13130_b02bb2.jpg",
+      "label": "10/27 23:00"
+    },
+    {
+      "image": "assets/archive/2026-11-29_kakaotalk-20261129-13220_971262.jpg",
+      "label": "10/1 23:00"
+    },
+    {
+      "image": "assets/archive/2026-11-29_kakaotalk-20261129-12303_bd9d78.jpg",
+      "label": "11/8 23:00"
+    },
+    {
+      "image": "assets/archive/2026-11-29_kakaotalk-20261129-12312_52573a.jpg",
+      "label": "11/6 23:00"
     }
   ],
   "log": {
@@ -256,7 +276,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-11-29T02:00:02.602Z",
+  "updatedAt": "2026-11-29T04:26:34.555Z",
   "guide": {
     "body": "처음 오셨다면, 반가워요 🤍\n서율의 밤 열한 시입니다. 부담 없이 들러서 편하게 머물다 가면 되어요. \n조용히 듣기만 해도 좋고, 당신의 오늘 하루를 저와 함께 나누셔도 좋아요. \n사연이나 신청곡을 건네주면 더 반가울지도 ◡̎\n\n[함께 지켜요]\n📢 욕설·도배·홍보·과도한 개인정보 질문은 안 돼요.\n📸 DJ 사진이나 방송 화면을 허락없이 캡처해 퍼가는 것도 금지예요.\n🤍 무엇보다, 서로 배려하며 즐겨주세요 ◡̎"
   }
