@@ -324,6 +324,10 @@ window.SEOYUL = {
     {
       "image": "assets/archive/2026-11-28_kakaotalk-20261128-14272_8bc5bc.jpg",
       "label": "9/17 23:00"
+    },
+    {
+      "image": "assets/archive/2026-12-02_kakaotalk-20261202-15075_9cca0d.jpg",
+      "label": "10/30 23:00"
     }
   ],
   "log": {
@@ -348,7 +352,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-02T05:41:15.036Z",
+  "updatedAt": "2026-12-02T06:15:20.591Z",
   "guide": {
     "items": [
       {
