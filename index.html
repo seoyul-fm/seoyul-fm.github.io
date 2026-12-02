@@ -765,12 +765,12 @@
     const KLABEL = { spoon: '스푼', heart: '하트' };
     let kind = 'spoon';
     const now = new Date();
-    const y = now.getFullYear(), m = now.getMonth();
-    const iso = d => y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-    const today = now.getDate();
-    const todayISO = iso(today);
-    const startDow = new Date(y, m, 1).getDay();
-    const dim = new Date(y, m + 1, 0).getDate();
+    const realY = now.getFullYear(), realM = now.getMonth(), realD = now.getDate();
+    let vy = realY, vm = realM;            // 보고 있는 달 (기본: 이번 달)
+    let navLbl = null;
+    const pad = n => String(n).padStart(2, '0');
+    const isoOf = (yy, mm, dd) => yy + '-' + pad(mm + 1) + '-' + pad(dd);
+    const todayISO = isoOf(realY, realM, realD);
     const wd = ['일', '월', '화', '수', '목', '금', '토'];
     const fmt = k => { const p = k.split('-'); return p[0] + '.' + p[1] + '.' + p[2]; };
     const SPARK = '<div class="spot-spark" aria-hidden="true">'
@@ -780,12 +780,15 @@
 
     function buildCal() {
       const entries = sets[kind];
+      const isCur = (vy === realY && vm === realM);
+      const startDow = new Date(vy, vm, 1).getDay();
+      const dim = new Date(vy, vm + 1, 0).getDate();
       let html = wd.map(w => `<div class="h">${w}</div>`).join('');
       for (let i = 0; i < startDow; i++) html += '<div class="c empty"></div>';
       for (let d = 1; d <= dim; d++) {
-        const key = iso(d);
+        const key = isoOf(vy, vm, d);
         const e = entries[key];
-        let cls = 'c clk' + (d === today ? ' today' : '');
+        let cls = 'c clk' + ((isCur && d === realD) ? ' today' : '');
         let nm = '';
         if (e) {
           if (e.name) { cls += ' win'; nm = `<span class="nm" title="${esc(e.name)}">${esc(e.name)}</span>`; }
@@ -797,6 +800,7 @@
       cal.className = 'mvp-cal ' + kind;
       cal.innerHTML = html;
       [...cal.querySelectorAll('.c.clk')].forEach(c => c.addEventListener('click', () => showSpot(c.getAttribute('data-date'))));
+      if (navLbl) navLbl.textContent = `${vy}년 ${vm + 1}월`;
     }
 
     function showSpot(key) {
@@ -826,15 +830,36 @@
       [...cal.querySelectorAll('.c')].forEach(c => c.classList.toggle('sel', c.getAttribute('data-date') === key));
     }
 
+    function defaultKey() {
+      if (vy === realY && vm === realM) return todayISO;
+      const prefix = vy + '-' + pad(vm + 1) + '-';
+      const winDays = Object.keys(sets[kind])
+        .filter(k => k.indexOf(prefix) === 0 && sets[kind][k] && sets[kind][k].name)
+        .map(k => +k.split('-')[2]);
+      return isoOf(vy, vm, winDays.length ? Math.max(...winDays) : 1);
+    }
+
     if (tabsEl) {
       [...tabsEl.children].forEach(t => t.addEventListener('click', () => {
         kind = t.getAttribute('data-k');
         [...tabsEl.children].forEach(x => x.classList.toggle('on', x === t));
-        buildCal(); showSpot(todayISO);
+        buildCal(); showSpot(defaultKey());
       }));
     }
+
+    // 월 이동 내비게이션 (스케줄 달력과 동일한 .sch-nav 스타일 재사용)
+    const navBar = document.createElement('div');
+    navBar.className = 'sch-nav';
+    const prevBtn = document.createElement('button'); prevBtn.textContent = '‹'; prevBtn.setAttribute('aria-label', '이전 달');
+    navLbl = document.createElement('span'); navLbl.className = 'sch-nav-lbl';
+    const nextBtn = document.createElement('button'); nextBtn.textContent = '›'; nextBtn.setAttribute('aria-label', '다음 달');
+    prevBtn.addEventListener('click', () => { vm--; if (vm < 0) { vm = 11; vy--; } buildCal(); showSpot(defaultKey()); });
+    nextBtn.addEventListener('click', () => { vm++; if (vm > 11) { vm = 0; vy++; } buildCal(); showSpot(defaultKey()); });
+    navBar.appendChild(prevBtn); navBar.appendChild(navLbl); navBar.appendChild(nextBtn);
+    cal.parentNode.insertBefore(navBar, cal);
+
     buildCal();
-    showSpot(todayISO);
+    showSpot(defaultKey());
   })();
 
   // ===== 첫 스푼의 주인공 (박제판 · 시즌 이미지) =====
