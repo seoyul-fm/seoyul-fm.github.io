@@ -868,7 +868,16 @@
     if (!card) return;
     const tabs = card.querySelector('.tabs');
     const hall = card.querySelector('.hall');
-    const seasons = (DATA.firstSpoon && DATA.firstSpoon.seasons) || [];
+    // 최근 업로드가 맨 앞(기본 선택)으로 오도록 정렬: 이미지 파일명의 날짜(YYYY-MM-DD) 내림차순,
+    // 날짜가 같거나 없으면 데이터 배열의 뒤쪽(최근 추가분)이 먼저 오도록 원래 순서 역순.
+    const firstSpoonKey = (s) => {
+      const m = String((s && s.image) || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+      return m ? (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]) : -1;
+    };
+    const seasons = ((DATA.firstSpoon && DATA.firstSpoon.seasons) || [])
+      .map((s, i) => ({ s, i }))
+      .sort((a, b) => (firstSpoonKey(b.s) - firstSpoonKey(a.s)) || (b.i - a.i))
+      .map(o => o.s);
     if (!seasons.length) {
       if (tabs) tabs.innerHTML = '';
       if (hall) hall.innerHTML = '<div class="sp" style="grid-column:1/-1;opacity:.6"><div class="a">아직 등록된 박제가 없어요</div></div>';
@@ -904,7 +913,7 @@
       reel.innerHTML = '<div class="m" style="opacity:.5">아직 사진이 없어요</div>';
       return;
     }
-    reel.innerHTML = items.map(it => {
+    const cards = items.map(it => {
       const bg = it.image
         ? `background-image:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.4)),url('${esc(it.image)}');background-size:cover;background-position:center;`
         : '';
@@ -912,6 +921,45 @@
       const cur = it.image ? 'cursor:pointer;' : '';
       return `<div class="m"${dataAttr} style="${bg}${cur}">${esc(it.label || '')}</div>`;
     }).join('');
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduce || items.length < 2) {
+      // Reduced motion (or too few photos): leave static & manually scrollable.
+      reel.innerHTML = cards;
+    } else {
+      // Conveyor belt: duplicate items so scrollLeft can wrap seamlessly.
+      reel.innerHTML = cards + cards;
+      reel.style.scrollSnapType = 'none'; // snapping fights continuous scroll
+      const n = items.length;
+      let copyWidth = 0;
+      const measure = () => {
+        const kids = reel.children;
+        copyWidth = (kids[n] && kids[0]) ? (kids[n].offsetLeft - kids[0].offsetLeft) : 0;
+      };
+      measure();
+      window.addEventListener('resize', measure);
+
+      let paused = false;
+      const SPEED = 0.35; // px per frame (~21px/s at 60fps) — slow, conveyor-like
+      const tick = () => {
+        if (!paused && copyWidth > 0) {
+          reel.scrollLeft += SPEED;
+          if (reel.scrollLeft >= copyWidth) reel.scrollLeft -= copyWidth;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+
+      const pause = () => { paused = true; };
+      const resume = () => { paused = false; };
+      reel.addEventListener('mouseenter', pause);
+      reel.addEventListener('mouseleave', resume);
+      reel.addEventListener('touchstart', pause, { passive: true });
+      reel.addEventListener('touchend', resume);
+      reel.addEventListener('touchcancel', resume);
+    }
+
     reel.querySelectorAll('.m[data-img]').forEach(m => m.addEventListener('click', () => openLightbox(m.getAttribute('data-img'), m.getAttribute('data-label'))));
   })();
 
