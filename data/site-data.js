@@ -322,8 +322,40 @@ window.SEOYUL = {
       "label": "10/27 23:00"
     },
     {
+      "image": "assets/archive/2026-12-02_kakaotalk-20261202-21280_9f2dab.jpg",
+      "label": "10/23 23:00"
+    },
+    {
+      "image": "assets/archive/2026-12-02_kakaotalk-20261202-21303_c180ff.jpg",
+      "label": "10/11 23:00"
+    },
+    {
+      "image": "assets/archive/2026-12-02_kakaotalk-20261202-21312_5638d3.jpg",
+      "label": "10/9 14:00"
+    },
+    {
+      "image": "assets/archive/2026-12-02_kakaotalk-20261202-21322_f2c31c.jpg",
+      "label": "10/6 23:00"
+    },
+    {
+      "image": "assets/archive/2026-12-02_kakaotalk-20261202-21332_29d2af.jpg",
+      "label": "10/3 21:00"
+    },
+    {
+      "image": "assets/archive/2026-12-02_kakaotalk-20261202-21342_d8c9e5.jpg",
+      "label": "10/2 23:00"
+    },
+    {
       "image": "assets/archive/2026-11-29_kakaotalk-20261129-13220_971262.jpg",
       "label": "10/1 23:00"
+    },
+    {
+      "image": "assets/archive/2026-12-02_kakaotalk-20261202-21361_f01645.jpg",
+      "label": "9/25 23:00"
+    },
+    {
+      "image": "assets/archive/2026-12-02_kakaotalk-20261202-21361_69097f.jpg",
+      "label": "9/25 23:00"
     },
     {
       "image": "assets/archive/2026-11-28_kakaotalk-20261128-14293_2a34e3.jpg",
@@ -356,7 +388,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-02T09:32:41.060Z",
+  "updatedAt": "2026-12-02T12:42:22.482Z",
   "guide": {
     "items": [
       {
