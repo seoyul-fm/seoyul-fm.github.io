@@ -207,7 +207,7 @@
   .cal-ev.off{background:#efecf5;color:var(--muted)}
   .cal-ev.bday{background:#d7eff1;color:var(--mint)}
   .cal-ev.event{background:#e3f3ea;color:var(--green)}
-  @media(max-width:600px){.cal-cell{min-height:54px;padding:5px}.cal-ev{font-size:10px;padding:2px 4px}}
+  @media(max-width:600px){.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-cell{min-height:54px;padding:5px;overflow:hidden}.cal-ev{font-size:10px;padding:2px 4px;white-space:normal;word-break:keep-all}}
   .reel-wrap{position:relative}
   .content-reel{display:flex;gap:16px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x proximity;scroll-behavior:smooth;scrollbar-width:none}
   .content-reel::-webkit-scrollbar{display:none}
