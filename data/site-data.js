@@ -235,9 +235,24 @@ window.SEOYUL = {
       },
       "2026-11-29": {
         "status": "none"
+      },
+      "2026-12-01": {
+        "status": "none"
+      },
+      "2026-11-30": {
+        "name": "태",
+        "note": "절대 당연하지 않은 그 발걸음 덕에 나는 행복하답니다. 태에게도 그 순간이 편안하고 따뜻했으면 좋겠어 🧣🤍",
+        "image": "assets/mvp/2026-12-02_스크린샷-2026-12-02-123209_4f0f71.png"
       }
     },
-    "heart": {}
+    "heart": {
+      "2026-11-30": {
+        "name": "슈"
+      },
+      "2026-12-01": {
+        "name": "알감자"
+      }
+    }
   },
   "firstSpoon": {
     "seasons": [
@@ -315,7 +330,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-11-30T05:06:37.911Z",
+  "updatedAt": "2026-12-02T03:33:42.011Z",
   "guide": {
     "items": [
       {
