@@ -247,7 +247,9 @@ window.SEOYUL = {
     },
     "heart": {
       "2026-11-30": {
-        "name": "슈"
+        "name": "슈",
+        "tag": "내 기사님 🤍",
+        "image": "assets/mvp/2026-12-02_스크린샷-2026-12-02-123653_511a28.png"
       },
       "2026-12-01": {
         "name": "알감자"
@@ -263,6 +265,10 @@ window.SEOYUL = {
       {
         "season": "가을",
         "image": "assets/firstspoon/2026-11-28_kakaotalk-20261128-14221_2c23a1.jpg"
+      },
+      {
+        "season": "크리스마스",
+        "image": "assets/firstspoon/2026-12-02_kakaotalk-20261202-12343_95b5d1.jpg"
       }
     ]
   },
@@ -330,7 +336,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-02T03:33:42.011Z",
+  "updatedAt": "2026-12-02T03:44:56.373Z",
   "guide": {
     "items": [
       {
