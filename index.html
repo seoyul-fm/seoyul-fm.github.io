@@ -209,12 +209,19 @@
   .cal-ev.event{background:#e3f3ea;color:var(--green)}
   @media(max-width:600px){.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-cell{min-height:54px;padding:5px;overflow:hidden}.cal-ev{font-size:10px;padding:2px 4px;white-space:normal;word-break:keep-all}}
   .reel-wrap{position:relative}
-  .content-reel{display:flex;gap:16px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x proximity;scroll-behavior:smooth;scrollbar-width:none}
+  .content-reel{display:flex;gap:16px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x proximity;scroll-behavior:smooth;scrollbar-width:none;justify-content:safe center}
   .content-reel::-webkit-scrollbar{display:none}
-  .reel-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(4px);color:var(--purple-deep);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(90,70,140,.14)}
-  .reel-nav:hover{background:#fff;color:var(--purple)}
-  .reel-nav.prev{left:-10px}.reel-nav.next{right:-10px}
-  @media(max-width:760px){.reel-nav{display:none}}
+  /* 가로 트랙(콘텐츠/아카이브)만 화면 전체 폭으로 꺼내기(full-bleed, 양쪽).
+     제목·설명은 .reel-wrap 바깥(섹션 직속)이라 정렬 그대로 유지된다.
+     margin-left/right 를 대칭으로 음수(calc(50% - 50vw)) 줘 트랙을 좌우 양쪽
+     화면 가장자리까지 늘린다 → 첫 카드가 왼쪽 화면 끝 근처에서 시작하고 카드가
+     오른쪽 화면 끝까지 흐른다. 50%는 .reel-wrap(본문 폭) 기준이라 스크롤바 폭이
+     자동 상쇄된다. html/body 의 overflow-x:hidden 이 넘침을 잘라 가로 페이지
+     스크롤은 안 생긴다(100vw 로 하면 스크롤바 폭만큼 넘쳐 가로 스크롤이 생김). */
+  #reel, #archive .reel{
+    margin-left:calc(50% - 50vw);
+    margin-right:calc(50% - 50vw);
+  }
   .ccard{flex:0 0 266px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(90,70,140,.06);color:inherit;transition:transform .25s,box-shadow .25s}
   .ccard:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(90,70,140,.12)}
   .ccard .th{height:150px;background:linear-gradient(140deg,#efe9fb,#dff1ee);display:flex;align-items:center;justify-content:center;font-size:44px}
@@ -278,6 +285,8 @@
     .c4,.plans,.two{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,1fr)}
     .plan.reco{transform:none;margin-top:20px}
     .content-reel{flex-direction:column;overflow:visible;scroll-snap-type:none}
+    /* 모바일: 콘텐츠 리을은 세로 스택이므로 full-bleed 해제(id 우선순위 맞춤) */
+    #reel{margin-left:0;margin-right:0}
     .ccard{flex:0 0 auto;width:100%}
     .ccard .th{height:120px}
     .brand{font-size:17px;white-space:nowrap}
@@ -383,7 +392,6 @@
     <div class="label">On Air</div><h2>콘텐츠</h2>
     <p class="lead">서율의 방에서 만나는 이야기들.</p>
     <div class="reel-wrap">
-      <button class="reel-nav prev" id="reelPrev" aria-label="이전">‹</button>
       <div class="content-reel" id="reel">
         <a class="ccard" href="#"><div class="th">☁️</div><div class="cbody">
           <div class="cat">정규 방송</div><div class="ctitle">밤 열한 시</div>
@@ -399,7 +407,6 @@
           <div class="cat">오디오북</div><div class="ctitle">책 읽어주는 밤</div>
           <div class="desc">폭닥폭닥, 서율의 목소리로 듣는 책.</div></div></a>
       </div>
-      <button class="reel-nav next" id="reelNext" aria-label="다음">›</button>
     </div>
   </section>
 
@@ -436,11 +443,9 @@
     <div class="label">Archive</div><h2>아카이브</h2>
     <p class="lead">함께한 반짝이는 순간들.</p>
     <div class="reel-wrap">
-      <button class="reel-nav prev" id="arcPrev" aria-label="이전">‹</button>
       <div class="reel">
         <div class="m">💍 순간</div><div class="m">⭐ 순간</div><div class="m">🌸 순간</div><div class="m">🎆 순간</div><div class="m">🐢 순간</div><div class="m">🤍 순간</div>
       </div>
-      <button class="reel-nav next" id="arcNext" aria-label="다음">›</button>
     </div>
     <p class="reel-hint">‹ 좌우로 넘겨 보기 · 사진을 누르면 크게 볼 수 있어요 ›</p>
     <div style="margin-top:18px"><a class="btn pl" id="archiveSubmit" href="#" target="_blank" rel="noopener" style="display:none">📸 내 순간 기록하기</a></div>
@@ -905,6 +910,11 @@
     if (!m) return -1;
     return (+m[1]) * 1000000 + (+m[2]) * 10000 + (m[3] ? +m[3] : 0) * 100 + (m[4] ? +m[4] : 0);
   }
+  // 아카이브 자동 스크롤(컨베이어) 일시정지 제어(지정 시간 후 자동 재개).
+  // 컨베이어가 시작되기 전엔 no-op. hover/touch 일시정지는 컨베이어 내부에서
+  // 독립적으로 처리되므로 이 헬퍼와 무관하게 항상 동작한다.
+  let archivePauseAutoFor = function (ms) {};
+
   (function renderArchive() {
     const reel = document.querySelector('#archive .reel');
     if (!reel) return;
@@ -922,46 +932,77 @@
       return `<div class="m"${dataAttr} style="${bg}${cur}">${esc(it.label || '')}</div>`;
     }).join('');
 
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    if (reduce || items.length < 2) {
-      // Reduced motion (or too few photos): leave static & manually scrollable.
-      reel.innerHTML = cards;
-    } else {
-      // Conveyor belt: duplicate items so scrollLeft can wrap seamlessly.
+    // 먼저 한 벌만 렌더해서 실제로 가로로 넘치는지(overflow) 측정한다.
+    reel.innerHTML = cards;
+
+    // 자동 이동 조건: reduced-motion 아님 + 사진 2장 이상 + 한 벌이 가로로 넘칠 때만.
+    const canAnimate = !reduce && items.length >= 2 && reel.scrollWidth > reel.clientWidth + 4;
+
+    if (canAnimate) {
+      // 끊김 없는 반복을 위해 같은 목록을 한 벌 더 붙인다(seamless wrap).
       reel.innerHTML = cards + cards;
-      reel.style.scrollSnapType = 'none'; // snapping fights continuous scroll
-      const n = items.length;
-      let copyWidth = 0;
-      const measure = () => {
-        const kids = reel.children;
-        copyWidth = (kids[n] && kids[0]) ? (kids[n].offsetLeft - kids[0].offsetLeft) : 0;
-      };
-      measure();
-      window.addEventListener('resize', measure);
-
-      let paused = false;
-      const SPEED = 0.35; // px per frame (~21px/s at 60fps) — slow, conveyor-like
-      const tick = () => {
-        if (!paused && copyWidth > 0) {
-          reel.scrollLeft += SPEED;
-          if (reel.scrollLeft >= copyWidth) reel.scrollLeft -= copyWidth;
-        }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-
-      const pause = () => { paused = true; };
-      const resume = () => { paused = false; };
-      reel.addEventListener('mouseenter', pause);
-      reel.addEventListener('mouseleave', resume);
-      reel.addEventListener('touchstart', pause, { passive: true });
-      reel.addEventListener('touchend', resume);
-      reel.addEventListener('touchcancel', resume);
+      // 애니메이션 시작은 독립적으로 try/catch — 여기서 실패해도
+      // 아래 라이트박스 클릭과 화살표 연결은 그대로 유지된다.
+      try { startArchiveConveyor(reel, items.length); } catch (e) {}
     }
 
+    // 사진 클릭 → 라이트박스(최종 DOM 기준으로 연결)
     reel.querySelectorAll('.m[data-img]').forEach(m => m.addEventListener('click', () => openLightbox(m.getAttribute('data-img'), m.getAttribute('data-label'))));
   })();
+
+  // 아카이브 컨베이어: 위치를 JS 실수(pos)로 누적해 scrollLeft 반올림(디바이스 픽셀)에
+  // 막히지 않게 하고, 사용자가 만지는 동안엔 멈춰 네이티브 스크롤/화살표와 충돌하지 않게 한다.
+  function startArchiveConveyor(reel, n) {
+    reel.style.scrollSnapType = 'none'; // 스냅은 연속 이동과 충돌하므로 끈다
+    let copyWidth = 0;
+    const measure = () => {
+      const kids = reel.children;
+      const w = (kids[n] && kids[0]) ? (kids[n].offsetLeft - kids[0].offsetLeft) : 0;
+      if (w > 0) copyWidth = w; // 0이면(레이아웃 미완성 등) 이전 값 유지
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure); // 이미지 로드 후 폭이 바뀌면 재측정
+
+    let hovering = false, pressing = false, resumeAt = 0, wasPaused = true;
+    let pos = reel.scrollLeft || 0, last = 0;
+    const SPEED = 28; // px/초 — 느린 컨베이어 속도
+
+    // 화살표 등에서 쓰는 일시정지(지정 시간 후 자동 재개)
+    archivePauseAutoFor = function (ms) { resumeAt = performance.now() + (ms || 800); };
+
+    const tick = (now) => {
+      try {
+        if (copyWidth <= 0) measure();
+        const paused = hovering || pressing || now < resumeAt;
+        if (paused) {
+          wasPaused = true;
+        } else if (copyWidth > 0) {
+          if (wasPaused) { pos = reel.scrollLeft; last = now; wasPaused = false; } // 재개 시 현재 위치로 동기화
+          const dt = Math.min((now - last) / 1000, 0.05); // 탭 비활성 복귀 시 큰 점프 방지
+          last = now;
+          pos += SPEED * dt;
+          if (pos >= copyWidth) pos -= copyWidth;      // 두 번째 사본이 동일 → 눈에 안 보이는 wrap
+          else if (pos < 0) pos += copyWidth;
+          reel.scrollLeft = pos;
+        }
+      } catch (e) { /* 한 프레임의 오류가 루프 전체를 죽이지 않도록 */ }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    // 상호작용 중엔 멈춤(사진 감상/수동 스크롤), 떼면 재개
+    reel.addEventListener('mouseenter', () => { hovering = true; });
+    reel.addEventListener('mouseleave', () => { hovering = false; });
+    reel.addEventListener('pointerdown', () => { pressing = true; });
+    window.addEventListener('pointerup', () => { pressing = false; });
+    reel.addEventListener('touchstart', () => { pressing = true; }, { passive: true });
+    reel.addEventListener('touchend', () => { pressing = false; });
+    reel.addEventListener('touchcancel', () => { pressing = false; });
+    reel.addEventListener('wheel', () => { resumeAt = performance.now() + 1200; }, { passive: true });
+  }
 
   // 아카이브 라이트박스(팝업 크게보기)
   function openLightbox(src, cap) {
@@ -980,26 +1021,6 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
   })();
 
-  // 아카이브 좌우 화살표
-  (function () {
-    const r = document.querySelector('#archive .reel');
-    const p = document.getElementById('arcPrev');
-    const n = document.getElementById('arcNext');
-    if (!r || !p || !n) return;
-    const step = () => Math.min(r.clientWidth * 0.8, 320);
-    p.addEventListener('click', () => r.scrollBy({ left: -step(), behavior: 'smooth' }));
-    n.addEventListener('click', () => r.scrollBy({ left: step(), behavior: 'smooth' }));
-  })();
-
-  // 콘텐츠 가로 캐러셀 화살표
-  const _reel = document.getElementById('reel');
-  const _prev = document.getElementById('reelPrev');
-  const _next = document.getElementById('reelNext');
-  if (_reel && _prev && _next) {
-    const step = () => Math.min(_reel.clientWidth * 0.8, 320);
-    _prev.addEventListener('click', () => _reel.scrollBy({ left: -step(), behavior: 'smooth' }));
-    _next.addEventListener('click', () => _reel.scrollBy({ left: step(), behavior: 'smooth' }));
-  }
 </script>
 </body>
 </html>
