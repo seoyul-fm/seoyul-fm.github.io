@@ -274,6 +274,14 @@ window.SEOYUL = {
   },
   "archive": [
     {
+      "image": "assets/archive/2026-12-02_스크린샷-2026-12-02-124947_526e72.png",
+      "label": "11/30 23:00"
+    },
+    {
+      "image": "assets/archive/2026-12-02_스크린샷-2026-12-02-125003_bcce01.png",
+      "label": "11/30 23:00"
+    },
+    {
       "image": "assets/archive/2026-11-28_kakaotalk-20261128-14105_49ad77.jpg",
       "label": "11/24 23:00"
     },
@@ -336,7 +344,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-02T03:44:56.373Z",
+  "updatedAt": "2026-12-02T03:51:08.122Z",
   "guide": {
     "items": [
       {
