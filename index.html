@@ -227,7 +227,10 @@
   .ccard .th{height:150px;background:linear-gradient(140deg,#efe9fb,#dff1ee);display:flex;align-items:center;justify-content:center;font-size:44px}
   .ccard .cbody{padding:16px}
   .ccard .ctitle{font-family:var(--title);font-size:20px;font-weight:700;margin:6px 0}
-  .reel{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;margin-top:24px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  /* padding-top 은 'New' 코너 배지가 카드 위로 삐져나올 공간. overflow-y:hidden 은
+     padding 박스까지는 자르지 않으므로(= 패딩 영역은 보임) 배지가 위로 겹쳐 나와도
+     안 잘린다. margin-top 을 줄여 섹션 간격은 기존(24px)과 비슷하게 유지한다. */
+  .reel{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;margin-top:6px;padding-top:18px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
   .reel::-webkit-scrollbar{display:none}
   .reel .m{scroll-snap-align:start}
   .reel .m{min-width:150px;height:200px;border-radius:16px;background:linear-gradient(160deg,var(--mint),var(--purple));display:flex;align-items:flex-end;padding:12px;font-size:13px;font-weight:700;color:#fff;opacity:.92}
@@ -242,7 +245,11 @@
   .loglist .t{font-family:var(--title);font-size:15px}
   .loglist a:hover .t{color:var(--purple)}
   .foot-link{display:inline-flex;gap:8px;color:var(--mint);font-family:var(--mono);font-size:13px;margin-top:10px}
-  .reel .m{cursor:default}
+  .reel .m{cursor:default;position:relative}
+  /* 코너 스티커: 음수 top/right 로 카드 오른쪽 위 모서리에 걸쳐 배경 위로 삐져나온다.
+     카드(.m)는 overflow:visible 이라 모서리(border-radius) 밖으로 배지가 나와도 사진
+     라운딩은 그대로이고, 위쪽은 .reel 의 padding-top 공간으로 안 잘린다. */
+  .reel .m .new-badge{position:absolute;top:-11px;right:-8px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:linear-gradient(120deg,var(--purple),var(--mint));color:#fff;box-shadow:0 4px 12px rgba(139,111,209,.45);z-index:3;pointer-events:none}
   .reel-hint{font-size:12px;text-align:center;color:var(--muted);opacity:.85;margin-top:12px;letter-spacing:.02em}
   .lightbox{position:fixed;inset:0;z-index:100;background:rgba(30,26,45,.86);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:24px}
   .lightbox.on{display:flex}
@@ -923,13 +930,35 @@
       reel.innerHTML = '<div class="m" style="opacity:.5">아직 사진이 없어요</div>';
       return;
     }
+    // 오늘(KST) 기준 최근 3일(오늘·전날·전전날) 이내에 '기록된' 항목에 'New' 배지.
+    // 날짜 신호는 라벨의 M/D(올해 기준, 그 사진이 실제로 기록된 날)를 우선 사용한다.
+    // 이미지 파일명의 날짜는 '업로드한 날'이라 실제 기록일과 다를 수 있으므로,
+    // 라벨에 날짜가 없을 때만 파일명 'YYYY-MM-DD'로 보조 판단한다.
+    const KST_TODAY = (function () {
+      const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      const [y, m, d] = p.split('-').map(Number);
+      return { y: y, utc: Date.UTC(y, m - 1, d) };
+    })();
+    const archiveIsNew = (it) => {
+      let y, m, d;
+      const lm = String(it.label || '').match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+      if (lm) { y = KST_TODAY.y; m = +lm[1]; d = +lm[2]; }
+      else {
+        const fm = String(it.image || '').match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (!fm) return false;
+        y = +fm[1]; m = +fm[2]; d = +fm[3];
+      }
+      const diff = Math.round((KST_TODAY.utc - Date.UTC(y, m - 1, d)) / 86400000);
+      return diff >= 0 && diff <= 2;
+    };
     const cards = items.map(it => {
       const bg = it.image
         ? `background-image:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.4)),url('${esc(it.image)}');background-size:cover;background-position:center;`
         : '';
       const dataAttr = it.image ? ` data-img="${esc(it.image)}" data-label="${esc(it.label || '')}"` : '';
       const cur = it.image ? 'cursor:pointer;' : '';
-      return `<div class="m"${dataAttr} style="${bg}${cur}">${esc(it.label || '')}</div>`;
+      const nb = archiveIsNew(it) ? '<span class="new-badge">New</span>' : '';
+      return `<div class="m"${dataAttr} style="${bg}${cur}">${nb}${esc(it.label || '')}</div>`;
     }).join('');
 
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
