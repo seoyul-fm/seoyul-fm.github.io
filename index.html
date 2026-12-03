@@ -282,6 +282,80 @@
   footer{max-width:1040px;margin:0 auto;padding:40px;color:var(--muted);font-size:13px;text-align:center}
   footer a{color:var(--purple);font-weight:700}
 
+  /* ===== 서율 마일리지 / 밤 티어 ===== */
+  #mileage{--season-accent:#c49af0}
+  .mi-season{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  .mi-ship{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--title);font-size:18px;letter-spacing:0;color:var(--purple-deep)}
+  .mi-ship .badge{margin-top:0}
+  .mi-voyage{display:flex;align-items:center;gap:10px;min-width:0}
+  .mi-track{position:relative;flex:1;min-width:0;height:22px;display:flex;align-items:center}
+  .mi-prog{flex:1;min-width:0;height:6px;border-radius:4px;background:var(--card2);overflow:hidden}
+  .mi-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--season-accent))}
+  .mi-rocket{position:absolute;top:50%;left:clamp(0px,calc(var(--p) - 9px),calc(100% - 18px));transform:translateY(-50%) rotate(45deg);font-size:15px;line-height:1;pointer-events:none}
+  .mi-pct,.mi-dates{white-space:nowrap}
+  .mi-beta{background:#fdeccf;color:#a2631b}
+  .mi-beta-note{font-size:12px;color:var(--muted);letter-spacing:0;font-family:var(--sans);line-height:1.6}
+  .tier-art:not(.has-img)::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,var(--season-accent),transparent 65%);opacity:.32;mix-blend-mode:screen;pointer-events:none}
+  .tier-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+  .tier{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(90,70,140,.06)}
+  .tier-art{position:relative;height:120px;background:var(--sky);overflow:hidden}
+  .tier-art img{width:100%;height:100%;object-fit:cover;display:block}
+  /* 밤하늘 플레이스홀더: 첫밤 → 별밤으로 갈수록 깊어짐. tiers[].image 가 있으면 <img> 로 대체 */
+  .tier.t0 .tier-art{--sky:linear-gradient(180deg,#f3ecff,#d9d2f3)}
+  .tier.t1 .tier-art{--sky:linear-gradient(180deg,#d9cff5,#a995e0)}
+  .tier.t2 .tier-art{--sky:linear-gradient(180deg,#a995e0,#6f54bd)}
+  .tier.t3 .tier-art{--sky:linear-gradient(180deg,#5a4499,#2f2458)}
+  .tier.t4 .tier-art{--sky:linear-gradient(180deg,#2f2458,#120d2a)}
+  .tier.t4 .tier-art::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 50% 60%,#fff,transparent),radial-gradient(1px 1px at 85% 75%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 80%,#fff,transparent);animation:tw 4.5s ease-in-out infinite}
+  .tier-art .moon{position:absolute;right:14px;top:14px;width:22px;height:22px;border-radius:50%;background:#fff8e8;box-shadow:0 0 18px rgba(255,248,232,.7);opacity:.85}
+  .tier .pad{padding:14px}
+  .tier .short{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--mint);font-weight:700}
+  .tier h3{font-family:var(--title);font-size:18px;margin:4px 0 2px}
+  .tier .th{font-size:12px;color:var(--purple-deep);font-weight:700}
+  .tier .desc{font-size:13px;margin-top:6px}
+  .mi-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .mi-list li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px dashed var(--line);font-size:14px}
+  .mi-list .rk{font-family:var(--mono);width:22px;color:var(--purple-deep);font-weight:700}
+  .mi-list .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mi-list .pt{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .mi-badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:12px;background:#efe9fb;color:var(--purple-deep);white-space:nowrap}
+  .mi-shop{list-style:none}
+  .mi-shop li{display:flex;justify-content:space-between;gap:10px;padding:8px 6px;border-bottom:1px dashed var(--line);font-size:14px}
+  .mi-shop .pr{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+  #mileage .mini{min-width:0}
+  .mi-list li{min-width:0}
+  .mi-list .rk,.mi-badge,.mi-list .pt{flex-shrink:0}
+  .mi-shop li>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mi-tag{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:#e3f3ea;color:var(--green);vertical-align:1px}
+  .mi-shop-sub{margin-top:10px;font-size:13px;color:var(--purple-deep);font-weight:700}
+  /* 내 점수 찾기 */
+  .mi-search{margin-top:28px}
+  .mi-search-row{display:flex;gap:8px;min-width:0}
+  .mi-search-row input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:#fff;color:inherit}
+  .mi-search-row button{flex-shrink:0;padding:11px 18px;border:0;border-radius:12px;background:var(--purple);color:#fff;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+  .mi-search-res{display:flex;flex-direction:column;gap:8px;margin-top:10px;min-width:0}
+  .mi-search-res:empty{display:none}
+  .mi-card{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+  .mi-card-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+  .mi-card-hd b{font-family:var(--title);font-size:16px;color:var(--purple-deep)}
+  .mi-card-st{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px;color:var(--muted)}
+  .mi-card-st span{white-space:nowrap}
+  .mi-dup{font-size:12px;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+
+  /* ===== 제작 공방 엿보기 ===== */
+  .ws-notice{margin-top:10px}
+  .ws-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .ws-chips:empty{display:none}
+  .ws-chip{font-size:13px;font-weight:700;padding:6px 12px;border-radius:20px;background:#efe9fb;color:var(--purple-deep);white-space:nowrap}
+  .ws-list{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:6px}
+  .ws-list li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px dashed var(--line);font-size:14px;min-width:0}
+  .ws-type{flex-shrink:0;font-weight:700;color:var(--purple-deep)}
+  .ws-nick{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+  .ws-stage{flex-shrink:0;margin-left:auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:12px;white-space:nowrap;background:#f1eef6;color:var(--muted)}
+  .ws-stage.s1{background:#fdeccf;color:#a2631b}
+  .ws-stage.s2{background:#efe9fb;color:var(--purple-deep)}
+  .ws-stage.s3{background:#e3f3ea;color:var(--green)}
+
   @media(max-width:760px){
     .nav-in{gap:12px;padding:0 16px}.links{gap:12px}
     main{padding:0 20px}.sec{padding:64px 0}
@@ -304,6 +378,7 @@
     .links a{padding:13px 2px;border-bottom:1px solid var(--line);font-size:15px;white-space:normal}
     .links a:last-child{border-bottom:0}
     html{scroll-padding-top:66px}
+    .tier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media(max-width:480px){
     main{padding:0 14px}.sec{padding:52px 0}
@@ -317,6 +392,7 @@
     .cal-cell{min-height:48px}
     .legend{gap:10px}
     .loglist .t{font-size:14px}
+    .tier-art{height:96px}.tier h3{font-size:16px}
   }
 </style>
 </head>
@@ -333,6 +409,8 @@
       <a href="#onair">콘텐츠</a>
       <a href="#join">구독</a>
       <a href="#records">기록</a>
+      <a href="#mileage">마일리지</a>
+      <a href="#workshop">제작 공방</a>
       <a href="#archive">아카이브</a>
       <a href="#reactions">리액션 북</a>
       <a href="#log">서율로그</a>
@@ -444,6 +522,40 @@
         <div class="hall"></div>
       </div>
     </div>
+  </section>
+
+  <section class="sec reveal" id="mileage">
+    <div class="label">Mileage</div><h2>서율 마일리지</h2>
+    <p class="lead">체크인한 밤들이 쌓여 티어가 돼요. 스푼 애청온도와는 별개의, 서율만의 기록.</p>
+    <div class="mi-season" id="miSeason"></div>
+    <div class="tier-grid" id="tierGrid"></div>
+    <form class="mini mi-search" id="miSearch" autocomplete="off">
+      <div class="sub-h">내 점수 찾기</div>
+      <div class="mi-search-row">
+        <input id="miSearchInput" type="search" placeholder="내 닉네임으로 찾기" maxlength="60" aria-label="닉네임">
+        <button type="submit">찾기</button>
+      </div>
+      <div class="mi-search-res" id="miSearchResult" aria-live="polite"></div>
+    </form>
+    <div class="grid two" style="margin-top:28px">
+      <div class="mini" id="miRank">
+        <div class="sub-h">시즌 랭킹 TOP 10</div>
+        <ol class="mi-list" id="miRankList"></ol>
+      </div>
+      <div class="mini" id="miShop">
+        <div class="sub-h">마일리지 상점 <span class="badge" id="miShopStatus">1월 오픈 예정</span></div>
+        <ul class="mi-shop" id="miShopList"></ul>
+        <p class="mi-shop-sub" id="miShopSub"></p>
+        <p class="desc" style="margin-top:10px">마일리지로 서율의 밤에서 쓸 수 있는 것들. 1월 오픈 · 가격은 바뀔 수 있어요</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="workshop">
+    <div class="label">Workshop</div><h2>제작 공방 엿보기</h2>
+    <p class="lead ws-notice">🍪 보카·플리·녹음·편지 같은 제작템은 서율이 한 땀 한 땀 굽는 중이라 조금 늦을 수 있어요. 오븐에서 나오면 알아서 쏙쏙, 냠냠 맛있게 받아주세요 🤍</p>
+    <div class="ws-chips" id="wsChips"></div>
+    <ul class="ws-list" id="wsList"></ul>
   </section>
 
   <section class="sec reveal" id="archive">
@@ -622,6 +734,215 @@
     const a = document.getElementById('logLink');
     const url = L.url || META.mailyUrl;
     if (a && url) a.href = url;
+  })();
+
+  // ===== 서율 마일리지 / 밤 티어 =====
+  // SEOYUL.mileage = { season:{id,number,beta,ship,emoji,name,label,accent,start,end,startAt,endAt,officialStart,betaServicePoints}, tiers:[{id,short,name,threshold,desc,image}], ranking:[{nickname,points,tier}], shop:{status,items:[{name,price,desc}]} }
+  // mileage.lookup = { '<sha256 hex of normKey(닉네임)>': [{tier,points,remaining,streak}] } (내 점수 찾기, ID 없음)
+  // 키가 없으면 아래 기본값(봇 설정 기본과 동일)으로 폴백합니다. 시즌은 달력 기준 2달(1·3·5·7·9·11월 1일 00:00 KST, 방송 시작일 기준).
+  (function renderMileage() {
+    const FALLBACK_TIERS = [
+      { id: 'first', short: '첫밤', name: '첫 밤',      threshold: 0,     desc: '서율의 밤에 처음 발을 들인 순간. 모든 밤은 여기서 시작돼요.' },
+      { id: 'warm',  short: '따밤', name: '따뜻한 밤',   threshold: 500,   desc: '몇 번의 밤을 함께 보내며 온기가 스며들기 시작했어요.' },
+      { id: 'cozy',  short: '포밤', name: '포근한 밤',   threshold: 2000,  desc: '익숙한 목소리, 편한 자리. 이제 이 방이 포근해요.' },
+      { id: 'deep',  short: '달밤', name: '달 밝은 밤',  threshold: 5000,  desc: '달빛이 환한 밤. 늘 곁에서 서율의 밤을 함께 지키는 사람.' },
+      { id: 'star',  short: '별밤', name: '별 헤는 밤',  threshold: 10000, desc: '별 하나하나 헤아려 온 밤들. 서율의 밤에서 가장 반짝이는 사람 ⭐' }
+    ];
+    const SEASON_FALLBACK = {
+      ship: '서율호', officialStart: '2027-01', dayStartHour: 0, betaServicePoints: 500,
+      list: [
+        { month: 1,  emoji: '❄️', name: '눈꽃 항해',   accent: '#9cc3ea' },
+        { month: 3,  emoji: '🌸', name: '벚꽃 항해',   accent: '#f2a7c3' },
+        { month: 5,  emoji: '🌿', name: '반딧불 항해', accent: '#a8d98a' },
+        { month: 7,  emoji: '🌌', name: '은하수 항해', accent: '#7b8cf0' },
+        { month: 9,  emoji: '🌕', name: '보름달 항해', accent: '#f0c96a' },
+        { month: 11, emoji: '🌠', name: '별똥별 항해', accent: '#c49af0' }
+      ]
+    };
+    // 시즌 ID 'YYYY-MM'(MM=01,03,05,07,09,11). 경계 = 해당 월 1일 h시 KST
+    const seasonIdOf = (ms, h) => {
+      const d = new Date(Number(ms) + (9 - h) * 3600000);
+      const y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, sm = m - ((m - 1) % 2);
+      return y + '-' + String(sm).padStart(2, '0');
+    };
+    const seasonBoundsOf = (id, h) => {
+      const [y, sm] = String(id).split('-').map(Number);
+      return { startAt: Date.UTC(y, sm - 1, 1, h - 9), endAt: Date.UTC(y, sm + 1, 1, h - 9) };
+    };
+    const seasonEntryOf = (month) => SEASON_FALLBACK.list.find(e => e.month === month) || SEASON_FALLBACK.list[0];
+    const seasonInfoOf = (id) => {
+      const h = SEASON_FALLBACK.dayStartHour;
+      const sm = Number(String(id).slice(5, 7));
+      const ent = seasonEntryOf(sm);
+      const b = seasonBoundsOf(id, h);
+      const endDay = new Date(b.endAt + 9 * 3600000 - h * 3600000 - 1).toISOString().slice(0, 10);
+      return {
+        id: String(id), beta: String(id) < SEASON_FALLBACK.officialStart,
+        ship: SEASON_FALLBACK.ship, emoji: ent.emoji, name: ent.name, accent: ent.accent,
+        start: String(id) + '-01', end: endDay, startAt: b.startAt, endAt: b.endAt,
+        officialStart: SEASON_FALLBACK.officialStart, betaServicePoints: SEASON_FALLBACK.betaServicePoints
+      };
+    };
+    const FALLBACK_SHOP = {
+      status: '1월 오픈 예정', subscriberDiscountPct: 20,
+      items: [
+        { name: '신청곡 우선권', price: 200 },
+        { name: '입장 인사 커스텀', price: 1000, perSeason: true, subscriberFree: true },
+        { name: '홈페이지 랭킹 칭호', price: 1500, perSeason: true },
+        { name: '룰렛 1회권', price: 300 },
+        { name: '좌석 업그레이드(TBD)', price: null, disabled: true }
+      ]
+    };
+    const MI = DATA.mileage || null;
+    const seasonEl = document.getElementById('miSeason');
+    const gridEl = document.getElementById('tierGrid');
+    const rankEl = document.getElementById('miRankList');
+    const shopEl = document.getElementById('miShopList');
+    const shopStatusEl = document.getElementById('miShopStatus');
+    if (!seasonEl || !gridEl || !rankEl || !shopEl) return;
+
+    const fmtPt = (n) => Number(n || 0).toLocaleString() + 'pt';
+    const mmdd = (key) => String(key || '').slice(5, 10).replace('-', '.');
+    const HEX = /^#[0-9a-f]{6}$/i;
+
+    // 봇이 보낸 시즌이 유효(현재 진행 중)하면 사용하고, 빈 칸은 달력 기본값으로 채움. 아니면 현재 시각으로 계산
+    function resolveSeason(s) {
+      const now = Date.now();
+      if (s && s.id && Number.isFinite(Number(s.startAt)) && Number.isFinite(Number(s.endAt)) && now < Number(s.endAt)) {
+        const base = seasonInfoOf(s.id);
+        const off = String(s.officialStart || base.officialStart).slice(0, 7);
+        return {
+          id: String(s.id),
+          beta: typeof s.beta === 'boolean' ? s.beta : String(s.id) < off,
+          ship: s.ship || base.ship, emoji: s.emoji != null ? s.emoji : base.emoji, name: s.name || base.name,
+          accent: HEX.test(String(s.accent || '')) ? s.accent : base.accent,
+          start: s.start || base.start, end: s.end || base.end,
+          startAt: Number(s.startAt), endAt: Number(s.endAt), officialStart: off,
+          betaServicePoints: (s.betaServicePoints != null && s.betaServicePoints !== '' && Number.isFinite(Number(s.betaServicePoints))) ? Number(s.betaServicePoints) : base.betaServicePoints
+        };
+      }
+      return seasonInfoOf(seasonIdOf(now, SEASON_FALLBACK.dayStartHour));
+    }
+
+    function draw(mi) {
+      const tiers = (mi && Array.isArray(mi.tiers) && mi.tiers.length) ? mi.tiers : FALLBACK_TIERS;
+
+      // 티어 카드
+      gridEl.innerHTML = tiers.map((t, i) => {
+        const art = t.image
+          ? `<img src="${esc(t.image)}" alt="${esc(t.name)}">`
+          : '<span class="moon"></span>';
+        const th = i === 0 ? '시작' : Number(t.threshold || 0).toLocaleString() + 'pt 부터';
+        return `<div class="tier t${i}"><div class="tier-art${t.image ? ' has-img' : ''}">${art}</div><div class="pad"><div class="short">${esc(t.short)}</div><h3>${esc(t.name)}</h3><div class="th">${th}</div><p class="desc">${esc(t.desc)}</p></div></div>`;
+      }).join('');
+
+      // 시즌 헤더: 서율호 · 항해 이름 (+베타) / 🚀 진행 바
+      const s = resolveSeason(mi && mi.season);
+      const span = s.endAt - s.startAt;
+      const pct = span > 0 ? Math.min(100, Math.max(0, Math.round((Date.now() - s.startAt) / span * 100))) : 0;
+      let html = `<div class="mi-ship"><span class="mi-ship-nm">${esc(s.ship)} · ${esc(s.emoji)} ${esc(s.name)}</span>${s.beta ? '<span class="badge mi-beta">베타</span>' : ''}</div>`
+        + `<div class="mi-voyage"><span class="mi-dates">${esc(mmdd(s.start))} – ${esc(mmdd(s.end))}</span><span class="mi-track" style="--p:${pct}%"><span class="mi-prog"><i style="width:${pct}%"></i></span><b class="mi-rocket" aria-hidden="true">🚀</b></span><span class="mi-pct">${pct}%</span></div>`;
+      if (s.beta) {
+        const next = seasonInfoOf(s.officialStart);
+        const pts = Number(s.betaServicePoints) || 0;
+        const sorted = tiers.slice().sort((a, b) => Number(a.threshold || 0) - Number(b.threshold || 0));
+        const hit = sorted.filter(t => Number(t.threshold || 0) <= pts).pop() || sorted[0] || {};
+        html += `<p class="mi-beta-note">베타 항해 중이에요. ${Number(s.officialStart.slice(5, 7))}월 1일, 시즌 1 ${esc(next.emoji)} ${esc(next.name)} 출항과 함께 마일리지가 새로 시작돼요. 베타 기간에 체크인한 분은 서비스 마일리지 ${esc(pts.toLocaleString())}pt로 ${esc(hit.short || '')}에서 출발해요.</p>`;
+      }
+      seasonEl.innerHTML = html;
+      const secEl = document.getElementById('mileage');
+      if (secEl) secEl.style.setProperty('--season-accent', s.accent);
+
+      // 시즌 랭킹 TOP 10
+      const shortOf = (id) => { const t = tiers.find(x => x.id === id); return t ? t.short : (tiers[0] ? tiers[0].short : ''); };
+      const ranking = (mi && Array.isArray(mi.ranking)) ? mi.ranking.slice(0, 10) : [];
+      rankEl.innerHTML = ranking.length
+        ? ranking.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="nm">${esc(r.nickname)}</span><span class="mi-badge">${esc(shortOf(r.tier))}</span><span class="pt">${esc(fmtPt(r.points))}</span></li>`).join('')
+        : '<li class="desc">아직 집계 전이에요. 방송에서 !체크인 하면 여기서 확인할 수 있어요.</li>';
+
+      // 마일리지 상점
+      const shop = (mi && mi.shop) || {};
+      const useShop = (Array.isArray(shop.items) && shop.items.length) ? shop : FALLBACK_SHOP;
+      const items = useShop.items;
+      if (shopStatusEl) shopStatusEl.textContent = shop.status || FALLBACK_SHOP.status;
+      shopEl.innerHTML = items.map(it => {
+        const tag = it.perSeason ? '<span class="mi-tag">시즌당 1회</span>' : '';
+        const pr = it.disabled ? '준비 중' : (it.price ? esc(fmtPt(it.price)) : '미정');
+        return `<li><span>${esc(it.name)}${tag}</span><span class="pr">${pr}</span></li>`;
+      }).join('');
+      const subEl = document.getElementById('miShopSub');
+      if (subEl) {
+        const pct = Number(useShop.subscriberDiscountPct) || 0;
+        const free = items.find(it => it.subscriberFree && !it.disabled);
+        subEl.textContent = pct > 0 ? `구독자 ${pct}% 할인` + (free ? ` · ${free.name}은 구독자 무료` : '') : '';
+      }
+      CUR = mi || null;
+    }
+
+    // ===== 내 점수 찾기 (닉네임 → SHA-256 → mileage.lookup) =====
+    let CUR = MI;
+    const normKey = (s) => String(s).normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+    }
+    const searchForm = document.getElementById('miSearch');
+    const searchInput = document.getElementById('miSearchInput');
+    const searchRes = document.getElementById('miSearchResult');
+    let searchSeq = 0;
+    if (searchForm && searchInput && searchRes) searchForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const seq = ++searchSeq;
+      const msg = (t) => { searchRes.innerHTML = `<p class="desc">${esc(t)}</p>`; };
+      const mi = CUR;
+      const lookup = mi && mi.lookup && typeof mi.lookup === 'object' ? mi.lookup : null;
+      if (!lookup) return msg('검색 준비 중이에요');
+      if (!(window.crypto && crypto.subtle && window.TextEncoder)) return msg('이 브라우저에서는 검색할 수 없어요');
+      const key = normKey(searchInput.value);
+      if (!key) return msg('닉네임을 입력해 주세요');
+      let hex;
+      try { hex = await sha256Hex(key); } catch (e) { return msg('이 브라우저에서는 검색할 수 없어요'); }
+      if (seq !== searchSeq) return;
+      const hits = Array.isArray(lookup[hex]) ? lookup[hex] : [];
+      if (!hits.length) return msg('찾을 수 없어요. 방송에서 !체크인 했는지 확인해 주세요');
+      const tiers = (Array.isArray(mi.tiers) && mi.tiers.length) ? mi.tiers : FALLBACK_TIERS;
+      const sorted = tiers.slice().sort((a, b) => Number(a.threshold || 0) - Number(b.threshold || 0));
+      const shown = searchInput.value.trim();
+      let html = hits.length > 1 ? `<div class="mi-dup">같은 닉네임 ${hits.length}명</div>` : '';
+      html += hits.map(h => {
+        const i = sorted.findIndex(t => t.id === h.tier);
+        const t = sorted[i] || sorted[0] || {};
+        const next = i >= 0 ? sorted[i + 1] : null;
+        const rem = Number(h.remaining);
+        const toNext = (next && h.remaining != null && Number.isFinite(rem))
+          ? `다음 ${esc(next.short)}까지 ${esc(fmtPt(rem))}` : '최고 티어 ⭐';
+        return `<div class="mi-card"><div class="mi-card-hd"><span class="mi-badge">${esc(t.short)}</span><b>${esc(t.name)}</b><span class="mi-dup">${esc(shown)}</span></div>`
+          + `<div class="mi-card-st"><span>시즌 마일리지 ${esc(fmtPt(h.points))}</span><span>${toNext}</span><span>연속 출석 ${esc(Number(h.streak || 0).toLocaleString())}일</span></div></div>`;
+      }).join('');
+      searchRes.innerHTML = html;
+    });
+
+    window.__renderMileage = draw;
+    draw(MI);
+  })();
+
+  // ===== 제작 공방 엿보기 =====
+  // SEOYUL.workshop = { counts:[{type,stage,count}], items:[{type,stage,nickname?}] } (공개 ON 항목만, 닉네임 표시 ON일 때만 nickname)
+  (function renderWorkshop() {
+    const chipsEl = document.getElementById('wsChips');
+    const listEl = document.getElementById('wsList');
+    if (!chipsEl || !listEl) return;
+    const STAGE_CLS = { '대기': 's0', '녹음 중': 's1', '편집 중': 's2', '전달 완료': 's3' };
+    function draw(ws) {
+      const counts = (ws && Array.isArray(ws.counts)) ? ws.counts.filter(c => c && Number(c.count) > 0) : [];
+      const items = (ws && Array.isArray(ws.items)) ? ws.items.filter(Boolean) : [];
+      chipsEl.innerHTML = counts.map(c => `<span class="ws-chip">${esc(c.type)} ${esc(Number(c.count))} · ${esc(c.stage)}</span>`).join('');
+      listEl.innerHTML = items.length
+        ? items.map(it => `<li><span class="ws-type">${esc(it.type)}</span><span class="ws-nick">${it.nickname ? esc(it.nickname) : ''}</span><span class="ws-stage ${STAGE_CLS[it.stage] || 's0'}">${esc(it.stage)}</span></li>`).join('')
+        : '<li class="desc">아직 공개된 제작템이 없어요</li>';
+    }
+    window.__renderWorkshop = draw;
+    draw(DATA.workshop || null);
   })();
 
   // ===== 서율로그 지난 호 목록 (최근 소식) =====
