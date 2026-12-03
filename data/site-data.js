@@ -249,6 +249,10 @@ window.SEOYUL = {
         "tag": "내 마법사 동주 !",
         "note": "누구보다 큰 마음을 건네면서, 그저 내 행복을 바라는 동주를 어떻게 예뻐하지 않을 수 있지 🫳🏻",
         "image": "assets/mvp/2026-12-03_스크린샷-2026-12-03-122239_f7612b.png"
+      },
+      "2026-12-03": {
+        "name": "greed",
+        "note": "이제 그대의 마음의 소리가 없으면 방송이 조금은 허전해버려,,"
       }
     },
     "heart": {
@@ -262,6 +266,9 @@ window.SEOYUL = {
       },
       "2026-12-02": {
         "name": "서 동 주"
+      },
+      "2026-12-03": {
+        "name": "썬 냠"
       }
     }
   },
@@ -277,11 +284,15 @@ window.SEOYUL = {
       },
       {
         "season": "크리스마스",
-        "image": "assets/firstspoon/2026-12-03_kakaotalk-20261203-16243_a2858f.jpg"
+        "image": "assets/firstspoon/2026-12-03_kakaotalk-20261204-01551_e5f1e7.jpg"
       }
     ]
   },
   "archive": [
+    {
+      "image": "assets/archive/2026-12-03_kakaotalk-20261204-01522_649dd6.jpg",
+      "label": "12/03 23:00"
+    },
     {
       "image": "assets/archive/2026-12-03_kakaotalk-20261203-09575_9834e2.jpg",
       "label": "12/2 23:00"
@@ -401,7 +412,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-03T07:32:00.580Z",
+  "updatedAt": "2026-12-03T17:01:43.297Z",
   "guide": {
     "items": [
       {
@@ -463,5 +474,274 @@ window.SEOYUL = {
         "place": "reactions"
       }
     ]
+  },
+  "mileage": {
+    "updatedAt": "2026-12-03T17:01:43.295Z",
+    "season": {
+      "id": "2026-11",
+      "number": 0,
+      "beta": true,
+      "ship": "서율호",
+      "emoji": "🌠",
+      "name": "별똥별 항해",
+      "label": "🌠 별똥별 항해 (베타)",
+      "accent": "#c49af0",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "startAt": 1793458800000,
+      "endAt": 1798729200000,
+      "officialStart": "2027-01-01",
+      "betaServicePoints": 500
+    },
+    "tiers": [
+      {
+        "id": "first",
+        "short": "첫밤",
+        "name": "첫 밤",
+        "threshold": 0,
+        "desc": "서율의 밤에 처음 발을 들인 순간. 모든 밤은 여기서 시작돼요.",
+        "image": ""
+      },
+      {
+        "id": "warm",
+        "short": "따밤",
+        "name": "따뜻한 밤",
+        "threshold": 500,
+        "desc": "몇 번의 밤을 함께 보내며 온기가 스며들기 시작했어요.",
+        "image": ""
+      },
+      {
+        "id": "cozy",
+        "short": "포밤",
+        "name": "포근한 밤",
+        "threshold": 2000,
+        "desc": "익숙한 목소리, 편한 자리. 이제 이 방이 포근해요.",
+        "image": ""
+      },
+      {
+        "id": "deep",
+        "short": "달밤",
+        "name": "달 밝은 밤",
+        "threshold": 5000,
+        "desc": "달빛이 환한 밤. 늘 곁에서 서율의 밤을 함께 지키는 사람.",
+        "image": ""
+      },
+      {
+        "id": "star",
+        "short": "별밤",
+        "name": "별 헤는 밤",
+        "threshold": 10000,
+        "desc": "별 하나하나 헤아려 온 밤들. 서율의 밤에서 가장 반짝이는 사람 ⭐",
+        "image": ""
+      }
+    ],
+    "ranking": [
+      {
+        "nickname": "greed",
+        "points": 355,
+        "tier": "first"
+      },
+      {
+        "nickname": "ᴄʜɪɴ",
+        "points": 341,
+        "tier": "first"
+      },
+      {
+        "nickname": "서  동  주",
+        "points": 277,
+        "tier": "first"
+      },
+      {
+        "nickname": "태 .*",
+        "points": 269,
+        "tier": "first"
+      },
+      {
+        "nickname": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩",
+        "points": 196,
+        "tier": "first"
+      },
+      {
+        "nickname": "자두",
+        "points": 172,
+        "tier": "first"
+      },
+      {
+        "nickname": "서 율",
+        "points": 142,
+        "tier": "first"
+      },
+      {
+        "nickname": "서율 손가락",
+        "points": 123,
+        "tier": "first"
+      },
+      {
+        "nickname": "다정한 동그라미",
+        "points": 96,
+        "tier": "first"
+      },
+      {
+        "nickname": "ＢＲ I ＣＫ🝀",
+        "points": 73,
+        "tier": "first"
+      }
+    ],
+    "lookup": {
+      "b49e50f68b3c89cbd008b6c23dbf765c1f1a2e6b7203a2f1dda1c79b8c525d06": [
+        {
+          "tier": "first",
+          "points": 123,
+          "remaining": 377,
+          "streak": 1
+        }
+      ],
+      "32089ef509a284f4032f968e4d698e78ad0c5ac774ce44797cb5ac292e07a441": [
+        {
+          "tier": "first",
+          "points": 196,
+          "remaining": 304,
+          "streak": 1
+        }
+      ],
+      "5c06fdc004d43abd56c9547247ea057c2936799c10baf304f39d13f6828c7eba": [
+        {
+          "tier": "first",
+          "points": 142,
+          "remaining": 358,
+          "streak": 1
+        }
+      ],
+      "8535a38ad1a6a4e59ab9d93269627bf211177d96c208ce2472dc6fb6783699b0": [
+        {
+          "tier": "first",
+          "points": 96,
+          "remaining": 404,
+          "streak": 1
+        }
+      ],
+      "40a89f36c67d3783583539576369e9da8558c71c5a45f2317b07e5c6279535a9": [
+        {
+          "tier": "first",
+          "points": 269,
+          "remaining": 231,
+          "streak": 1
+        }
+      ],
+      "582859ea2eaf02b7efe9a0b0f3b06c2afdd4f98cab2dbc954de11887d6195230": [
+        {
+          "tier": "first",
+          "points": 0,
+          "remaining": 500,
+          "streak": 0
+        }
+      ],
+      "1571a8406a0eaece47e89521fce242abd36e0ac2081061be2b51ca92a6cded25": [
+        {
+          "tier": "first",
+          "points": 277,
+          "remaining": 223,
+          "streak": 1
+        }
+      ],
+      "53a17036797974d37fceb2d7d1de25b2ac03e930ace7eecd9ae321a647c2282e": [
+        {
+          "tier": "first",
+          "points": 341,
+          "remaining": 159,
+          "streak": 1
+        }
+      ],
+      "68a758d73eb8c80aaaba86d4da17d16bcb5b7917b54fb7813d0bbbdaed5c5f05": [
+        {
+          "tier": "first",
+          "points": 172,
+          "remaining": 328,
+          "streak": 1
+        }
+      ],
+      "3fba7b30e1dec7eba0ed1b6052f6163650c29c243e39c595fdfffd295080b930": [
+        {
+          "tier": "first",
+          "points": 355,
+          "remaining": 145,
+          "streak": 1
+        }
+      ],
+      "f4c62813425b9f0dea04d39c931f9b68f09024a895be08c88a377211c4808380": [
+        {
+          "tier": "first",
+          "points": 43,
+          "remaining": 457,
+          "streak": 1
+        }
+      ],
+      "4fa0d8d89bc1b1266a0da0a35c1075aed6ba923d5a34a9cd561fca8fe457d15e": [
+        {
+          "tier": "first",
+          "points": 73,
+          "remaining": 427,
+          "streak": 1
+        }
+      ],
+      "21319a7b6353f323654b1205c07fc3e425333402a1db870080e43b74b9f245c2": [
+        {
+          "tier": "first",
+          "points": 56,
+          "remaining": 444,
+          "streak": 1
+        }
+      ]
+    },
+    "shop": {
+      "status": "1월 오픈 예정",
+      "subscriberDiscountPct": 20,
+      "items": [
+        {
+          "name": "신청곡 우선권",
+          "price": 200,
+          "desc": "",
+          "perSeason": false,
+          "subscriberFree": false,
+          "disabled": false
+        },
+        {
+          "name": "입장 인사 커스텀",
+          "price": 1000,
+          "desc": "",
+          "perSeason": true,
+          "subscriberFree": true,
+          "disabled": false
+        },
+        {
+          "name": "홈페이지 랭킹 칭호",
+          "price": 1500,
+          "desc": "",
+          "perSeason": true,
+          "subscriberFree": false,
+          "disabled": false
+        },
+        {
+          "name": "룰렛 1회권",
+          "price": 300,
+          "desc": "",
+          "perSeason": false,
+          "subscriberFree": false,
+          "disabled": false
+        },
+        {
+          "name": "좌석 업그레이드(TBD)",
+          "price": null,
+          "desc": "",
+          "perSeason": false,
+          "subscriberFree": false,
+          "disabled": true
+        }
+      ]
+    }
+  },
+  "workshop": {
+    "counts": [],
+    "items": []
   }
 };
