@@ -293,7 +293,7 @@ window.SEOYUL = {
       },
       {
         "season": "크리스마스",
-        "image": "assets/firstspoon/2026-12-03_kakaotalk-20261204-01551_e5f1e7.jpg"
+        "image": "assets/firstspoon/2026-12-04_kakaotalk-20261205-02424_5f0ca8.jpg"
       }
     ]
   },
@@ -421,7 +421,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-04T17:38:48.173Z",
+  "updatedAt": "2026-12-04T17:44:00.274Z",
   "guide": {
     "items": [
       {

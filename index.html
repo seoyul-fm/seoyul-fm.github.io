@@ -250,7 +250,8 @@
      카드(.m)는 overflow:visible 이라 모서리(border-radius) 밖으로 배지가 나와도 사진
      라운딩은 그대로이고, 위쪽은 .reel 의 padding-top 공간으로 안 잘린다. */
   .reel .m .new-badge{position:absolute;top:-11px;right:-8px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:linear-gradient(120deg,var(--purple),var(--mint));color:#fff;box-shadow:0 4px 12px rgba(139,111,209,.45);z-index:3;pointer-events:none}
-  .reel-hint{font-size:12px;text-align:center;color:var(--muted);opacity:.85;margin-top:12px;letter-spacing:.02em}
+  .reel-hint{font-size:12px;text-align:right;color:var(--muted);opacity:.85;margin-top:12px;letter-spacing:.02em}
+  .reel-hint.reel-notice{margin-top:4px}
   .lightbox{position:fixed;inset:0;z-index:100;background:rgba(30,26,45,.86);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:24px}
   .lightbox.on{display:flex}
   .lightbox img{max-width:92vw;max-height:82vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:block}
@@ -567,6 +568,7 @@
       </div>
     </div>
     <p class="reel-hint">‹ 좌우로 넘겨 보기 · 사진을 누르면 크게 볼 수 있어요 ›</p>
+    <p class="reel-hint reel-notice">🎆 아카이브는 1,000스푼 이상 후원 이펙트를 기록해요</p>
     <div style="margin-top:18px"><a class="btn pl" id="archiveSubmit" href="#" target="_blank" rel="noopener" style="display:none">📸 내 순간 기록하기</a></div>
   </section>
 
