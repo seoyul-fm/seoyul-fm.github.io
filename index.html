@@ -602,6 +602,17 @@
 
 <script src="./data/site-data.js"></script>
 <script>
+  // 베타 기능(마일리지·제작 공방)은 컨트롤 센터 '공개 설정'에서 켠 것만 보여요. 플래그가 없으면 숨김.
+  (function hideBetaSections() {
+    const PF = (window.SEOYUL && window.SEOYUL.publicFeatures) || {};
+    ['mileage', 'workshop'].forEach((id) => {
+      if (PF[id] === true) return;
+      const sec = document.getElementById(id);
+      if (sec) sec.remove();
+      document.querySelectorAll('.links a[href="#' + id + '"]').forEach(a => a.remove());
+    });
+  })();
+
   const nav = document.getElementById('nav');
   const links = [...document.querySelectorAll('.links a')];
   const map = {};
