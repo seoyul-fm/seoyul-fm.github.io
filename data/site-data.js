@@ -262,6 +262,20 @@ window.SEOYUL = {
       },
       "2026-12-05": {
         "status": "off"
+      },
+      "2026-12-06": {
+        "name": "태",
+        "note": "나는야 밤 열한 시만 되면 나타나는 태의 스노우볼 :)\n그리고 아직은 조금 이르지만, 곧 시작될 태의 새로운 도전도 마음깊이 응원해요\n내일 조심히 와요 > <",
+        "image": "assets/mvp/2026-12-06_스크린샷-2026-12-07-012608_3a9b86.png"
+      },
+      "2026-12-12": {
+        "status": "off"
+      },
+      "2026-12-19": {
+        "status": "off"
+      },
+      "2026-12-26": {
+        "status": "off"
       }
     },
     "heart": {
@@ -284,6 +298,9 @@ window.SEOYUL = {
       },
       "2026-12-05": {
         "status": "off"
+      },
+      "2026-12-06": {
+        "name": "태"
       }
     }
   },
@@ -304,6 +321,18 @@ window.SEOYUL = {
     ]
   },
   "archive": [
+    {
+      "image": "assets/archive/2026-12-06_kakaotalk-20261207-01205_2c7f86.jpg",
+      "label": "12/6 23:00"
+    },
+    {
+      "image": "assets/archive/2026-12-06_kakaotalk-20261207-01205_84a5df.jpg",
+      "label": "12/6 23:00"
+    },
+    {
+      "image": "assets/archive/2026-12-06_kakaotalk-20261207-00233_3c798b.jpg",
+      "label": "12/6 23:00"
+    },
     {
       "image": "assets/archive/2026-12-03_kakaotalk-20261204-01522_649dd6.jpg",
       "label": "12/03 23:00"
@@ -427,7 +456,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-06T09:33:13.323Z",
+  "updatedAt": "2026-12-06T16:28:12.942Z",
   "guide": {
     "items": [
       {
@@ -477,7 +506,7 @@ window.SEOYUL = {
         "pinned": false,
         "date": "2026-11-29",
         "title": "리액션 & 실드 ⁀➷♥",
-        "body": "위 박제 기준과 별개로, 그 외 리액션(여기서 확인!)은 실드로 방어할 수 있습니다.\n\n⊹ 실드는 한 번 선언하면 어떤 경우에도 번복 불가예요.\n⊹ 리액션 양도는 금지예요.",
+        "body": "위 박제 기준과 별개로, 그 외 리액션은 실드로 방어할 수 있습니다.\n\n⊹ 실드는 한 번 선언하면 어떤 경우에도 번복 불가예요.\n⊹ 리액션 양도는 금지예요.",
         "place": "reactions"
       },
       {
