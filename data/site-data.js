@@ -308,7 +308,7 @@ window.SEOYUL = {
     "seasons": [
       {
         "season": "Spoon Awards",
-        "image": "assets/firstspoon/2026-11-28_kakaotalk-20261128-14063_09b1c4.jpg"
+        "image": "assets/firstspoon/2026-12-06_kakaotalk-20261207-01324_1560fc.jpg"
       },
       {
         "season": "가을",
@@ -316,7 +316,7 @@ window.SEOYUL = {
       },
       {
         "season": "크리스마스",
-        "image": "assets/firstspoon/2026-12-04_kakaotalk-20261205-02424_5f0ca8.jpg"
+        "image": "assets/firstspoon/2026-12-06_kakaotalk-20261207-01313_71b1c9.jpg"
       }
     ]
   },
@@ -456,7 +456,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-06T16:28:12.942Z",
+  "updatedAt": "2026-12-06T16:33:06.439Z",
   "guide": {
     "items": [
       {
