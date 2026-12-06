@@ -456,7 +456,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-06T16:33:06.439Z",
+  "updatedAt": "2026-12-06T16:44:29.225Z",
   "guide": {
     "items": [
       {
