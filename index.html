@@ -207,6 +207,7 @@
   .cal-ev.off{background:#efecf5;color:var(--muted)}
   .cal-ev.bday{background:#d7eff1;color:var(--mint)}
   .cal-ev.event{background:#e3f3ea;color:var(--green)}
+  .cal-ev.pub{background:#fdeccf;color:#a2631b}
   @media(max-width:600px){.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-cell{min-height:54px;padding:5px;overflow:hidden}.cal-ev{font-size:10px;padding:2px 4px;white-space:normal;word-break:keep-all}}
   .reel-wrap{position:relative}
   .content-reel{display:flex;gap:16px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x proximity;scroll-behavior:smooth;scrollbar-width:none;justify-content:safe center}
@@ -356,6 +357,17 @@
   .ws-stage.s1{background:#fdeccf;color:#a2631b}
   .ws-stage.s2{background:#efe9fb;color:var(--purple-deep)}
   .ws-stage.s3{background:#e3f3ea;color:var(--green)}
+  .ws-stage.s4{background:#e9f1fb;color:#3d5f8f}
+  .ws-list li.ws-item{flex-direction:column;align-items:stretch;gap:6px;padding:12px 6px}
+  .ws-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
+  .ws-title{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+  .ws-meta{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--muted);min-width:0}
+  .ws-meta .ws-nick{flex:0 1 auto;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+  .ws-excuse{position:relative;align-self:flex-start;max-width:100%;margin-top:7px;padding:9px 13px 10px;border-radius:14px;background:#f6f1ff;border:1px solid #e6dcfa;font-size:13px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+  .ws-excuse::before{content:'';position:absolute;top:-7px;left:20px;width:12px;height:12px;background:#f6f1ff;border-left:1px solid #e6dcfa;border-top:1px solid #e6dcfa;transform:rotate(45deg)}
+  .ws-excuse-label{display:block;font-size:11px;font-weight:800;color:var(--purple-deep);margin-bottom:2px}
+  .ws-sub{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .ws-list .ws-sub li.ws-item{padding:0;border-bottom:0;gap:3px}
 
   @media(max-width:760px){
     .nav-in{gap:12px;padding:0 16px}.links{gap:12px}
@@ -469,6 +481,7 @@
       <span><i class="dot" style="background:var(--mint)"></i> 생일</span>
       <span><i class="dot" style="background:var(--green)"></i> 이벤트</span>
       <span><i class="dot" style="background:var(--muted)"></i> 휴방</span>
+      <span id="legendPub"><i class="dot" style="background:#e0a84f"></i> 발행 예정</span>
     </div>
     <div class="cal-grid" id="cal"></div>
     <p class="lead" style="margin-top:18px">스케줄은 이번 주까지 공개돼요.<br>당일 변동사항은 스푼 공지, 율무들에게는 단톡방 공지로 안내됩니다.</p>
@@ -940,18 +953,54 @@
   })();
 
   // ===== 제작 공방 엿보기 =====
-  // SEOYUL.workshop = { counts:[{type,stage,count}], items:[{type,stage,nickname?}] } (공개 ON 항목만, 닉네임 표시 ON일 때만 nickname)
+  // SEOYUL.workshop = { excuseLabel, counts:[{type,stage,count}], items:[{type,title,stage,dueText?,scheduleNote?,excuse?,nickname?,requestedText?}], deadlines?:[{date,type,title}] }
+  // 공개 ON 항목만 들어와요. nickname 은 닉네임 표시 ON, excuse 는 변명 표시 ON, requestedText 는 컨트롤 센터에서 요청일 표시를 켰을 때만.
+  // scheduleNote(일정 메모, 예: "1월 이후 제작 예정")가 있으면 마감 날짜 대신 그 글을 보여요. 단계 "제작 예정" = 아직 시작 전 + 일정 메모.
+  // 같은 변명 글이 2건 이상이면 그 항목들을 한 묶음으로 모으고 말풍선은 묶음 아래에 한 번만 보여요.
   (function renderWorkshop() {
     const chipsEl = document.getElementById('wsChips');
     const listEl = document.getElementById('wsList');
     if (!chipsEl || !listEl) return;
-    const STAGE_CLS = { '대기': 's0', '녹음 중': 's1', '편집 중': 's2', '전달 완료': 's3' };
+    const STAGE_CLS = { '대기': 's0', '제작 예정': 's4', '작업 중': 's1', '완료': 's3', '녹음 중': 's1', '편집 중': 's2', '전달 완료': 's3' };
+    const excuseOf = it => String(it.excuse == null ? '' : it.excuse).trim();
+    // 종류·제목·단계 + 일정(일정 메모가 있으면 날짜 대신 그 글)·닉네임·요청일
+    function body(it) {
+      const meta = [];
+      if (it.scheduleNote) meta.push(`<span class="ws-due ws-plan">🗓 ${esc(it.scheduleNote)}</span>`);
+      else if (it.dueText) meta.push(`<span class="ws-due">⏰ ${esc(it.dueText)}</span>`);
+      if (it.nickname) meta.push(`<span class="ws-nick"><span class="ws-nick-name">${esc(it.nickname)}</span> 님</span>`);
+      if (it.requestedText) meta.push(`<span class="ws-req">${esc(it.requestedText)}</span>`);
+      return `<div class="ws-top"><span class="ws-type">${esc(it.type)}</span><span class="ws-title">${esc(it.title || '')}</span><span class="ws-stage ${STAGE_CLS[it.stage] || 's0'}">${esc(it.stage)}</span></div>`
+        + (meta.length ? `<div class="ws-meta">${meta.join('')}</div>` : '');
+    }
+    function bubble(text, label) {
+      return `<div class="ws-excuse"><span class="ws-excuse-label">${esc(label)}</span>${esc(text)}</div>`;
+    }
+    function row(it, label) {
+      const ex = excuseOf(it);
+      return '<li class="ws-item">' + body(it) + (ex ? bubble(ex, label) : '') + '</li>';
+    }
+    // 같은 변명 글(앞뒤 공백 제외)이 2건 이상이면 첫 항목 자리에 한 묶음으로 모으고 말풍선은 묶음 아래에 한 번만
+    function rows(items, label) {
+      const count = new Map();
+      items.forEach(it => { const k = excuseOf(it); if (k) count.set(k, (count.get(k) || 0) + 1); });
+      const done = new Set();
+      return items.map(it => {
+        const k = excuseOf(it);
+        if (!k || count.get(k) < 2) return row(it, label);
+        if (done.has(k)) return '';
+        done.add(k);
+        return '<li class="ws-item ws-group"><ul class="ws-sub">'
+          + items.filter(x => excuseOf(x) === k).map(x => '<li class="ws-item">' + body(x) + '</li>').join('')
+          + '</ul>' + bubble(k, label) + '</li>';
+      }).join('');
+    }
     function draw(ws) {
       const counts = (ws && Array.isArray(ws.counts)) ? ws.counts.filter(c => c && Number(c.count) > 0) : [];
       const items = (ws && Array.isArray(ws.items)) ? ws.items.filter(Boolean) : [];
       chipsEl.innerHTML = counts.map(c => `<span class="ws-chip">${esc(c.type)} ${esc(Number(c.count))} · ${esc(c.stage)}</span>`).join('');
       listEl.innerHTML = items.length
-        ? items.map(it => `<li><span class="ws-type">${esc(it.type)}</span><span class="ws-nick">${it.nickname ? esc(it.nickname) : ''}</span><span class="ws-stage ${STAGE_CLS[it.stage] || 's0'}">${esc(it.stage)}</span></li>`).join('')
+        ? rows(items, (ws && ws.excuseLabel) || '🙈 서율의 변명')
         : '<li class="desc">아직 공개된 제작템이 없어요</li>';
     }
     window.__renderWorkshop = draw;
@@ -989,6 +1038,12 @@
     const wd = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
     let dy = now.getFullYear(), dm = now.getMonth();
     let navLbl = null;
+    // 제작 공방 "발행 예정": 공개 항목의 마감일. 제작 공방 공개 + 컨트롤 센터 "스케줄 달력에 발행 예정 표시"가 켜져 있을 때만 데이터가 있어요.
+    const PUB = {};
+    if (DATA.publicFeatures && DATA.publicFeatures.workshop === true && DATA.workshop && Array.isArray(DATA.workshop.deadlines)) {
+      DATA.workshop.deadlines.forEach(x => { if (x && /^\d{4}-\d{2}-\d{2}$/.test(x.date)) (PUB[x.date] = PUB[x.date] || []).push(x); });
+    }
+    if (!Object.keys(PUB).length) { const lg = document.getElementById('legendPub'); if (lg) lg.remove(); }
 
     function draw() {
       const y = dy, m = dm;
@@ -1025,6 +1080,8 @@
           chips += `<div class="cal-ev ${ev.type}">${esc(ev.label)}${t ? ' ' + esc(t) : ''}</div>`;
         }
         if (bday) chips += `<div class="cal-ev bday">🎂 ${esc(bday.name || '생일')}</div>`;
+        const pubs = PUB[diso]; // 예정이라 아직 공개 전인 날(흐린 칸)에도 표시
+        if (pubs) chips += `<div class="cal-ev pub" title="${esc(pubs.map(p => p.title || p.type || '').filter(Boolean).join(', '))}">📮 발행 예정${pubs.length > 1 ? ' ' + pubs.length : ''}</div>`;
         html += `<div class="cal-cell${(isCurMonth && diso === tIso) ? ' now' : ''}${future ? ' future' : ''}"><div class="cd">${d}</div>${chips}</div>`;
       }
       cal.innerHTML = html;
