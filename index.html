@@ -281,6 +281,18 @@
   .gitem.open .gchev{transform:rotate(90deg)}
   .gbody{max-height:0;overflow:hidden;transition:max-height .35s ease;color:#5b5568;font-size:14px;line-height:1.85;padding:0 18px}
   .gitem.open .gbody{max-height:1200px;padding:2px 18px 18px}
+  /* 설명서 — 명령어 안내 · 룰렛 메뉴판 · 리액션 */
+  .gbot{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .gbot .mini{min-width:0}
+  #gReaction{grid-column:1/-1}
+  .gcmd-g{margin-top:14px;font-size:11px;font-weight:800;color:var(--purple-deep)}
+  .gcmd-g:first-child{margin-top:0}
+  .gcmd-r{display:flex;flex-wrap:wrap;gap:2px 10px;padding:7px 2px;border-bottom:1px dashed var(--line);font-size:14px;min-width:0}
+  .gcmd-r .cmd{min-width:0;overflow-wrap:anywhere}
+  .gcmd-r .desc{flex:1 1 9em;min-width:0;overflow-wrap:anywhere}
+  .groul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .groul li{max-width:100%;font-size:13px;font-weight:700;padding:6px 12px;border-radius:20px;background:#efe9fb;color:var(--purple-deep);overflow-wrap:anywhere}
+  .grx{font-size:14px;line-height:1.85;color:#5b5568;overflow-wrap:anywhere}
   footer{max-width:1040px;margin:0 auto;padding:40px;color:var(--muted);font-size:13px;text-align:center}
   footer a{color:var(--purple);font-weight:700}
 
@@ -343,6 +355,10 @@
   .mi-card-st{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px;color:var(--muted)}
   .mi-card-st span{white-space:nowrap}
   .mi-dup{font-size:12px;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+  /* 랭킹 칭호: 닉네임 뒤 작은 글씨. 자리가 모자라면 아래 줄로 내려가고 줄을 넓히지 않아요 */
+  .mi-title{min-width:0;max-width:100%;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+  .mi-list .nm.has-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;white-space:normal}
+  .mi-list .nk{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
   /* ===== 제작 공방 엿보기 ===== */
   .ws-notice{margin-top:10px}
@@ -392,6 +408,7 @@
     .links a:last-child{border-bottom:0}
     html{scroll-padding-top:66px}
     .tier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .gbot{grid-template-columns:1fr}
   }
   @media(max-width:480px){
     main{padding:0 14px}.sec{padding:52px 0}
@@ -472,6 +489,11 @@
       <span data-f="benefit">🎁 혜택·기준</span>
     </div>
     <div class="gacc" id="gacc"></div>
+    <div class="gbot" id="menuboard">
+      <div class="mini" id="gCmd"><div class="sub-h">명령어 안내</div><div class="gcmd" id="gCmdList"></div></div>
+      <div class="mini" id="gRoulette"><div class="sub-h">룰렛 메뉴판</div><ul class="groul" id="gRouletteList"></ul></div>
+      <div class="mini" id="gReaction"><div class="sub-h">리액션</div><div class="grx" id="gReactionBody"></div></div>
+    </div>
   </section>
 
   <section class="sec reveal" id="schedule">
@@ -553,14 +575,14 @@
     </form>
     <div class="grid two" style="margin-top:28px">
       <div class="mini" id="miRank">
-        <div class="sub-h">시즌 랭킹 TOP 10</div>
+        <div class="sub-h">시즌 랭킹 TOP 5</div>
         <ol class="mi-list" id="miRankList"></ol>
       </div>
       <div class="mini" id="miShop">
         <div class="sub-h">마일리지 상점 <span class="badge" id="miShopStatus">1월 오픈 예정</span></div>
         <ul class="mi-shop" id="miShopList"></ul>
         <p class="mi-shop-sub" id="miShopSub"></p>
-        <p class="desc" style="margin-top:10px">마일리지로 서율의 밤에서 쓸 수 있는 것들. 1월 오픈 · 가격은 바뀔 수 있어요</p>
+        <p class="desc" id="miShopNote" style="margin-top:10px">마일리지로 서율의 밤에서 쓸 수 있는 것들. 1월 오픈 · 가격은 바뀔 수 있어요</p>
       </div>
     </div>
   </section>
@@ -739,6 +761,30 @@
     }
   })();
 
+  // ===== 설명서 — 명령어 안내 · 룰렛 메뉴판 · 리액션 (#menuboard) =====
+  // SEOYUL.botGuide = { commands:[{group,items:[{cmd,desc}]}], roulette:['항목 이름', …] } (봇 설정에서 자동으로 나와요. 확률은 없어요)
+  // SEOYUL.guide.reactionBlock = 리액션 칸 글(줄바꿈 그대로). 내용이 없는 카드는 숨기고, 셋 다 없으면 블록 전체를 숨겨요.
+  (function renderBotGuide() {
+    const board = document.getElementById('menuboard');
+    if (!board) return;
+    const G = DATA.botGuide || {};
+    const show = (id, on) => { const c = document.getElementById(id); if (c) c.style.display = on ? '' : 'none'; return on; };
+    const groups = (Array.isArray(G.commands) ? G.commands : [])
+      .map(g => ({ group: g && g.group, items: (g && Array.isArray(g.items) ? g.items : []).filter(it => it && it.cmd) }))
+      .filter(g => g.items.length);
+    const cmdEl = document.getElementById('gCmdList');
+    if (cmdEl) cmdEl.innerHTML = groups.map(g => `<div class="gcmd-g">${esc(g.group)}</div>`
+      + g.items.map(it => `<div class="gcmd-r"><b class="cmd">${esc(it.cmd)}</b><span class="desc">${esc(it.desc)}</span></div>`).join('')).join('');
+    const names = (Array.isArray(G.roulette) ? G.roulette : []).map(n => String(n == null ? '' : n).trim()).filter(Boolean);
+    const rlEl = document.getElementById('gRouletteList');
+    if (rlEl) rlEl.innerHTML = names.map(n => `<li>${esc(n)}</li>`).join('');
+    const rx = String((DATA.guide && DATA.guide.reactionBlock) || '').trim();
+    const rxEl = document.getElementById('gReactionBody');
+    if (rxEl) rxEl.innerHTML = esc(rx).replace(/\n/g, '<br>');
+    const shown = [show('gCmd', groups.length > 0), show('gRoulette', names.length > 0), show('gReaction', !!rx)];
+    board.style.display = shown.some(Boolean) ? '' : 'none';
+  })();
+
   // ===== 리액션 북 — 규정 아코디언 (place:'reactions') =====
   (function renderReactionRules() {
     const acc = document.getElementById('rxacc');
@@ -763,8 +809,8 @@
   })();
 
   // ===== 서율 마일리지 / 밤 티어 =====
-  // SEOYUL.mileage = { season:{id,number,beta,ship,emoji,name,label,accent,start,end,startAt,endAt,officialStart,betaServicePoints}, tiers:[{id,short,name,threshold,desc,image}], ranking:[{nickname,points,tier}], shop:{status,items:[{name,price,desc}]} }
-  // mileage.lookup = { '<sha256 hex of normKey(닉네임)>': [{tier,points,remaining,streak}] } (내 점수 찾기, ID 없음)
+  // SEOYUL.mileage = { season:{id,number,beta,ship,emoji,name,label,accent,start,end,startAt,endAt,officialStart,betaServicePoints}, tiers:[{id,short,name,threshold,desc,image}], ranking:[{nickname,points,tier,title?}] (TOP 5, title = 이번 시즌에 산 칭호), shop:{status,open,items:[{name,price,desc}]} }
+  // mileage.lookup = { '<sha256 hex of normKey(닉네임)>': [{tier,points,remaining,streak,rank,title?}] } (내 점수 찾기, ID 없음. rank = 시즌 순위)
   // 키가 없으면 아래 기본값(봇 설정 기본과 동일)으로 폴백합니다. 시즌은 달력 기준 2달(1·3·5·7·9·11월 1일 00:00 KST, 방송 시작일 기준).
   (function renderMileage() {
     const FALLBACK_TIERS = [
@@ -825,6 +871,8 @@
     const rankEl = document.getElementById('miRankList');
     const shopEl = document.getElementById('miShopList');
     const shopStatusEl = document.getElementById('miShopStatus');
+    const shopNoteEl = document.getElementById('miShopNote');
+    const SHOP_NOTE_CLOSED = shopNoteEl ? shopNoteEl.textContent : '';
     if (!seasonEl || !gridEl || !rankEl || !shopEl) return;
 
     const fmtPt = (n) => Number(n || 0).toLocaleString() + 'pt';
@@ -879,18 +927,23 @@
       const secEl = document.getElementById('mileage');
       if (secEl) secEl.style.setProperty('--season-accent', s.accent);
 
-      // 시즌 랭킹 TOP 10
+      // 시즌 랭킹 TOP 5 (칭호가 있으면 닉네임 뒤에 작은 글씨로)
       const shortOf = (id) => { const t = tiers.find(x => x.id === id); return t ? t.short : (tiers[0] ? tiers[0].short : ''); };
-      const ranking = (mi && Array.isArray(mi.ranking)) ? mi.ranking.slice(0, 10) : [];
+      const ranking = (mi && Array.isArray(mi.ranking)) ? mi.ranking.slice(0, 5) : [];
+      const nameCell = (r) => r.title
+        ? `<span class="nm has-title"><span class="nk">${esc(r.nickname)}</span><span class="mi-title">${esc(r.title)}</span></span>`
+        : `<span class="nm">${esc(r.nickname)}</span>`;
       rankEl.innerHTML = ranking.length
-        ? ranking.map((r, i) => `<li><span class="rk">${i + 1}</span><span class="nm">${esc(r.nickname)}</span><span class="mi-badge">${esc(shortOf(r.tier))}</span><span class="pt">${esc(fmtPt(r.points))}</span></li>`).join('')
+        ? ranking.map((r, i) => `<li><span class="rk">${i + 1}</span>${nameCell(r)}<span class="mi-badge">${esc(shortOf(r.tier))}</span><span class="pt">${esc(fmtPt(r.points))}</span></li>`).join('')
         : '<li class="desc">아직 집계 전이에요. 방송에서 !체크인 하면 여기서 확인할 수 있어요.</li>';
 
-      // 마일리지 상점
+      // 마일리지 상점 (교환이 열리면 shop.open === true)
       const shop = (mi && mi.shop) || {};
       const useShop = (Array.isArray(shop.items) && shop.items.length) ? shop : FALLBACK_SHOP;
       const items = useShop.items;
-      if (shopStatusEl) shopStatusEl.textContent = shop.status || FALLBACK_SHOP.status;
+      const shopOpen = shop.open === true;
+      if (shopStatusEl) shopStatusEl.textContent = shopOpen ? '교환 가능' : (shop.status || FALLBACK_SHOP.status);
+      if (shopNoteEl) shopNoteEl.textContent = shopOpen ? '방송 채팅에서 !상점 · !교환 항목 으로 교환해요 · 가격은 바뀔 수 있어요' : SHOP_NOTE_CLOSED;
       shopEl.innerHTML = items.map(it => {
         const tag = it.perSeason ? '<span class="mi-tag">시즌당 1회</span>' : '';
         const pr = it.disabled ? '준비 중' : (it.price ? esc(fmtPt(it.price)) : '미정');
@@ -942,8 +995,10 @@
         const rem = Number(h.remaining);
         const toNext = (next && h.remaining != null && Number.isFinite(rem))
           ? `다음 ${esc(next.short)}까지 ${esc(fmtPt(rem))}` : '최고 티어 ⭐';
-        return `<div class="mi-card"><div class="mi-card-hd"><span class="mi-badge">${esc(t.short)}</span><b>${esc(t.name)}</b><span class="mi-dup">${esc(shown)}</span></div>`
-          + `<div class="mi-card-st"><span>시즌 마일리지 ${esc(fmtPt(h.points))}</span><span>${toNext}</span><span>연속 출석 ${esc(Number(h.streak || 0).toLocaleString())}일</span></div></div>`;
+        const rankSt = (typeof h.rank === 'number' && Number.isFinite(h.rank)) ? `<span>시즌 ${esc(h.rank.toLocaleString())}위</span>` : '';
+        const titleTag = h.title ? `<span class="mi-title">${esc(h.title)}</span>` : '';
+        return `<div class="mi-card"><div class="mi-card-hd"><span class="mi-badge">${esc(t.short)}</span><b>${esc(t.name)}</b><span class="mi-dup">${esc(shown)}</span>${titleTag}</div>`
+          + `<div class="mi-card-st">${rankSt}<span>시즌 마일리지 ${esc(fmtPt(h.points))}</span><span>${toNext}</span><span>연속 출석 ${esc(Number(h.streak || 0).toLocaleString())}일</span></div></div>`;
       }).join('');
       searchRes.innerHTML = html;
     });
