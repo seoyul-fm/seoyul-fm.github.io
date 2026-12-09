@@ -284,6 +284,9 @@ window.SEOYUL = {
       },
       "2026-12-08": {
         "status": "off"
+      },
+      "2026-12-09": {
+        "name": "greed"
       }
     },
     "heart": {
@@ -315,6 +318,9 @@ window.SEOYUL = {
       },
       "2026-12-08": {
         "status": "off"
+      },
+      "2026-12-09": {
+        "name": "슈"
       }
     }
   },
@@ -470,7 +476,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-09T11:10:29.729Z",
+  "updatedAt": "2026-12-09T16:51:50.786Z",
   "guide": {
     "items": [
       {
