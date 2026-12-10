@@ -60,6 +60,10 @@ window.SEOYUL = {
         "type": "reg",
         "label": "정규",
         "time": "23:00"
+      },
+      "2026-12-11": {
+        "type": "reg",
+        "label": "정규"
       }
     }
   },
@@ -103,6 +107,11 @@ window.SEOYUL = {
       "month": 7,
       "day": 22,
       "name": "크 타"
+    },
+    {
+      "month": 7,
+      "day": 23,
+      "name": "감자"
     },
     {
       "month": 9,
@@ -288,6 +297,12 @@ window.SEOYUL = {
       "2026-12-09": {
         "name": "greed",
         "note": "카카카 ㅇㅈ."
+      },
+      "2026-12-10": {
+        "name": "슈",
+        "tag": "변함없는 내 기사님",
+        "note": "눈코 뜰 새 없었던 슈의 하루였겠지만,\n그 땀방울만큼, 아니 그 이상으로 다가올 하루들이 다정하게 아름답길 :)",
+        "image": "assets/mvp/2026-12-10_kakaotalk-20261202-12364_89a818.jpg"
       }
     },
     "heart": {
@@ -322,6 +337,9 @@ window.SEOYUL = {
       },
       "2026-12-09": {
         "name": "슈"
+      },
+      "2026-12-10": {
+        "name": "슈"
       }
     }
   },
@@ -337,7 +355,7 @@ window.SEOYUL = {
       },
       {
         "season": "크리스마스",
-        "image": "assets/firstspoon/2026-12-06_kakaotalk-20261207-01313_71b1c9.jpg"
+        "image": "assets/firstspoon/2026-12-10_kakaotalk-20261211-01124_84facb.jpg"
       }
     ]
   },
@@ -477,7 +495,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-09T16:56:05.785Z",
+  "updatedAt": "2026-12-10T16:18:22.610Z",
   "guide": {
     "items": [
       {
