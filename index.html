@@ -340,6 +340,28 @@
   .mi-shop li>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mi-tag{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:#e3f3ea;color:var(--green);vertical-align:1px}
   .mi-shop-sub{margin-top:10px;font-size:13px;color:var(--purple-deep);font-weight:700}
+  /* 마일리지 집계 기준 창: 버튼은 마일리지 섹션 오른쪽 아래(규칙 데이터가 있을 때만 보임), 창은 누를 때 만들고 닫으면 없애요 */
+  .mi-rules-row{display:flex;justify-content:flex-end;margin-top:14px}
+  .mi-rules-link{background:none;border:0;padding:6px 2px;font-family:inherit;font-size:13px;font-weight:700;color:var(--purple-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:right}
+  .mi-rules{position:fixed;inset:0;z-index:110;background:rgba(30,26,45,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .mi-rules-box{position:relative;width:100%;max-width:640px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:18px;padding:24px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.35);color:var(--ink);font-size:14px;line-height:1.7}
+  .mi-rules-box h3{font-family:var(--title);font-size:20px;margin:0 40px 6px 0}
+  .mi-rules-box h4{font-family:var(--title);font-size:15px;margin:22px 0 8px;color:var(--purple-deep)}
+  .mi-rules-box p{margin:6px 0 0}
+  .mi-rules-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#efe9fb;color:var(--purple-deep);font-size:16px;cursor:pointer}
+  .mi-rules-tb{width:100%;border-collapse:collapse;font-size:13px}
+  .mi-rules-tb th,.mi-rules-tb td{padding:7px 6px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}
+  .mi-rules-tb th{font-size:11px;color:var(--muted);font-weight:700}
+  .mi-rules-tb .n{text-align:right;white-space:nowrap}
+  .mi-rules-tb .sum td{font-weight:800;border-bottom:0}
+  .mi-rules-cap{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;background:#fdeccf;color:#a2631b;white-space:nowrap}
+  .mi-rules-key{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fbf3df;color:#6b4a12;font-weight:700}
+  .mi-rules-note{font-size:12px;color:var(--muted)}
+  .mi-rules-bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:10px 0 6px;background:var(--card2)}
+  .mi-rules-bar i{display:block;height:100%}
+  .mi-rules-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+  .mi-rules-ok{display:block;margin:20px auto 0}
+  @media(max-width:480px){.mi-rules{padding:10px}.mi-rules-box{max-height:calc(100vh - 20px);padding:20px 14px 16px}.mi-rules-tb th,.mi-rules-tb td{padding:7px 4px}}
   /* 내 점수 찾기 */
   .mi-search{margin-top:28px}
   .mi-search-row{display:flex;gap:8px;min-width:0}
@@ -577,6 +599,8 @@
         <p class="desc" id="miShopNote" style="margin-top:10px">마일리지로 서율의 밤에서 쓸 수 있는 것들. 1월 오픈 · 가격은 바뀔 수 있어요</p>
       </div>
     </div>
+    <!-- 집계 기준 창을 여는 버튼: 봇이 보낸 점수 규칙(mileage.rules)이 있을 때만 보여요. 주소는 바뀌지 않아요. -->
+    <div class="mi-rules-row"><button type="button" class="mi-rules-link" id="miRulesOpen" style="display:none" aria-haspopup="dialog">마일리지는 어떤 기준으로 집계되나요?</button></div>
   </section>
 
   <section class="sec reveal" id="workshop">
@@ -821,7 +845,7 @@
       { id: 'star',  short: '별밤', name: '별 헤는 밤',  threshold: 10000, desc: '별 하나하나 헤아려 온 밤들. 서율의 밤에서 가장 반짝이는 사람 ⭐' }
     ];
     const SEASON_FALLBACK = {
-      ship: '서율호', officialStart: '2027-01', dayStartHour: 0, betaServicePoints: 500,
+      ship: '서율', officialStart: '2027-01', dayStartHour: 0, betaServicePoints: 500,
       list: [
         { month: 1,  emoji: '❄️', name: '눈꽃 항해',   accent: '#9cc3ea' },
         { month: 3,  emoji: '🌸', name: '벚꽃 항해',   accent: '#f2a7c3' },
@@ -910,7 +934,7 @@
         return `<div class="tier t${i}"><div class="tier-art${t.image ? ' has-img' : ''}">${art}</div><div class="pad"><div class="short">${esc(t.short)}</div><h3>${esc(t.name)}</h3><div class="th">${th}</div><p class="desc">${esc(t.desc)}</p></div></div>`;
       }).join('');
 
-      // 시즌 헤더: 서율호 · 항해 이름 (+베타) / 🚀 진행 바
+      // 시즌 헤더: 서율 · 항해 이름 (+베타) / 🚀 진행 바
       const s = resolveSeason(mi && mi.season);
       const span = s.endAt - s.startAt;
       const pct = span > 0 ? Math.min(100, Math.max(0, Math.round((Date.now() - s.startAt) / span * 100))) : 0;
@@ -956,7 +980,122 @@
         subEl.textContent = pct > 0 ? `구독자 ${pct}% 할인` + (free ? ` · ${free.name}은 구독자 무료` : '') : '';
       }
       CUR = mi || null;
+      if (rulesBtn) rulesBtn.style.display = rulesOf(CUR) ? '' : 'none';
     }
+
+    // ===== 마일리지는 어떤 기준으로 집계되나요? (같은 페이지에 뜨는 창, 주소는 그대로) =====
+    // mileage.rules = { enabled, listenPerMinute, chatPoints, chatDailyCap, chatMinLength, chatRepeatSeconds, spoonPerSpoon, spoonDailyCap, likePoints, likeDailyCap,
+    //   attendancePoints, welcomePoints, streakBonuses:[{days,points}], subscriberBonus:[{plan,points}], seasonMonths, seasonReset:{points,tier,balance,streak} }
+    // 봇 설정에서 자동으로 나오는 숫자예요. 여기에는 숫자를 적어 두지 않아요(규칙이 없으면 버튼을 숨겨요). 청취자 기록은 들어 있지 않아요.
+    const rulesBtn = document.getElementById('miRulesOpen');
+    const rulesOf = (mi) => (mi && mi.rules && typeof mi.rules === 'object' && mi.rules.enabled !== false) ? mi.rules : null;
+    function rulesHtml(mi) {
+      const r = rulesOf(mi);
+      const N = (v) => Math.max(0, Number(v) || 0);
+      const P = (v) => esc(fmtPt(N(v)));
+      const C = (v) => esc(N(v).toLocaleString());
+      const cap = (v) => `<span class="mi-rules-cap">하루 ${P(v)}까지</span>`;
+      const tiers = ((mi && Array.isArray(mi.tiers) && mi.tiers.length) ? mi.tiers : FALLBACK_TIERS).slice().sort((a, b) => N(a.threshold) - N(b.threshold));
+
+      // 1) 점수가 쌓이는 길: 무엇을 하면 · 점수 · 하루 상한
+      const rows = [];
+      const row = (what, pts, limit) => rows.push(`<tr><td>${what}</td><td class="n">${pts}</td><td>${limit}</td></tr>`);
+      if (N(r.listenPerMinute) > 0) row('방송 듣기', `1분에 ${P(r.listenPerMinute)}`, '상한 없음 (들은 시간만큼)');
+      if (N(r.chatPoints) > 0) row('채팅', `1건에 ${P(r.chatPoints)}`, cap(r.chatDailyCap));
+      if (N(r.spoonPerSpoon) > 0) row('스푼', `1스푼에 ${P(r.spoonPerSpoon)}`, cap(r.spoonDailyCap));
+      if (N(r.likePoints) > 0) row('좋아요', `1개에 ${P(r.likePoints)}`, cap(r.likeDailyCap));
+      if (N(r.attendancePoints) > 0) row('출석 (방송에 들어오기)', P(r.attendancePoints), '하루 한 번');
+      if (N(r.welcomePoints) > 0) row('첫 체크인', P(r.welcomePoints), '처음 한 번');
+      (Array.isArray(r.streakBonuses) ? r.streakBonuses : []).forEach(b => row(`연속 출석 ${C(b.days)}일째`, '+' + P(b.points), '그날 한 번'));
+      (Array.isArray(r.subscriberBonus) ? r.subscriberBonus : []).forEach(b => row(`구독자 출석 보너스 (플랜 ${C(b.plan)})`, '+' + P(b.points), '하루 한 번'));
+
+      // 2) 하루 상한이 있는 것 + 스푼만으로는 상한을 넘을 수 없다는 말
+      const capped = [];
+      if (N(r.chatPoints) > 0) capped.push(`채팅 ${P(r.chatDailyCap)}`);
+      if (N(r.spoonPerSpoon) > 0) capped.push(`스푼 ${P(r.spoonDailyCap)}`);
+      if (N(r.likePoints) > 0) capped.push(`좋아요 ${P(r.likeDailyCap)}`);
+      const spoonKey = N(r.spoonPerSpoon) > 0
+        ? `스푼은 아무리 많이 보내도, 스푼으로 쌓이는 마일리지는 하루 ${P(r.spoonDailyCap)}에서 멈춰요. 스푼만으로는 그 이상 올릴 수 없어요.`
+        : '스푼으로는 마일리지가 쌓이지 않아요.';
+
+      // 3) 2시간 방송 한 번에 받을 수 있는 가장 많은 점수와, 그 안에서 차지하는 몫(%)
+      const HOURS = 2;
+      const parts = [
+        { name: '방송 듣기', pts: N(r.listenPerMinute) * HOURS * 60, color: '#8b6fd1' },
+        { name: '채팅', pts: N(r.chatPoints) > 0 ? N(r.chatDailyCap) : 0, color: '#6fc3c9' },
+        { name: '스푼', pts: N(r.spoonPerSpoon) > 0 ? N(r.spoonDailyCap) : 0, color: '#e09ab7' },
+        { name: '좋아요', pts: N(r.likePoints) > 0 ? N(r.likeDailyCap) : 0, color: '#f0c96a' },
+        { name: '출석', pts: N(r.attendancePoints), color: '#9fd08a' }
+      ].filter(p => p.pts > 0);
+      const total = parts.reduce((a, p) => a + p.pts, 0);
+      parts.forEach(p => { p.pct = total > 0 ? Math.round(p.pts / total * 100) : 0; });
+      const spoonPart = parts.find(p => p.name === '스푼');
+      const listenOnly = N(r.listenPerMinute) * HOURS * 60 + N(r.attendancePoints);
+      const share = total > 0
+        ? `<h4>${HOURS}시간 방송 한 번에 받을 수 있는 가장 많은 점수</h4>`
+          + `<div class="mi-rules-bar" aria-hidden="true">${parts.map(p => `<i style="width:${p.pct}%;background:${p.color}"></i>`).join('')}</div>`
+          + `<table class="mi-rules-tb" id="miRulesShare"><thead><tr><th>어디서</th><th class="n">가장 많이</th><th class="n">몫</th></tr></thead><tbody>`
+          + parts.map(p => `<tr><td><span class="mi-rules-dot" style="background:${p.color}"></span>${p.name}</td><td class="n">${P(p.pts)}</td><td class="n">${p.pct}%</td></tr>`).join('')
+          + `<tr class="sum"><td>합계</td><td class="n">${P(total)}</td><td class="n">100%</td></tr></tbody></table>`
+          + `<p class="mi-rules-note">이렇게 계산했어요: ${HOURS}시간(${HOURS * 60}분) 방송을 처음부터 끝까지 듣고, 채팅 · 스푼 · 좋아요를 하루 상한까지 채웠을 때예요. 첫 체크인 · 연속 출석 · 구독자 보너스는 넣지 않았어요. 몫(%)은 반올림한 값이에요.</p>`
+          + `<p>듣기만 해도 ${P(listenOnly)}${spoonPart ? `, 스푼이 차지할 수 있는 몫은 많아도 ${spoonPart.pct}%예요.` : '예요.'}</p>`
+        : '';
+
+      // 4) 티어 기준 5) 시즌이 바뀌면
+      const tierRows = tiers.map((t, i) => `<tr><td>${esc(t.short)} · ${esc(t.name)}</td><td class="n">${i === 0 ? '시작' : P(t.threshold) + ' 부터'}</td></tr>`).join('');
+      const months = [];
+      const step = Math.max(1, Math.round(N(r.seasonMonths)) || 2);
+      for (let m = 1; m <= 12; m += step) months.push(m);
+      const sr = (r.seasonReset && typeof r.seasonReset === 'object') ? r.seasonReset : {};
+      const RESET = [['points', '시즌 점수(랭킹)'], ['tier', '티어'], ['balance', '상점에서 쓸 수 있는 마일리지'], ['streak', '연속 출석 일수']];
+      const zero = RESET.filter(([k]) => sr[k] === true).map(([, n]) => n);
+      const keep = RESET.filter(([k]) => sr[k] === false).map(([, n]) => n);
+      const at = mi && mi.updatedAt ? new Date(mi.updatedAt) : null;
+      const asOf = (at && !isNaN(at)) ? ` (${esc(new Date(at.getTime() + 9 * 3600000).toISOString().slice(0, 10).replace(/-/g, '.'))} 기준)` : '';
+
+      return `<div class="mi-rules-box" role="document">`
+        + `<button type="button" class="mi-rules-x" data-close aria-label="닫기">✕</button>`
+        + `<h3 id="miRulesTitle">마일리지는 이렇게 집계돼요</h3>`
+        + `<p>방송에서 !체크인 한 뒤부터 쌓여요. 아래 숫자는 지금 방송 봇에 설정된 값 그대로예요${asOf}.</p>`
+        + `<h4>점수가 쌓이는 길</h4>`
+        + `<table class="mi-rules-tb" id="miRulesTable"><thead><tr><th>무엇을 하면</th><th class="n">점수</th><th>하루 상한</th></tr></thead><tbody>${rows.join('')}</tbody></table>`
+        + `<p class="mi-rules-note">하루 = 방송을 켠 날이에요. 자정을 넘긴 방송은 켠 날로 쳐요.`
+        + (N(r.chatPoints) > 0 ? ` 채팅은 ${C(r.chatMinLength)}글자 이상만 세고, 바로 앞에 친 것과 같은 글을 ${C(r.chatRepeatSeconds)}초 안에 또 치면 한 번만 세요.` : '') + `</p>`
+        + `<h4>하루 상한이 있는 것</h4>`
+        + (capped.length ? `<p>${capped.join(' · ')}. 상한에 닿으면 그날은 그 방법으로 더 오르지 않아요.</p>` : '<p>지금은 하루 상한이 있는 것이 없어요.</p>')
+        + `<p class="mi-rules-key" id="miRulesSpoon">${spoonKey}</p>`
+        + share
+        + `<h4>티어 기준 (이번 시즌 점수)</h4>`
+        + `<table class="mi-rules-tb" id="miRulesTiers"><tbody>${tierRows}</tbody></table>`
+        + `<h4>시즌이 바뀌면</h4>`
+        + `<p>시즌은 ${C(step)}달이에요 (${months.join(' · ')}월 1일에 시작).</p>`
+        + (zero.length ? `<p>0에서 다시 시작하는 것: ${zero.join(' · ')}</p>` : '')
+        + (keep.length ? `<p>이어지는 것: ${keep.join(' · ')}</p>` : '')
+        + `<p class="mi-rules-note">상점에서 마일리지를 써도 시즌 점수와 티어는 줄지 않아요.</p>`
+        + `<button type="button" class="btn p mi-rules-ok" data-close>닫기</button>`
+        + `</div>`;
+    }
+    let rulesEl = null;
+    const rulesKey = (e) => { if (e.key === 'Escape') closeRules(); };
+    function closeRules() {
+      if (!rulesEl) return;
+      rulesEl.remove(); rulesEl = null;
+      document.removeEventListener('keydown', rulesKey);
+      if (rulesBtn) rulesBtn.focus();
+    }
+    function openRules() {
+      if (rulesEl || !rulesOf(CUR)) return;
+      rulesEl = document.createElement('div');
+      rulesEl.className = 'mi-rules'; rulesEl.id = 'miRules';
+      rulesEl.setAttribute('role', 'dialog'); rulesEl.setAttribute('aria-modal', 'true'); rulesEl.setAttribute('aria-labelledby', 'miRulesTitle');
+      rulesEl.innerHTML = rulesHtml(CUR);
+      // 닫기: ✕ · 닫기 버튼 · 창 바깥(어두운 곳) · Esc
+      rulesEl.addEventListener('click', (e) => { if (e.target === rulesEl || e.target.closest('[data-close]')) closeRules(); });
+      document.body.appendChild(rulesEl);
+      document.addEventListener('keydown', rulesKey);
+      const x = rulesEl.querySelector('.mi-rules-x'); if (x) x.focus();
+    }
+    if (rulesBtn) rulesBtn.addEventListener('click', openRules);
 
     // ===== 내 점수 찾기 (닉네임 → SHA-256 → mileage.lookup) =====
     let CUR = MI;
