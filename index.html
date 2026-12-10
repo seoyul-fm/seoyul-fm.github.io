@@ -997,7 +997,7 @@
       const cap = (v) => `<span class="mi-rules-cap">하루 ${P(v)}까지</span>`;
       const tiers = ((mi && Array.isArray(mi.tiers) && mi.tiers.length) ? mi.tiers : FALLBACK_TIERS).slice().sort((a, b) => N(a.threshold) - N(b.threshold));
 
-      // 1) 점수가 쌓이는 길: 무엇을 하면 · 점수 · 하루 상한
+      // 점수가 쌓이는 길: 무엇을 하면 · 점수 · 하루 상한
       const rows = [];
       const row = (what, pts, limit) => rows.push(`<tr><td>${what}</td><td class="n">${pts}</td><td>${limit}</td></tr>`);
       if (N(r.listenPerMinute) > 0) row('방송 듣기', `1분에 ${P(r.listenPerMinute)}`, '상한 없음 (들은 시간만큼)');
@@ -1009,7 +1009,7 @@
       (Array.isArray(r.streakBonuses) ? r.streakBonuses : []).forEach(b => row(`연속 출석 ${C(b.days)}일째`, '+' + P(b.points), '그날 한 번'));
       (Array.isArray(r.subscriberBonus) ? r.subscriberBonus : []).forEach(b => row(`구독자 출석 보너스 (플랜 ${C(b.plan)})`, '+' + P(b.points), '하루 한 번'));
 
-      // 2) 하루 상한이 있는 것 + 스푼만으로는 상한을 넘을 수 없다는 말
+      // 하루 상한이 있는 것 + 스푼만으로는 상한을 넘을 수 없다는 말(창 맨 위에 나와요)
       const capped = [];
       if (N(r.chatPoints) > 0) capped.push(`채팅 ${P(r.chatDailyCap)}`);
       if (N(r.spoonPerSpoon) > 0) capped.push(`스푼 ${P(r.spoonDailyCap)}`);
@@ -1018,7 +1018,7 @@
         ? `스푼은 아무리 많이 보내도, 스푼으로 쌓이는 마일리지는 하루 ${P(r.spoonDailyCap)}에서 멈춰요. 스푼만으로는 그 이상 올릴 수 없어요.`
         : '스푼으로는 마일리지가 쌓이지 않아요.';
 
-      // 3) 2시간 방송 한 번에 받을 수 있는 가장 많은 점수와, 그 안에서 차지하는 몫(%)
+      // 2시간 방송 한 번에 받을 수 있는 가장 많은 점수와, 그 안에서 차지하는 몫(%)
       const HOURS = 2;
       const parts = [
         { name: '방송 듣기', pts: N(r.listenPerMinute) * HOURS * 60, color: '#8b6fd1' },
@@ -1041,7 +1041,7 @@
           + `<p>듣기만 해도 ${P(listenOnly)}${spoonPart ? `, 스푼이 차지할 수 있는 몫은 많아도 ${spoonPart.pct}%예요.` : '예요.'}</p>`
         : '';
 
-      // 4) 티어 기준 5) 시즌이 바뀌면
+      // 티어 기준 · 시즌이 바뀌면
       const tierRows = tiers.map((t, i) => `<tr><td>${esc(t.short)} · ${esc(t.name)}</td><td class="n">${i === 0 ? '시작' : P(t.threshold) + ' 부터'}</td></tr>`).join('');
       const months = [];
       const step = Math.max(1, Math.round(N(r.seasonMonths)) || 2);
@@ -1057,13 +1057,13 @@
         + `<button type="button" class="mi-rules-x" data-close aria-label="닫기">✕</button>`
         + `<h3 id="miRulesTitle">마일리지는 이렇게 집계돼요</h3>`
         + `<p>방송에서 !체크인 한 뒤부터 쌓여요. 아래 숫자는 지금 방송 봇에 설정된 값 그대로예요${asOf}.</p>`
+        + `<h4>하루 상한이 있는 것</h4>`
+        + (capped.length ? `<p>${capped.join(' · ')}. 상한에 닿으면 그날은 그 방법으로 더 오르지 않아요.</p>` : '<p>지금은 하루 상한이 있는 것이 없어요.</p>')
+        + `<p class="mi-rules-key" id="miRulesSpoon">${spoonKey}</p>`
         + `<h4>점수가 쌓이는 길</h4>`
         + `<table class="mi-rules-tb" id="miRulesTable"><thead><tr><th>무엇을 하면</th><th class="n">점수</th><th>하루 상한</th></tr></thead><tbody>${rows.join('')}</tbody></table>`
         + `<p class="mi-rules-note">하루 = 방송을 켠 날이에요. 자정을 넘긴 방송은 켠 날로 쳐요.`
         + (N(r.chatPoints) > 0 ? ` 채팅은 ${C(r.chatMinLength)}글자 이상만 세고, 바로 앞에 친 것과 같은 글을 ${C(r.chatRepeatSeconds)}초 안에 또 치면 한 번만 세요.` : '') + `</p>`
-        + `<h4>하루 상한이 있는 것</h4>`
-        + (capped.length ? `<p>${capped.join(' · ')}. 상한에 닿으면 그날은 그 방법으로 더 오르지 않아요.</p>` : '<p>지금은 하루 상한이 있는 것이 없어요.</p>')
-        + `<p class="mi-rules-key" id="miRulesSpoon">${spoonKey}</p>`
         + share
         + `<h4>티어 기준 (이번 시즌 점수)</h4>`
         + `<table class="mi-rules-tb" id="miRulesTiers"><tbody>${tierRows}</tbody></table>`
