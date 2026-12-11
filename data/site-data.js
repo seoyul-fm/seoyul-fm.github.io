@@ -303,6 +303,12 @@ window.SEOYUL = {
         "tag": "변함없는 내 기사님",
         "note": "눈코 뜰 새 없었던 슈의 하루였겠지만,\n그 땀방울만큼, 아니 그 이상으로 다가올 하루들이 다정하게 아름답길 :)",
         "image": "assets/mvp/2026-12-10_kakaotalk-20261202-12364_89a818.jpg"
+      },
+      "2026-12-11": {
+        "name": "서 동 주",
+        "tag": "내 마법사",
+        "note": "아, 아, 속보로 알려드립니다\n서율이네 마법사 서동주씨가 스푼 하트 채팅 그랜드 슬램을 달성했다는 소식입니다👑",
+        "image": "assets/mvp/2026-12-11_kakaotalk-20261212-02052_f72845.jpg"
       }
     },
     "heart": {
@@ -340,6 +346,9 @@ window.SEOYUL = {
       },
       "2026-12-10": {
         "name": "슈"
+      },
+      "2026-12-11": {
+        "name": "서 동 주"
       }
     }
   },
@@ -364,6 +373,10 @@ window.SEOYUL = {
     ]
   },
   "archive": [
+    {
+      "image": "assets/archive/2026-12-11_kakaotalk-20261212-02052_6d40b0.jpg",
+      "label": "12/11"
+    },
     {
       "image": "assets/archive/2026-12-06_kakaotalk-20261207-01205_2c7f86.jpg",
       "label": "12/6 23:00"
@@ -499,7 +512,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-11T15:47:24.542Z",
+  "updatedAt": "2026-12-11T17:08:28.120Z",
   "guide": {
     "items": [
       {
