@@ -368,7 +368,7 @@ window.SEOYUL = {
       },
       {
         "season": "크리스마스 스푸니",
-        "image": "assets/firstspoon/2026-12-11_kakaotalk-20261212-00463_48ca9f.jpg"
+        "image": "assets/firstspoon/2026-12-11_kakaotalk-20261212-02063_2947ad.jpg"
       }
     ]
   },
@@ -512,7 +512,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-11T17:08:28.120Z",
+  "updatedAt": "2026-12-11T17:08:43.721Z",
   "guide": {
     "items": [
       {
