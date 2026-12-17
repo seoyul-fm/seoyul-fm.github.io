@@ -64,6 +64,22 @@ window.SEOYUL = {
       "2026-12-11": {
         "type": "reg",
         "label": "정규"
+      },
+      "2026-12-13": {
+        "type": "off",
+        "label": "휴방"
+      },
+      "2026-12-14": {
+        "type": "off",
+        "label": "휴방"
+      },
+      "2026-12-15": {
+        "type": "off",
+        "label": "휴방"
+      },
+      "2026-12-16": {
+        "type": "off",
+        "label": "휴방"
       }
     }
   },
@@ -512,7 +528,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-11T17:08:50.166Z",
+  "updatedAt": "2026-12-17T00:17:39.941Z",
   "guide": {
     "items": [
       {
