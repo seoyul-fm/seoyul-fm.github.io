@@ -788,10 +788,21 @@
   // ===== 스케줄(당월 달력) =====
   // 생일: 한 번만 넣으면 매년 자동 표시 ({ month, day, name })
   const BIRTHDAYS = DATA.birthdays || [];
-  // 기본 패턴(정규 요일/시간)을 깔고, 예외(휴방/이벤트/시간변경)만 덮어써요. 이번 주 토요일 이후는 숨김.
+  // 기본 패턴(정규 요일/시간)을 깔고, 예외(휴방/이벤트/시간변경)만 덮어써요.
+  // 공개 범위: 컨트롤 센터 "스케줄을 이 날짜까지 공개"(schedule.publicUntil)가 있으면 그날까지, 없으면 지금처럼 이번 주 토요일까지.
+  // 그 뒤 날짜에는 정규 · 휴방 · 시간 변경을 그리지 않아요. 이벤트 · 생일 · 발행 예정 · 서율 이벤트(botEvents)는 범위와 상관없이 그 날에 보여요.
   const SCHED = DATA.schedule || {};
   const REGULAR = SCHED.regular || { weekdays: [0, 1, 2, 3, 4, 5, 6], time: '23:00', label: '정규' };
   const EVENTS = SCHED.events || {};
+  const UNTIL = (typeof SCHED.publicUntil === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(SCHED.publicUntil)) ? SCHED.publicUntil : '';
+  // 서율 이벤트: 채팅 !이벤트 로 넣은 날짜(컨트롤 센터가 날짜 · 이름만 넣어요) → 날짜별 이름 목록
+  const BOT_EVENTS = {};
+  (Array.isArray(DATA.botEvents) ? DATA.botEvents : []).forEach(x => { if (x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && String(x.name || '').trim()) (BOT_EVENTS[x.date] = BOT_EVENTS[x.date] || []).push(String(x.name).trim()); });
+  const isoOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  // 공개 범위 뒤 날짜에도 보이는 것: 종류가 "이벤트"인 예외만
+  const eventOnly = ev => (ev && ev.type === 'event') ? ev : null;
+  // 'YYYY-MM-DD' → "12월 24일"
+  const mdKo = s => { const p = s.split('-'); return Number(p[1]) + '월 ' + Number(p[2]) + '일'; };
   (function renderMonth() {
     const cal = document.getElementById('cal');
     if (!cal) return;
@@ -814,7 +825,10 @@
       const y = dy, m = dm;
       const isCurMonth = (y === now.getFullYear() && m === now.getMonth());
       let cutoff;
-      if (PREVIEW) {
+      if (UNTIL) {
+        const p = UNTIL.split('-').map(Number);
+        cutoff = new Date(p[0], p[1] - 1, p[2], 23, 59, 59, 999); // 공개 범위(미리보기에서도 같음)
+      } else if (PREVIEW) {
         cutoff = new Date(y, m + 1, 0, 23, 59, 59, 999); // 미리보기: 그 달 전체 표시
       } else {
         const eow = new Date(now); eow.setDate(now.getDate() + (6 - now.getDay())); eow.setHours(23, 59, 59, 999);
@@ -831,7 +845,7 @@
         const diso = iso(date);
         const future = date > cutoff;
         const bday = BIRTHDAYS.find(b => b.month === m + 1 && b.day === d);
-        let ev = (!future && EVENTS[diso]) ? EVENTS[diso] : null;
+        let ev = future ? eventOnly(EVENTS[diso]) : (EVENTS[diso] || null);
         if (!ev && !future && REGULAR && Array.isArray(REGULAR.weekdays)) {
           if (REGULAR.weekdays.includes(date.getDay())) {
             ev = { type: 'reg', label: REGULAR.label || '정규', time: REGULAR.time || '23:00' };
@@ -844,6 +858,7 @@
           const t = ev.time || (ev.type === 'reg' ? '23:00' : '');
           chips += `<div class="cal-ev ${ev.type}">${esc(ev.label)}${t ? ' ' + esc(t) : ''}</div>`;
         }
+        (BOT_EVENTS[diso] || []).forEach(nm => { chips += `<div class="cal-ev event bot">${esc(nm)}</div>`; });
         if (bday) chips += `<div class="cal-ev bday">🎂 ${esc(bday.name || '생일')}</div>`;
         const pubs = PUB[diso]; // 예정이라 아직 공개 전인 날(흐린 칸)에도 표시
         if (pubs) chips += `<div class="cal-ev pub" title="${esc(pubs.map(p => p.title || p.type || '').filter(Boolean).join(', '))}">📮 발행 예정${pubs.length > 1 ? ' ' + pubs.length : ''}</div>`;
@@ -867,6 +882,12 @@
       cal.parentNode.insertBefore(bar, cal);
     }
     draw();
+    // 달력 아래 안내: 공개 범위를 정했으면 "○월 ○일까지 · 그 다음 날 이후는 정해지는 대로"
+    const range = document.getElementById('schRange');
+    if (range && UNTIL) {
+      const p = UNTIL.split('-').map(Number);
+      range.textContent = `${mdKo(UNTIL)}까지의 스케줄이에요. ${mdKo(isoOf(new Date(p[0], p[1] - 1, p[2] + 1)))} 이후 일정은 정해지는 대로 알려 드릴게요.`;
+    }
   })();
 
   // ===== 콘텐츠 카드 =====
@@ -1247,16 +1268,21 @@
     if (!el) return;
     const now = new Date();
     const diso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-    let ev = EVENTS[diso] || null;
-    if (!ev && REGULAR && Array.isArray(REGULAR.weekdays)) {
+    // 공개 범위(UNTIL)가 오늘보다 앞이면 정규 · 휴방이라고 말하지 않아요(이벤트만)
+    const unpublished = !!UNTIL && diso > UNTIL;
+    let ev = unpublished ? eventOnly(EVENTS[diso]) : (EVENTS[diso] || null);
+    if (!ev && !unpublished && REGULAR && Array.isArray(REGULAR.weekdays)) {
       ev = REGULAR.weekdays.includes(now.getDay()) ? { type: 'reg', label: REGULAR.label || '정규', time: REGULAR.time || '23:00' } : { type: 'off', label: '정기휴방' };
     }
     const bday = BIRTHDAYS.find(b => b.month === now.getMonth() + 1 && b.day === now.getDate());
+    const botEv = (BOT_EVENTS[diso] || []).join(', ');
     let text = '';
     if (ev && ev.type === 'reg') text = `오늘 ${timeKo(ev.time || '23:00')}, 정규 방송이 있어요`;
     else if (ev && ev.type === 'off') text = '오늘은 쉬어 가요 (휴방)';
     else if (ev && /미정/.test(String(ev.label || ''))) text = '오늘 방송은 아직 정해지지 않았어요. 스푼 공지를 봐 주세요';
     else if (ev) text = `오늘은 ${ev.label || '이벤트'}${ev.time ? ' · ' + timeKo(ev.time) : ''}`;
+    if (botEv) text = text ? `${text} · ${botEv}` : `오늘은 ${botEv}`;
+    else if (!text && unpublished) text = '오늘 방송은 아직 정해지지 않았어요. 스푼 공지를 봐 주세요';
     if (bday) text += (text ? ' · ' : '') + `${bday.name || ''} 생일이에요`;
     if (!text) { el.remove(); return; }
     el.innerHTML = `<span aria-hidden="true">${bday ? '🎂' : '🌙'}</span> ${esc(text)}`;
