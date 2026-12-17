@@ -304,7 +304,7 @@ window.SEOYUL = {
         "image": "assets/mvp/2026-12-06_스크린샷-2026-12-07-012608_3a9b86.png"
       },
       "2026-12-12": {
-        "status": "off"
+        "status": "none"
       },
       "2026-12-19": {
         "status": "off"
@@ -344,15 +344,6 @@ window.SEOYUL = {
         "status": "off"
       },
       "2026-12-16": {
-        "status": "off"
-      },
-      "2026-12-28": {
-        "status": "off"
-      },
-      "2026-12-29": {
-        "status": "off"
-      },
-      "2026-12-30": {
         "status": "off"
       }
     },
@@ -394,6 +385,21 @@ window.SEOYUL = {
       },
       "2026-12-11": {
         "name": "서 동 주"
+      },
+      "2026-12-12": {
+        "status": "none"
+      },
+      "2026-12-13": {
+        "status": "off"
+      },
+      "2026-12-14": {
+        "status": "off"
+      },
+      "2026-12-15": {
+        "status": "off"
+      },
+      "2026-12-16": {
+        "status": "off"
       }
     }
   },
@@ -557,7 +563,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-17T04:40:27.408Z",
+  "updatedAt": "2026-12-17T04:42:13.488Z",
   "guide": {
     "items": [
       {
