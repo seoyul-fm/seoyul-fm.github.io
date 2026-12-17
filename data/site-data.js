@@ -400,6 +400,12 @@ window.SEOYUL = {
       },
       "2026-12-16": {
         "status": "off"
+      },
+      "2026-12-19": {
+        "status": "off"
+      },
+      "2026-12-26": {
+        "status": "off"
       }
     }
   },
@@ -563,7 +569,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-17T04:42:13.488Z",
+  "updatedAt": "2026-12-17T04:42:28.256Z",
   "guide": {
     "items": [
       {
