@@ -187,7 +187,7 @@
   .cal-head{font-family:var(--mono);font-size:12px;text-align:center;padding-bottom:2px}
   .cal-cell{min-height:82px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(90,70,140,.04)}
   .cal-cell.empty{background:transparent;border:0;box-shadow:none}
-  .cal-cell.future{opacity:.5}
+  .cal-cell.future{background:transparent;border-style:dashed;box-shadow:none}.cal-cell.future .cd{opacity:.5}
   .cal-cell.now{outline:2px solid var(--purple);box-shadow:0 0 0 4px rgba(139,111,209,.14),0 10px 30px rgba(90,70,140,.08)}
   .cal-cell .cd{font-size:12px;color:var(--muted);font-weight:700}
   .cal-cell.now .cd{color:var(--purple-deep)}

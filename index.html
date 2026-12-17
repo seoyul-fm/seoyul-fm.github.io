@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=5">
+<link rel="stylesheet" href="./site.css?v=7">
 </head>
 <!-- 🏠 HOME: 첫 화면(스푼 프로필 · 서율로그 버튼) · 오늘 방송 한 줄 · 처음 온 분 카드(한 번만) · 스케줄 · 기록(오늘의 MVP · 첫 스푼의 주인공) · 제작 공방(공개했을 때만) · 아카이브.
      구독 플랜은 처음 오셨나요?의 구독 문을 누르면 뜨는 창에 있어요. 다른 것은 각자 페이지(site.js 의 NAV) -->
@@ -65,7 +65,7 @@
       <span id="legendPub"><i class="dot" style="background:#e0a84f"></i> 발행 예정</span>
     </div>
     <div class="cal-grid" id="cal"></div>
-    <p class="lead" style="margin-top:18px">스케줄은 이번 주까지 공개돼요.<br>그날 바뀌는 것은 스푼 공지로, 율무(구독자)들에게는 단톡방 공지로 알려 드려요.</p>
+    <p class="lead" id="schNote" style="margin-top:18px"><span id="schRange">스케줄은 이번 주까지 공개돼요.</span><br>그날 바뀌는 것은 스푼 공지로, 율무(구독자)들에게는 단톡방 공지로 알려 드려요.</p>
   </section>
 
   <!-- 기록: 오늘의 MVP · 첫 스푼의 주인공 (예전 records.html#mvp 는 여기로 와요) -->
@@ -129,6 +129,6 @@
   // 발행 직후에도 최신 데이터가 보이도록 매번 새 주소(?v=시각)로 불러와요. document.write 라서 site.js 보다 먼저 window.SEOYUL 이 채워져요.
   document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
 </script>
-<script src="./site.js?v=5"></script>
+<script src="./site.js?v=7"></script>
 </body>
 </html>
