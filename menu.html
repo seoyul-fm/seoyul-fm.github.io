@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>메뉴판 · 서율</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css?v=5">
+</head>
+<!-- 📜 메뉴판: 리액션 & 실드 · 룰렛 이용 → 명령어 안내 · 룰렛 메뉴판(공개했을 때만) → 처음 보는 말. (제작 공방은 HOME 에 있어요. menu.html#workshop 은 HOME 으로 가요)
+     혜택 · 기준(스푼 박제 기준 · 손그림 프로필)은 공지사항에만 있어요. 처음 보는 말은 '!' 없이, 채팅 명령어가 있는 말만 설명에 명령어를 적어요.
+     바로 가기 주소: menu.html#roulette(룰렛 메뉴판 펼침) · #commands(명령어 안내 펼침) · #reactions(리액션 · 룰렛 규칙). 공개 전이면 맨 위로 와요. -->
+<body data-page="menu">
+
+<header class="nav" id="nav"></header>
+
+<main>
+  <section class="sec reveal" id="menu" style="padding-top:120px">
+    <div class="label">Menu</div><h2>메뉴판</h2>
+    <p class="lead" id="menuLead">스푼으로 할 수 있는 것과 룰렛 규칙을<br>한곳에 모았어요.</p>
+    <div id="rx">
+      <h3 class="menu-sub">리액션 · 룰렛 규칙</h3>
+      <div class="gacc" id="rxacc"></div>
+      <!-- 명령어 안내 · 룰렛 메뉴판: 컨트롤 센터 '공개 설정'에서 켰을 때만 보여요. 접힌 채로 나오고 화살표로 펼쳐요 -->
+      <div class="gacc" id="menuboard" style="display:none"></div>
+    </div>
+  </section>
+
+  <section class="sec reveal" id="words">
+    <div class="label">Words</div><h2>처음 보는 말</h2>
+    <p class="lead">방송에서 자주 나오는 말을 짧게 풀어 두었어요.</p>
+    <dl class="words">
+      <dt>킵</dt><dd>룰렛에서 당첨된 것을 보관해 두는 것. 채팅에 !킵 으로 보고 !킵사용 번호 로 써요</dd>
+      <dt>실드</dt><dd>리액션을 막는 방패. 채팅에 !실드 로 지금 개수를 볼 수 있어요. 규칙은 위 "리액션 & 실드"에 있어요</dd>
+      <dt>박제</dt><dd>보내 주신 분을 프로필 사진 · 배너 같은 곳에 남겨 두는 것</dd>
+      <dt>연장권</dt><dd>방송을 1시간 더 하는 표. 쓸 때는 채팅에 !연장 개수. 깃발(그날 목표 스푼)을 마지막에 채운 분이 1장, 한 방송에 3,000스푼 이상 보낸 분이 2장(풀방). 한 방송에 한 사람 최대 2장이고, 시즌이 바뀌어도 남아요</dd>
+      <dt>풀방</dt><dd>연장권 2장(방송 2시간 연장)</dd>
+      <dt>깃발</dt><dd>그날의 목표 스푼</dd>
+      <dt>다시듣기</dt><dd>방송을 다시 들을 수 있게 저장해 두는 것</dd>
+      <dt>고유닉</dt><dd>내 스푼 ID. 채팅에 !고유닉</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>© 서율 · 스푼 라디오
+  <div class="foot-links" id="footLinks"></div>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="메뉴"></nav>
+
+<script>
+  document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
+</script>
+<script src="./site.js?v=5"></script>
+</body>
+</html>

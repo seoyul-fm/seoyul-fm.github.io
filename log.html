@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>서율로그 · 서율</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css?v=5">
+</head>
+<!-- 🪶 서율로그: 소개(#log, 컨트롤 센터 › 서율로그의 제목 · 설명 · 링크) → 맛보기 글(#taste, 비어 있으면 칸째 빠져요) → 지난 호(#issues, 최근 소식 목록).
+     서율로그는 메일리에서 열려요(새 창). -->
+<body data-page="log">
+
+<header class="nav" id="nav"></header>
+
+<main>
+  <section class="sec reveal" id="log" style="padding-top:120px">
+    <div class="label">Seoyul Log</div><h2>서율로그</h2>
+    <p class="lead">한 달에 한 번, 글과 음악으로 오는 편지예요.</p>
+    <div class="dlc">
+      <div class="cat">서율로그 · 매달 말일에 오는 편지</div>
+      <h3 id="logHeading">스푼 안에서보다, 한 뼘 더</h3>
+      <p id="logBody">플랜 2 낭독 캐스트의 '원문'이 되는 글이 여기 담겨요. 함께 들을 노래와 사진까지 실려 있어, 보면서 같이 들어도 좋아요.</p>
+      <a class="btn p" id="logLink" href="https://maily.so/seoyullog" target="_blank" rel="noopener" data-track="log-open">메일리에서 서율로그 열기 ↗</a>
+    </div>
+  </section>
+
+  <!-- 맛보기 글: 컨트롤 센터 › 서율로그 › 맛보기 글. 비어 있으면 이 칸은 없어요 -->
+  <section class="sec reveal" id="taste">
+    <div class="label">A Taste</div><h2>맛보기 글</h2>
+    <figure class="log-taste">
+      <blockquote id="logExcerpt"></blockquote>
+      <figcaption id="logExcerptFrom" hidden></figcaption>
+    </figure>
+  </section>
+
+  <!-- 지난 호: 컨트롤 센터 › 최근 소식. 없으면 이 칸은 없어요 -->
+  <section class="sec reveal" id="issues">
+    <div class="label">Issues</div><h2>지난 호</h2>
+    <div class="loglist" id="logList"></div>
+  </section>
+</main>
+
+<footer>© 서율 · 스푼 라디오
+  <div class="foot-links" id="footLinks"></div>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="메뉴"></nav>
+
+<script>
+  document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
+</script>
+<script src="./site.js?v=5"></script>
+</body>
+</html>
