@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>마일리지 · 서율</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css?v=5">
+</head>
+<!-- 🌙 마일리지: 시즌 줄 → 랭킹 TOP 5 | 내 점수 찾기 → 밤 단계 → 집계 기준 창 → (스크롤) 상점 #shop.
+     마일리지가 공개되지 않았으면 이 페이지는 HOME 으로 가요(메뉴에도 안 보여요).
+     상점 칸과 상점 보기 버튼(data-feature="shop")은 상점이 열린 뒤(정식 오픈)에만 보여요. 그 전에는 #shop 이 이 페이지 맨 위로 와요. -->
+<body data-page="mileage">
+
+<header class="nav" id="nav"></header>
+
+<main>
+  <section class="sec reveal" id="mileage" data-feature="mileage" style="padding-top:120px">
+    <div class="label">Mileage</div><h2>서율 마일리지</h2>
+    <p class="lead" id="miLead">방송에서 <b class="mi-cmd">!체크인</b> 한 번이면, 듣고 이야기한 밤들이 쌓여 티어가 올라가요.</p>
+    <div class="mi-season" id="miSeason"></div>
+    <div class="grid two" style="margin-top:28px">
+      <div class="mini" id="miRank">
+        <div class="sub-h">시즌 랭킹 TOP 5</div>
+        <ol class="mi-list" id="miRankList"></ol>
+      </div>
+      <form class="mini mi-search" id="miSearch" autocomplete="off">
+        <div class="sub-h">내 점수 찾기</div>
+        <div class="mi-search-row">
+          <input id="miSearchInput" type="search" placeholder="내 닉네임으로 찾기" maxlength="60" aria-label="닉네임">
+          <button type="submit" data-track="mileage-search">찾기</button>
+        </div>
+        <div class="mi-search-res" id="miSearchResult" aria-live="polite"></div>
+      </form>
+    </div>
+    <div id="tiers">
+      <h3 class="menu-sub">밤 단계</h3>
+      <div class="tier-journey" id="tierJourney"></div>
+    </div>
+    <div class="mi-actions">
+      <a class="btn pl" href="#shop" data-feature="shop" data-track="mileage-to-shop">🛍 상점 보기 ↓</a>
+      <!-- 집계 기준 창: 봇이 보낸 점수 규칙(mileage.rules)이 있을 때만 보여요 -->
+      <button type="button" class="mi-rules-link js-rules-open" id="miRulesOpen" style="display:none" aria-haspopup="dialog" data-track="mileage-rules-open">마일리지는 어떤 기준으로 집계되나요?</button>
+    </div>
+  </section>
+
+  <!-- 상점: 같은 페이지 아래(따로 창 없음). 바꾸기는 방송 채팅 !상점 항목 으로만 해요(사이트는 보기만) -->
+  <section class="sec reveal" id="shop" data-feature="mileage">
+    <div class="label">Shop</div><h2>마일리지 상점 <span class="badge" id="miShopStatus"></span></h2>
+    <p class="lead">모은 마일리지로 바꿀 수 있는 것들이에요.<br>상점에서 써도 시즌 점수와 밤 단계는 줄지 않아요.</p>
+    <div class="mini mi-shop-card">
+      <ul class="mi-shop" id="miShopList"></ul>
+      <p class="mi-shop-sub" id="miShopSub"></p>
+    </div>
+    <div class="mi-shop-how" id="miShopNote"></div>
+  </section>
+</main>
+
+<footer>© 서율 · 스푼 라디오
+  <div class="foot-links" id="footLinks"></div>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="메뉴"></nav>
+
+<script>
+  document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
+</script>
+<script src="./site.js?v=5"></script>
+</body>
+</html>

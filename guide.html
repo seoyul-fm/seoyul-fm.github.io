@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>처음 오셨나요? · 서율</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css?v=5">
+</head>
+<!-- ✨ 처음 오셨나요?: 처음 온 분이 별을 하나씩 켜면서 둘러보는 곳. 멈춤 칸 = main 안의 [data-stop] (꺼진 기능의 칸은 자리째 빠지고 별도 줄어요) -->
+<body data-page="guide">
+
+<header class="nav" id="nav"></header>
+
+<main>
+  <div class="explore-hero">
+    <img class="me" src="./scene.jpg" alt="서율" />
+    <h1>처음 오셨나요?</h1>
+    <p>별을 하나씩 켜면서 서율의 밤을 둘러봐요 🌙</p>
+    <div class="explore-map" id="exploreMap"></div>
+  </div>
+  <div class="explore-bar" id="exploreBar" aria-label="켠 별"></div>
+
+  <section class="sec reveal stop" id="about" data-stop="📻" data-label="어떤 라디오?">
+    <span class="stop-emo" aria-hidden="true">📻</span>
+    <div class="label">On Air</div><h2>어떤 라디오예요?</h2>
+    <p class="lead one-line">정갈한 심야 FM 라디오에, 편안한 소통을 곁들였어요.</p>
+    <div class="facts" id="facts">
+      <a id="heroSpoonLink" href="https://www.spooncast.net/kr/channel/5894715/tab/home" target="_blank" rel="noopener" data-track="guide-spoon">스푼라디오</a>
+      <span>매일 밤 11시</span>
+      <span>토요일은 휴방</span>
+      <span>의무감 내려놓고 편히 듣기</span>
+    </div>
+    <div class="reel-wrap">
+      <div class="content-reel" id="reel"></div>
+    </div>
+  </section>
+
+  <section class="sec reveal stop" id="rules" data-stop="🤍" data-label="약속">
+    <span class="stop-emo" aria-hidden="true">🤍</span>
+    <div class="label">Promise</div><h2>함께하는 약속</h2>
+    <p class="lead">편하게 들으시려면,<br>이것만 기억해 주세요.</p>
+    <div class="gacc" id="gacc" data-cats="basic,rule" style="margin-top:22px"></div>
+  </section>
+
+  <section class="sec reveal stop" id="checkin" data-feature="mileage" data-stop="✅" data-label="체크인">
+    <span class="stop-emo" aria-hidden="true">✅</span>
+    <div class="label">Check-in</div><h2>들어오면 !체크인 한 줄</h2>
+    <p class="lead one-line">방송 채팅에 한 번만 쳐 두면, 그날부터 서율 마일리지가 쌓여요.</p>
+    <!-- 스푼 채팅처럼 모든 말이 왼쪽에서 와요(내 말 · 방송 안내 둘 다) -->
+    <div class="chat" aria-label="채팅 예시">
+      <div class="bubble me"><span class="who">나</span>!체크인</div>
+      <div class="bubble bot"><span class="who">방송 안내</span>OO님 체크인 완료! 오늘부터 서율 마일리지가 쌓여요✈</div>
+    </div>
+    <div class="mi-rules-row" style="justify-content:flex-start"><button type="button" class="mi-rules-link js-rules-open" style="display:none;text-align:left" aria-haspopup="dialog" data-track="guide-rules-open">마일리지는 어떤 기준으로 집계되나요?</button></div>
+  </section>
+
+  <section class="sec reveal stop" id="tiers" data-feature="mileage" data-stop="🌙" data-label="밤 모으기">
+    <span class="stop-emo" aria-hidden="true">🌙</span>
+    <div class="label">Nights</div><h2>밤을 모아요</h2>
+    <p class="lead">모은 점수만큼 밤이 깊어지고,<br>별이 늘어요.</p>
+    <div class="tier-journey" id="tierJourney"></div>
+    <div class="mi-actions">
+      <a class="btn pl" href="mileage.html#shop" data-feature="shop" data-track="guide-to-shop">🛍 상점 보기</a>
+      <a class="more-link" href="mileage.html" data-track="guide-to-mileage">내 점수 · 랭킹 보러 가기 →</a>
+    </div>
+  </section>
+
+  <section class="sec reveal stop" id="more" data-stop="💜" data-label="더 즐기기">
+    <span class="stop-emo" aria-hidden="true">💜</span>
+    <div class="label">More</div><h2>더 즐기기</h2>
+    <p class="lead">조금 더 알고 싶어지면,<br>이 문들을 열어 보세요.</p>
+    <!-- 문 세 개: 같은 모양(그림 · 이름 · 두 줄 설명 · 가는 길) -->
+    <div class="doors">
+      <a class="door" href="menu.html" data-track="door-menu"><span class="de" aria-hidden="true">📜</span><b>메뉴판</b><span class="dd">스푼으로 할 수 있는 것과<br>룰렛 규칙을 모았어요.</span><span class="go">메뉴판 보기 →</span></a>
+      <button type="button" class="door js-plans-open" aria-haspopup="dialog" aria-controls="plansPop" data-track="door-join"><span class="de" aria-hidden="true">💜</span><b>구독</b><span class="dd">정규 방송과는 다른 분위기의<br>구독 방송이 열려요.</span><span class="go">구독 플랜 보기 →</span></button>
+      <a class="door" href="https://maily.so/seoyullog" target="_blank" rel="noopener" data-track="door-log"><span class="de" aria-hidden="true">🪶</span><b>서율로그</b><span class="dd">한 달에 한 번,<br>글과 음악으로 오는 편지예요.</span><span class="go">서율로그 열기 ↗</span></a>
+    </div>
+  </section>
+
+  <div class="explore-end" id="exploreEnd">
+    <div class="todo-msg"><h3>아직 켜지 않은 별이 있어요</h3><p>위 별자리를 누르면 그 자리로 갈 수 있어요.</p></div>
+    <div class="done-msg"><h3>별을 모두 켰어요 ✨</h3><p>이제 HOME으로 가 볼까요?</p></div>
+    <a class="btn p" href="index.html" data-track="explore-end-home">HOME으로</a>
+  </div>
+</main>
+
+<footer>© 서율 · 스푼 라디오
+  <div class="foot-links" id="footLinks"></div>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="메뉴"></nav>
+
+<!-- 구독 플랜 창: 더 즐기기의 구독 문을 누르면 떠요(마일리지 집계 기준 창과 같은 모양). 플랜 카드는 site.js 가 컨트롤 센터 '구독 플랜'으로 그려요 -->
+<div class="mi-rules plans-pop" id="plansPop" role="dialog" aria-modal="true" aria-labelledby="plansTitle" hidden>
+  <div class="mi-rules-box" role="document">
+    <button type="button" class="mi-rules-x" data-close aria-label="닫기">✕</button>
+    <h3 id="plansTitle">구독 플랜</h3>
+    <p>정규 방송에서는 볼 수 없는, 전혀 다른 느낌의 서율.</p>
+    <div class="grid plans" id="planGrid"></div>
+    <p class="plan-note" id="planNote"></p>
+    <div class="plans-go"><a class="btn p" id="subscribeLink" href="https://www.spooncast.net/kr/channel/5894715/tab/home?plan=0" target="_blank" rel="noopener" data-track="subscribe">구독하러 가기 →</a></div>
+    <button type="button" class="btn pl mi-rules-ok" data-close>닫기</button>
+  </div>
+</div>
+
+<script>
+  document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
+</script>
+<script src="./site.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>공지사항 · 서율</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css?v=5">
+</head>
+<!-- 📌 공지사항: 설명서 글 전부(서율님 글 그대로). 함께하는 약속(기본 · 지켜주세요) → 혜택 · 기준. 리액션 · 룰렛 규칙은 메뉴판 -->
+<body data-page="notice">
+
+<header class="nav" id="nav"></header>
+
+<main>
+  <section class="sec reveal" id="notice" style="padding-top:120px">
+    <div class="label">Notice</div><h2>공지사항</h2>
+    <p class="lead">서율의 방에서 함께 지키는 약속과 기준이에요.</p>
+    <div id="rules">
+      <h3 class="menu-sub">함께하는 약속</h3>
+      <div class="gacc" id="noticeRules" data-cats="basic,rule"></div>
+    </div>
+    <div id="benefit">
+      <h3 class="menu-sub">혜택 · 기준</h3>
+      <div class="gacc" id="noticeBenefit" data-cats="benefit"></div>
+    </div>
+  </section>
+</main>
+
+<footer>© 서율 · 스푼 라디오
+  <div class="foot-links" id="footLinks"></div>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="메뉴"></nav>
+
+<script>
+  document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
+</script>
+<script src="./site.js?v=5"></script>
+</body>
+</html>
