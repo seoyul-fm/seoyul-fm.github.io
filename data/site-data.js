@@ -333,6 +333,27 @@ window.SEOYUL = {
         "tag": "내 마법사",
         "note": "아, 아, 속보로 알려드립니다\n서율이네 마법사 서동주씨가 스푼 하트 채팅 그랜드 슬램을 달성했다는 소식입니다👑",
         "image": "assets/mvp/2026-12-11_kakaotalk-20261212-02052_f72845.jpg"
+      },
+      "2026-12-13": {
+        "status": "off"
+      },
+      "2026-12-14": {
+        "status": "off"
+      },
+      "2026-12-15": {
+        "status": "off"
+      },
+      "2026-12-16": {
+        "status": "off"
+      },
+      "2026-12-28": {
+        "status": "off"
+      },
+      "2026-12-29": {
+        "status": "off"
+      },
+      "2026-12-30": {
+        "status": "off"
       }
     },
     "heart": {
@@ -536,7 +557,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-17T01:00:02.184Z",
+  "updatedAt": "2026-12-17T04:40:27.408Z",
   "guide": {
     "items": [
       {
