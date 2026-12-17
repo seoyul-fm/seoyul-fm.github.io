@@ -43,16 +43,7 @@ window.SEOYUL = {
         "type": "off",
         "label": "휴방"
       },
-      "2026-12-21": {
-        "type": "event",
-        "label": "서율 2400일 🎉",
-        "time": "23:00"
-      },
       "2026-12-08": {
-        "type": "off",
-        "label": "휴방"
-      },
-      "2026-12-20": {
         "type": "off",
         "label": "휴방"
       },
@@ -89,8 +80,18 @@ window.SEOYUL = {
       "2026-12-18": {
         "type": "event",
         "label": "미정"
+      },
+      "2026-12-23": {
+        "type": "off",
+        "label": "휴방"
+      },
+      "2026-12-22": {
+        "type": "event",
+        "label": "서율 2400일 🎉",
+        "time": "23:00"
       }
-    }
+    },
+    "publicUntil": "2026-12-31"
   },
   "birthdays": [
     {
@@ -192,14 +193,6 @@ window.SEOYUL = {
       "title": "서율 시네마",
       "desc": "영화 몰아보기 뺨치는, 서율의 영화 읽어주기.",
       "url": "https://www.spooncast.net/kr/cast/2673410?utm_source=spoon_share&utm_medium=referral&utm_campaign=cast_share&utm_content=2673410&utm_term=-1&ts=1795397315712",
-      "badge": ""
-    },
-    {
-      "emoji": "📖",
-      "category": "오디오북",
-      "title": "책 읽어주는 밤",
-      "desc": "폭닥폭닥, 서율의 목소리로 듣는 책.",
-      "url": "",
       "badge": ""
     }
   ],
@@ -579,7 +572,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-17T21:19:22.627Z",
+  "updatedAt": "2026-12-17T23:28:43.899Z",
   "guide": {
     "items": [
       {
@@ -647,15 +640,16 @@ window.SEOYUL = {
     "workshop": true,
     "menuBoard": true
   },
+  "botEvents": [],
   "mileage": {
-    "updatedAt": "2026-12-17T21:19:22.620Z",
+    "updatedAt": "2026-12-17T23:28:43.893Z",
     "season": {
       "id": "2026-11",
       "number": 0,
       "beta": true,
       "emoji": "🌠",
-      "name": "별똥별 항해",
-      "label": "🌠 별똥별 항해 (베타)",
+      "name": "별똥별",
+      "label": "🌠 별똥별 (베타)",
       "accent": "#c49af0",
       "start": "2026-11-01",
       "end": "2026-12-31",
@@ -1150,6 +1144,10 @@ window.SEOYUL = {
           {
             "cmd": "!디데이 날짜",
             "desc": "처음 들은 날을 알려 주면 함께한 지 며칠째인지 세어 줘요. 예: !디데이 2024-05-27"
+          },
+          {
+            "cmd": "!이벤트",
+            "desc": "서율의 이벤트 날짜를 번호 목록으로 보여줘요(D-10 · D-DAY · 12일째)"
           },
           {
             "cmd": "!랭킹",
