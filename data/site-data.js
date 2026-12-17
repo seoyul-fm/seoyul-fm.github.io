@@ -80,6 +80,14 @@ window.SEOYUL = {
       "2026-12-16": {
         "type": "off",
         "label": "휴방"
+      },
+      "2026-12-17": {
+        "type": "event",
+        "label": "미정"
+      },
+      "2026-12-18": {
+        "type": "event",
+        "label": "미정"
       }
     }
   },
@@ -528,7 +536,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-17T00:17:39.941Z",
+  "updatedAt": "2026-12-17T01:00:02.184Z",
   "guide": {
     "items": [
       {
