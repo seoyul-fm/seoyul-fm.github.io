@@ -579,7 +579,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-17T16:54:21.049Z",
+  "updatedAt": "2026-12-17T21:19:22.627Z",
   "guide": {
     "items": [
       {
@@ -643,9 +643,377 @@ window.SEOYUL = {
     ]
   },
   "publicFeatures": {
-    "mileage": false,
+    "mileage": true,
     "workshop": true,
-    "menuBoard": false
+    "menuBoard": true
+  },
+  "mileage": {
+    "updatedAt": "2026-12-17T21:19:22.620Z",
+    "season": {
+      "id": "2026-11",
+      "number": 0,
+      "beta": true,
+      "emoji": "🌠",
+      "name": "별똥별 항해",
+      "label": "🌠 별똥별 항해 (베타)",
+      "accent": "#c49af0",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "startAt": 1793458800000,
+      "endAt": 1798729200000,
+      "officialStart": "2027-01-01",
+      "betaServicePoints": 500
+    },
+    "tiers": [
+      {
+        "id": "first",
+        "short": "첫밤",
+        "name": "첫 밤",
+        "threshold": 0,
+        "desc": "서율의 밤에 처음 발을 들인 순간. 모든 밤은 여기서 시작돼요.",
+        "image": ""
+      },
+      {
+        "id": "warm",
+        "short": "따밤",
+        "name": "따뜻한 밤",
+        "threshold": 1000,
+        "desc": "몇 번의 밤을 함께 보내며 온기가 스며들기 시작했어요.",
+        "image": ""
+      },
+      {
+        "id": "cozy",
+        "short": "포밤",
+        "name": "포근한 밤",
+        "threshold": 3000,
+        "desc": "익숙한 목소리, 편한 자리. 이제 이 방이 포근해요.",
+        "image": ""
+      },
+      {
+        "id": "deep",
+        "short": "달밤",
+        "name": "달 밝은 밤",
+        "threshold": 6000,
+        "desc": "달빛이 환한 밤. 늘 곁에서 서율의 밤을 함께 지키는 사람.",
+        "image": ""
+      },
+      {
+        "id": "star",
+        "short": "별밤",
+        "name": "별 헤는 밤",
+        "threshold": 12000,
+        "desc": "별 하나하나 헤아려 온 밤들. 서율의 밤에서 가장 반짝이는 사람 ⭐",
+        "image": ""
+      }
+    ],
+    "ranking": [
+      {
+        "nickname": "서  동  주",
+        "points": 2488,
+        "tier": "warm"
+      },
+      {
+        "nickname": "ᴄʜɪɴ",
+        "points": 2317,
+        "tier": "warm"
+      },
+      {
+        "nickname": "그 냥",
+        "points": 2232,
+        "tier": "warm"
+      },
+      {
+        "nickname": "greed",
+        "points": 2019,
+        "tier": "warm"
+      },
+      {
+        "nickname": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩",
+        "points": 1786,
+        "tier": "warm"
+      }
+    ],
+    "lookup": {
+      "32089ef509a284f4032f968e4d698e78ad0c5ac774ce44797cb5ac292e07a441": [
+        {
+          "tier": "warm",
+          "points": 1786,
+          "remaining": 1214,
+          "streak": 7,
+          "rank": 5
+        }
+      ],
+      "8535a38ad1a6a4e59ab9d93269627bf211177d96c208ce2472dc6fb6783699b0": [
+        {
+          "tier": "warm",
+          "points": 1031,
+          "remaining": 1969,
+          "streak": 7,
+          "rank": 10
+        }
+      ],
+      "030af333855d8f9189b7d21461a6db4518842cfb2a119f5dcdb568bdef79aa13": [
+        {
+          "tier": "warm",
+          "points": 2232,
+          "remaining": 768,
+          "streak": 7,
+          "rank": 3
+        }
+      ],
+      "582859ea2eaf02b7efe9a0b0f3b06c2afdd4f98cab2dbc954de11887d6195230": [
+        {
+          "tier": "warm",
+          "points": 1216,
+          "remaining": 1784,
+          "streak": 6,
+          "rank": 7
+        }
+      ],
+      "1571a8406a0eaece47e89521fce242abd36e0ac2081061be2b51ca92a6cded25": [
+        {
+          "tier": "warm",
+          "points": 2488,
+          "remaining": 512,
+          "streak": 3,
+          "rank": 1
+        }
+      ],
+      "53a17036797974d37fceb2d7d1de25b2ac03e930ace7eecd9ae321a647c2282e": [
+        {
+          "tier": "warm",
+          "points": 2317,
+          "remaining": 683,
+          "streak": 7,
+          "rank": 2
+        }
+      ],
+      "68a758d73eb8c80aaaba86d4da17d16bcb5b7917b54fb7813d0bbbdaed5c5f05": [
+        {
+          "tier": "first",
+          "points": 172,
+          "remaining": 828,
+          "streak": 1,
+          "rank": 19
+        }
+      ],
+      "3fba7b30e1dec7eba0ed1b6052f6163650c29c243e39c595fdfffd295080b930": [
+        {
+          "tier": "warm",
+          "points": 2019,
+          "remaining": 981,
+          "streak": 7,
+          "rank": 4
+        }
+      ],
+      "61a98ea5a6a58bc00b3206171d5137bac3b9003c9b9cc3d3b0b38e61019d2018": [
+        {
+          "tier": "warm",
+          "points": 1193,
+          "remaining": 1807,
+          "streak": 3,
+          "rank": 8
+        }
+      ],
+      "2d796b9b34ed10982a7241f9b58f535b27f4a932a76bc823e0ea00d340d3384b": [
+        {
+          "tier": "first",
+          "points": 259,
+          "remaining": 741,
+          "streak": 4,
+          "rank": 17
+        }
+      ],
+      "f9671085fc237b29a1e940ed2d264adabbf88c8e38dd863820a9291256c265e4": [
+        {
+          "tier": "first",
+          "points": 275,
+          "remaining": 725,
+          "streak": 1,
+          "rank": 15
+        }
+      ],
+      "f4c62813425b9f0dea04d39c931f9b68f09024a895be08c88a377211c4808380": [
+        {
+          "tier": "first",
+          "points": 43,
+          "remaining": 957,
+          "streak": 1,
+          "rank": 25
+        }
+      ],
+      "56b729bb4a9b61701df0b513fc9e9195b3190242f2766ae47f6b447f09bc4d12": [
+        {
+          "tier": "warm",
+          "points": 1124,
+          "remaining": 1876,
+          "streak": 6,
+          "rank": 9
+        }
+      ],
+      "4fa0d8d89bc1b1266a0da0a35c1075aed6ba923d5a34a9cd561fca8fe457d15e": [
+        {
+          "tier": "first",
+          "points": 591,
+          "remaining": 409,
+          "streak": 2,
+          "rank": 12
+        }
+      ],
+      "21319a7b6353f323654b1205c07fc3e425333402a1db870080e43b74b9f245c2": [
+        {
+          "tier": "first",
+          "points": 260,
+          "remaining": 740,
+          "streak": 3,
+          "rank": 16
+        }
+      ],
+      "001fdc0c04cdff42067a4c9498826bd0bb81c453e8b4bfd7d6018e2e2f81b0e1": [
+        {
+          "tier": "warm",
+          "points": 1690,
+          "remaining": 1310,
+          "streak": 4,
+          "rank": 6
+        }
+      ],
+      "951faf5cc1ed69540943ccb76466dfbb34047c7d6eec6a81942db91013e55bf4": [
+        {
+          "tier": "first",
+          "points": 388,
+          "remaining": 612,
+          "streak": 1,
+          "rank": 14
+        }
+      ],
+      "f389c40abba50d3dc4eec6889571b231dbee12be9348c5fb2a2dd5b48b9d9a0f": [
+        {
+          "tier": "first",
+          "points": 85,
+          "remaining": 915,
+          "streak": 1,
+          "rank": 22
+        }
+      ],
+      "8582d26affb6928525e4f027c2cb8c081c355e4aa693e87e2afda35d0c4b2210": [
+        {
+          "tier": "first",
+          "points": 674,
+          "remaining": 326,
+          "streak": 2,
+          "rank": 11
+        }
+      ],
+      "a1f906281a8c2c9ec6f08f9dc1fa5304b8e0f7b0a8257471f896800b232913aa": [
+        {
+          "tier": "first",
+          "points": 99,
+          "remaining": 901,
+          "streak": 2,
+          "rank": 21
+        }
+      ],
+      "ef2b69d67b70b5f19dc42066036af26108a1542ed9dba4eb210aa7ce5956eb6d": [
+        {
+          "tier": "first",
+          "points": 250,
+          "remaining": 750,
+          "streak": 3,
+          "rank": 18
+        }
+      ],
+      "4093f1bda5f5bad1cbafb1a71a4e06f9d8c9a9e032561dc8252c2f35a7f783df": [
+        {
+          "tier": "first",
+          "points": 54,
+          "remaining": 946,
+          "streak": 1,
+          "rank": 24
+        }
+      ],
+      "67b2999e1246b5615ec9ce62b8ddc0546b4263789cfa867626c6fa5e5e1d257b": [
+        {
+          "tier": "first",
+          "points": 430,
+          "remaining": 570,
+          "streak": 2,
+          "rank": 13
+        }
+      ],
+      "e979e5e510558053cf0613f9a6e6d80f3a1468a17fb99486bdce6857f789c8a1": [
+        {
+          "tier": "first",
+          "points": 43,
+          "remaining": 957,
+          "streak": 1,
+          "rank": 26
+        }
+      ],
+      "1539c54338f6e056688d5f8ffa69222e49165409a6ab7fe4846c2191cd5aec78": [
+        {
+          "tier": "first",
+          "points": 100,
+          "remaining": 900,
+          "streak": 2,
+          "rank": 20
+        }
+      ],
+      "fb26f4a161f70877c2dd9d88adbad3c6e7f75eac4b5b1a161afe825a5fb2c655": [
+        {
+          "tier": "first",
+          "points": 70,
+          "remaining": 930,
+          "streak": 2,
+          "rank": 23
+        }
+      ]
+    },
+    "rules": {
+      "enabled": true,
+      "listenPerMinute": 1,
+      "chatPoints": 2,
+      "chatDailyCap": 200,
+      "chatMinLength": 2,
+      "chatRepeatSeconds": 60,
+      "spoonPerSpoon": 1,
+      "spoonDailyCap": 150,
+      "likePoints": 1,
+      "likeDailyCap": 50,
+      "attendancePoints": 10,
+      "welcomePoints": 10,
+      "streakBonuses": [
+        {
+          "days": 3,
+          "points": 20
+        },
+        {
+          "days": 7,
+          "points": 50
+        }
+      ],
+      "subscriberBonus": [
+        {
+          "plan": 1,
+          "points": 5
+        },
+        {
+          "plan": 2,
+          "points": 10
+        },
+        {
+          "plan": 3,
+          "points": 20
+        }
+      ],
+      "seasonMonths": 2,
+      "seasonReset": {
+        "points": true,
+        "tier": true,
+        "balance": true,
+        "streak": false
+      }
+    }
   },
   "workshop": {
     "excuseLabel": "🙈 서율의 변명",
@@ -735,6 +1103,119 @@ window.SEOYUL = {
         "type": "캐스트",
         "title": "플랜2+ 낭독 캐스트 (12월)"
       }
+    ]
+  },
+  "botGuide": {
+    "commands": [
+      {
+        "group": "기본·안내",
+        "items": [
+          {
+            "cmd": "!메뉴",
+            "desc": "스푼 메뉴(가격표)를 보여줘요"
+          },
+          {
+            "cmd": "!룰렛메뉴",
+            "desc": "룰렛 메뉴(룰렛 항목)를 볼 수 있는 사이트 주소를 알려줘요"
+          },
+          {
+            "cmd": "!규칙",
+            "desc": "킵 · 실드 · 연장권 규칙을 알려줘요"
+          },
+          {
+            "cmd": "!고유닉",
+            "desc": "내 고유닉(스푼 ID)을 알려줘요"
+          },
+          {
+            "cmd": "!생일",
+            "desc": "이번 달 생일인 분들을 알려줘요"
+          },
+          {
+            "cmd": "!신청곡",
+            "desc": "신청곡 넣는 방법을 알려줘요. 신청은 채팅창에 /신청곡 가수 - 제목"
+          }
+        ]
+      },
+      {
+        "group": "체크인·정보",
+        "items": [
+          {
+            "cmd": "!체크인",
+            "desc": "체크인하면 내 점수가 쌓이기 시작해요"
+          },
+          {
+            "cmd": "!내정보",
+            "desc": "오늘 하트 · 스푼과 내 점수를 보여줘요"
+          },
+          {
+            "cmd": "!디데이 날짜",
+            "desc": "처음 들은 날을 알려 주면 함께한 지 며칠째인지 세어 줘요. 예: !디데이 2024-05-27"
+          },
+          {
+            "cmd": "!랭킹",
+            "desc": "이번 시즌 1위를 이름만 알려줘요"
+          }
+        ]
+      },
+      {
+        "group": "실드",
+        "items": [
+          {
+            "cmd": "!실드",
+            "desc": "지금 방 실드 개수를 알려줘요"
+          }
+        ]
+      },
+      {
+        "group": "룰렛",
+        "items": [
+          {
+            "cmd": "!룰렛실드",
+            "desc": "누가 킵을 쓸 때 같은 룰렛 항목을 가진 사람이 실드로 막아요"
+          }
+        ]
+      },
+      {
+        "group": "킵",
+        "items": [
+          {
+            "cmd": "!킵",
+            "desc": "번호 붙은 내 킵 목록을 보여줘요"
+          },
+          {
+            "cmd": "!킵사용 번호 [개수]",
+            "desc": "킵을 번호로 써요. 번호는 !킵 에서 확인해요. 예: !킵사용 1 · 2개를 쓰려면 !킵사용 1 2"
+          },
+          {
+            "cmd": "!연장 개수",
+            "desc": "연장권을 써요. 1장 = 방송 1시간"
+          }
+        ]
+      }
+    ],
+    "roulette": [
+      "다음 룰렛 원하는 항목 두 배",
+      "돌린사람 닉변 (24h)",
+      "돌린사람 채금 1분",
+      "모닝콜/잘자요콜 (1분)",
+      "발박수 세 번",
+      "방금 나온 항목 무효",
+      "방송 배사 변경권 (30분)",
+      "방송 호출권 (30분)",
+      "방장 닉변 (24h)",
+      "보이스 카드",
+      "서율 대문자 F모드 (2분)",
+      "서율 대문자 T모드 (2분)",
+      "서율 혀봉 2분",
+      "세줄 이하 짧은 팬보드",
+      "손 편지",
+      "스쿼트 열 개",
+      "애교송 (2분이하)",
+      "원하는 말투 3분 (○체,○사투리 등)",
+      "원하는 메뉴 먹고 인증하기",
+      "원하는 항목 기한 연장 (다음시즌까지)",
+      "프로필 사진 변경권 (24h)",
+      "히히, 방종"
     ]
   }
 };

@@ -3,7 +3,7 @@
   // (예전 기록 페이지 records.html 은 HOME 의 기록 · 아카이브로 보내 주는 작은 파일이에요. 이 파일을 쓰지 않아요)
   const PAGE = document.body.dataset.page || 'home';
   const PF0 = (window.SEOYUL && window.SEOYUL.publicFeatures) || {};
-  // 상점은 마일리지 공개 + 봇이 보낸 상점이 '교환 가능'(정식 오픈 뒤)일 때만 보여요. 그 전에는 상점 칸 · 상점 보기 버튼 · 상점 잔액이 없어요.
+  // 상점은 마일리지 공개 + 봇이 보낸 상점이 '교환 가능'(정식 오픈 뒤)일 때만 보여요. 그 전에는 상점 칸 자리에 '1월 공개' 짧은 안내만 있고(품목 · 가격 · 잔액 없음), 상점 보기 버튼은 그 안내로 가요.
   const MI0 = (window.SEOYUL && window.SEOYUL.mileage) || null;
   const SHOP0 = PF0.mileage === true && !!(MI0 && MI0.shop && MI0.shop.open === true);
   const MAILY = (window.SEOYUL && window.SEOYUL.log && /^https:\/\/maily\.so\//.test(String(window.SEOYUL.log.url || ''))) ? window.SEOYUL.log.url : 'https://maily.so/seoyullog';
@@ -16,7 +16,7 @@
   // 예전 한 페이지 시절 주소(#칸 이름) → 새 자리. 봇의 !메뉴판 답이 https://seoyul-fm.github.io/#menuboard 를 알려 줘요.
   // #home · #schedule · #records · #mvp · #workshop · #archive 는 HOME 에 있어서 옮기지 않아요(제작 공방이 공개 전이면 HOME 맨 위에 머물러요).
   // #join(구독 플랜)은 처음 오셨나요?의 더 즐기기로 가요(구독 문을 누르면 플랜 창이 떠요). #log 는 서율로그 페이지로.
-  // 마일리지가 공개 전이면 #mileage · #shop 도 HOME 에 머물러요. 상점이 열리기 전에는 #shop 이 마일리지 페이지 맨 위로 가요.
+  // 마일리지가 공개 전이면 #mileage · #shop 도 HOME 에 머물러요. 상점이 열리기 전에는 #shop 이 '1월 공개' 안내로 가요.
   (function oldAnchors() {
     const id = location.hash.slice(1);
     if (PAGE === 'home') {
@@ -24,17 +24,12 @@
         guide: 'notice.html', reactions: 'menu.html#rx', onair: 'guide.html#about', menuboard: 'menu.html#menuboard',
         join: 'guide.html#more', log: 'log.html'
       };
-      if (PF0.mileage === true) { MOVED.mileage = 'mileage.html'; MOVED.shop = SHOP0 ? 'mileage.html#shop' : 'mileage.html'; }
+      if (PF0.mileage === true) { MOVED.mileage = 'mileage.html'; MOVED.shop = 'mileage.html#shop'; }
       const to = MOVED[id];
       if (to) location.replace(to);
     } else if (PAGE === 'menu' && id === 'workshop') location.replace('index.html#workshop'); // 제작 공방은 HOME 의 기록 · 아카이브 사이로 옮겼어요
     else if (PAGE === 'guide' && id === 'join') history.replaceState(null, '', '#more'); // 1차 미리보기의 guide.html#join → 더 즐기기
     else if (PAGE === 'mileage' && PF0.mileage !== true) location.replace('index.html'); // 공개 전에는 마일리지 페이지가 없어요
-    else if (PAGE === 'mileage' && id === 'shop' && !SHOP0) {
-      // 상점 칸이 아직 없어요: 주소에서 #shop 을 지우고 맨 위에서 시작해요
-      history.replaceState(null, '', location.pathname + location.search);
-      scrollTo(0, 0);
-    }
   })();
 
   // ===== 위 메뉴 · 휴대폰 아래 탭 · 더보기 · 아래 링크 (메뉴 목록은 여기 한 곳에만) =====
@@ -100,15 +95,24 @@
   })();
 
   // 베타 기능(마일리지·제작 공방)은 컨트롤 센터 '공개 설정'에서 켠 것만 보여요. 플래그가 없으면 자리째 없애요(섹션 · 빠른 버튼 · 탐험의 별).
-  // 상점(#shop · [data-feature="shop"] 상점 보기 버튼)은 상점이 열렸을 때만(SHOP0) 남아요.
+  // 상점(#shop · [data-feature="shop"] 상점 보기 버튼)은 마일리지가 공개되면 남아요. 상점이 열리기 전(SHOP0 아님)에는 #shop 안을 '1월 공개' 안내로 바꿔요.
   (function hideBetaSections() {
-    const ON = { mileage: PF0.mileage === true, workshop: PF0.workshop === true, shop: SHOP0 };
+    const ON = { mileage: PF0.mileage === true, workshop: PF0.workshop === true, shop: PF0.mileage === true };
     ['mileage', 'workshop', 'shop'].forEach((id) => {
       if (ON[id]) return;
       document.querySelectorAll('[data-feature="' + id + '"]').forEach(el => el.remove());
       const sec = document.getElementById(id);
       if (sec) sec.remove();
     });
+    const shopSec = document.getElementById('shop');
+    if (shopSec && !SHOP0) {
+      // 잠긴 글처럼: 뒤에는 흐린 빈 줄(품목 이름 · 가격 없음, 상점 데이터는 사이트에 없어요), 위에는 자물쇠 + 안내 두 줄
+      const ph = [62, 48, 70, 54, 40].map(w => `<li><span class="ph-name" style="width:${w}%"></span><span class="ph-chip"></span></li>`).join('');
+      shopSec.innerHTML = '<div class="label">Shop</div><h2>마일리지 상점</h2>'
+        + `<div class="mini mi-shop-card mi-shop-lock"><ul class="mi-shop mi-shop-ph" aria-hidden="true">${ph}</ul>`
+        + '<div class="mi-lock-cover"><svg class="mi-lock-ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+        + '<p class="mi-lock-t">마일리지 상점은 1월에 공개될 예정이에요.</p><p class="mi-lock-s">모은 마일리지로 바꿀 수 있는 것들이 열려요.</p></div></div>';
+    }
   })();
 
   const nav = document.getElementById('nav');
