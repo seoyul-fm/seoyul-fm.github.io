@@ -1355,8 +1355,11 @@
       const points = Number(T && T.points);
       if (!word || !(points > 0)) { box.hidden = true; box.innerHTML = ''; return; }
       const pt = esc(points.toLocaleString() + 'pt');
+      // 단어 끝에 받침이 있으면 '이라고', 없으면 '라고'
+      const c = word.charCodeAt(word.length - 1);
+      const irago = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '이라고' : '라고';
       box.innerHTML = `<span class="tw-l">이번 주 비밀 단어</span><b class="tw-w">${esc(word)}</b>`
-        + `<p>방송 채팅에 <b class="mi-cmd">!튜토리얼 ${esc(word)}</b> 를 치면 마일리지 ${pt}를 받아요.</p>`
+        + `<p>방송 채팅에 <b class="mi-cmd">!튜토리얼 ${esc(word)}</b> ${irago} 치면 마일리지 ${pt}를 받아요.</p>`
         + `<p class="tw-n">체크인한 분만, 한 번만 받을 수 있어요. 단어는 매주 월요일에 바뀌어요.</p>`;
       box.hidden = false;
     }
@@ -1662,7 +1665,7 @@
     function completion() {
       const w = tutWord();
       return w
-        ? { lines: [`별을 모두 모았어요! 이번 주 비밀 단어는 『${w}』${iyeyo(w)}.`, `방송 채팅에 !튜토리얼 ${w} 를 쳐 보세요 🌱`], acts: ['hide'] }
+        ? { lines: [`별을 모두 모았어요! 이번 주 비밀 단어는 『${w}』${iyeyo(w)}.`, `방송 채팅에 이렇게 쳐 보세요: !튜토리얼 ${w} 🌱`], acts: ['hide'] }
         : { lines: ['별을 모두 모았어요! 튜토리얼 완료예요 🌱'], acts: ['hide'] };
     }
     let curStop = '';
