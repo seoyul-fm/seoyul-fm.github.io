@@ -1343,26 +1343,10 @@
       if (cnt) cnt.textContent = `${visited.size}/${N}`;
       const done = visited.size === N;
       if (endEl) endEl.classList.toggle('done', done);
-      if (done) { LS.set('seoyul.tutorialDone', '1'); showWord(); }
+      if (done) LS.set('seoyul.tutorialDone', '1');
     }
-    // 튜토리얼 비밀 단어: 봇이 매주 월요일에 바꾸고 사이트 반영 때 SEOYUL.tutorial = { word, points } 로 와요(마일리지 공개일 때만).
-    // 없거나 모양이 이상하면 단어 없이 '튜토리얼 완료!'만 보여요.
-    function showWord() {
-      const box = document.getElementById('tutWord');
-      if (!box) return;
-      const T = DATA.tutorial;
-      const word = PF0.mileage === true && T && typeof T.word === 'string' ? T.word.trim() : '';
-      const points = Number(T && T.points);
-      if (!word || !(points > 0)) { box.hidden = true; box.innerHTML = ''; return; }
-      const pt = esc(points.toLocaleString() + 'pt');
-      // 단어 끝에 받침이 있으면 '이라고', 없으면 '라고'
-      const c = word.charCodeAt(word.length - 1);
-      const irago = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '이라고' : '라고';
-      box.innerHTML = `<span class="tw-l">이번 주 비밀 단어</span><b class="tw-w">${esc(word)}</b>`
-        + `<p>방송 채팅에 <b class="mi-cmd">!튜토리얼 ${esc(word)}</b> ${irago} 치면 마일리지 ${pt}를 받아요.</p>`
-        + `<p class="tw-n">체크인한 분만, 한 번만 받을 수 있어요. 단어는 매주 월요일에 바뀌어요.</p>`;
-      box.hidden = false;
-    }
+    // 튜토리얼 비밀 단어는 끝 상자에 없어요(2026-12-18 서율님). 율무 완료 말에서만 알려 줘요(아래 yulmuGuide).
+    // 율무를 숨겨 둔 분은 끝 상자에 '🌱 율무 부르기'가 생기고, 누르면 율무가 와서 단어를 말해요.
     function mark(id) {
       if (visited.has(id)) return;
       visited.add(id);
@@ -1618,11 +1602,14 @@
   })();
 
   // ===== 율무 안내 캐릭터 (여섯 페이지 공통, 화면 오른쪽 아래) =====
-  // 나비처럼 날갯짓하며 둥실 떠 있고, 스크롤하면 살짝 늦게 따라와요. 페이지를 넘겨도 같은 자리에 날아와요.
+  // 나비처럼 날갯짓하며 둥실 떠 있고, 스크롤하면 살짝 늦게 따라와요. 페이지를 넘겨도 같은 자리에 날아와요. 크기는 PC 104px · 휴대폰 52px(site.css).
   // 튜토리얼 전: 기본 율무(처음 오셨나요?에서는 요정). 누르면 튜토리얼로 초대해요. HOME 에서는 1.2초 뒤 먼저 말을 걸어요('다음에'를 누르면 이번 방문 동안은 먼저 말을 걸지 않아요).
-  // 튜토리얼 중(처음 오셨나요?): 화면 가운데 칸마다 한마디(6초 뒤 닫혀요). 별을 다 모으면 축하 + 이번 주 비밀 단어(마일리지 공개 + 단어가 있을 때만).
-  // 튜토리얼 뒤(seoyul.tutorialDone = 1): 페이지마다 다른 모습. 누르면 그 페이지에서 자주 쓰는 곳을 알려 주고 '보러 가기'로 데려가요.
+  // 튜토리얼 중(처음 오셨나요?): 화면 가운데 칸마다 한마디(6초 뒤 닫혀요). 별을 다 모으면 축하 + 이번 주 비밀 단어(마일리지 공개 + 단어가 있을 때만). 비밀 단어는 이 완료 말에서만 알려 줘요.
+  // 튜토리얼 뒤(seoyul.tutorialDone = 1): 페이지마다 다른 모습. 누르면 그 페이지에서 자주 묻는 질문(2~4개)이 뜨고, 질문을 누르면 한두 문장 답 + 갈 곳이 있으면 '보러 가기'.
+  //   질문 · 답은 서율님이 확인한 글(2026-12-18, spoon-bot/.agents/tasks/yulmu-faq/faq-draft.md) 그대로예요. 꺼진 기능 · 없는 칸 · 없는 공지의 질문은 안 보여요.
+  // PC(761px 이상): 말 없이 페이지를 열고 2.6초 뒤, 그 뒤 45초마다 한 번 폴짝(페이지마다 최대 세 번). 말풍선이 열려 있으면 건너뛰고, '움직임 줄이기' 설정이면 안 움직여요.
   // 숨기기 → 이 브라우저에 기억(seoyul.yulmu = off)하고 페이지 맨 아래에 '🌱 율무 부르기' 버튼. 누르면 다시 와요(seoyul.yulmu = on).
+  //   처음 오셨나요?에서 별을 다 모았고 단어가 있으면 끝 상자(HOME으로 위)에도 '🌱 율무 부르기'가 생겨요. 누르면 율무가 와서 바로 완료 말(단어)을 해요.
   (function yulmuGuide() {
     const KEY = 'seoyul.yulmu';
     const LATER = 'seoyul.yulmuLater';
@@ -1631,19 +1618,24 @@
       set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* 기억 못 해도 괜찮아요 */ } }
     };
     const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const isPC = () => !!(window.matchMedia && matchMedia('(min-width:761px)').matches);
     const LOOK_OF = { home: 'base', notice: 'megaphone', mileage: 'basket', log: 'postman', menu: 'roulette', guide: 'fairy' };
     const isDone = () => LS.get('seoyul.tutorialDone') === '1';
     const lookNow = () => isDone() ? (LOOK_OF[PAGE] || 'base') : (PAGE === 'guide' ? 'fairy' : 'base');
     const byId = (id) => document.getElementById(id);
     const shown = (el) => !!el && el.getClientRects().length > 0;
-    // 튜토리얼 비밀 단어: 완료 상자와 같은 규칙(마일리지 공개 + 단어 글자 + 점수 > 0). 아니면 단어 없이 축하만 해요.
+    // 튜토리얼 비밀 단어: 마일리지 공개 + 단어 글자 + 점수 > 0 일 때만. 아니면 단어 · 점수 이야기 없이 축하만 해요.
     function tutWord() {
       const T = DATA.tutorial;
       const w = PF0.mileage === true && T && typeof T.word === 'string' ? T.word.trim() : '';
       return w && Number(T.points) > 0 ? w : '';
     }
-    // 『단어』 뒤에 받침이 있으면 '이에요', 없으면 '예요'
-    const iyeyo = (w) => { const c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '이에요' : '예요'; };
+    // 단어 끝에 받침이 있으면 『단어』이에요 · !튜토리얼 단어 이라고, 없으면 예요 · 라고
+    const jong = (w) => { const c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
+    const wordHtml = (w) => `『<b class="ym-word">${esc(w)}</b>』${jong(w) ? '이에요' : '예요'}`;
+    const cmdHtml = (w) => `<b class="ym-cmd">!튜토리얼 ${esc(w)}</b> ${jong(w) ? '이라고' : '라고'}`;
+    const ptsOf = () => esc(Number(DATA.tutorial.points).toLocaleString() + 'pt');
+    const cmd = (c) => `<b class="ym-cmd">${c}</b>`;
     const INVITE = { lines: ['안녕하세요, 율무예요.', '튜토리얼로 넘어가볼까요?'], acts: ['start', 'later', 'hide'] };
     const STOP_LINES = {
       about: '편하게 들으면 돼요. 의무감은 내려놓아요 📻',
@@ -1652,66 +1644,215 @@
       tiers: '점수가 모이면 티어가 올라가요. 집계 기준도 여기서 봐요',
       more: '구독하면 율무가 돼요 💜'
     };
-    const heroLine = () => tutWord() ? '별을 전부 모으면 작은 선물이 있어요 ✨' : '별을 전부 모아 볼까요? ✨';
-    // 튜토리얼 뒤, 페이지마다 가리키는 곳(보이는 것만)
-    const TIPS = {
-      home: { line: '오늘 방송 한 줄과 스푼 프로필은 맨 위에 있어요', to: () => [byId('todayLine'), byId('heroSpoonLink')] },
-      notice: { line: '혜택과 기준은 여기 모여 있어요!', to: () => [byId('benefit')] },
-      mileage: { line: '닉네임으로 내 점수를 찾아봐요 ⭐', to: () => [byId('miSearch')], focus: 'miSearchInput' },
-      log: { line: '서율로그는 한 달에 한 번 메일로 와요. 받아 보는 곳은 여기예요 🪶', to: () => [byId('logLink')] },
-      menu: { line: '룰렛에 무엇이 나오는지 여기서 봐요 🎰', to: () => [byId('gRoulette') || byId('menuboard') || byId('rx')] }
-    };
-    const targets = (tip) => (tip ? tip.to() : []).filter(shown);
-    function completion() {
-      const w = tutWord();
-      return w
-        ? { lines: [`별을 모두 모았어요! 이번 주 비밀 단어는 『${w}』${iyeyo(w)}.`, `방송 채팅에 이렇게 쳐 보세요: !튜토리얼 ${w} 🌱`], acts: ['hide'] }
-        : { lines: ['별을 모두 모았어요! 튜토리얼 완료예요 🌱'], acts: ['hide'] };
-    }
     let curStop = '';
-    function tapMsg() {
-      if (PAGE === 'guide') return isDone() ? completion() : { lines: [STOP_LINES[curStop] || heroLine()], acts: ['hide'] };
-      if (!isDone()) return INVITE;
-      const tip = TIPS[PAGE];
-      return { lines: [tip ? tip.line : INVITE.lines[0]], acts: targets(tip).length ? ['go', 'hide'] : ['hide'] };
+    const heroLine = () => tutWord() ? '별을 전부 모으면 작은 선물이 있어요 ✨' : '별을 전부 모아 볼까요? ✨';
+    function completionHtml() {
+      const w = tutWord();
+      if (!w) return '<p class="ym-t">별을 모두 모았어요! 튜토리얼 완료예요 🌱</p>';
+      return `<p class="ym-t">별을 모두 모았어요! 이번 주 비밀 단어는 ${wordHtml(w)}.<br>방송 채팅에 ${cmdHtml(w)} 치면 마일리지 ${ptsOf()}를 받아요 🌱`
+        + '<span class="ym-note">체크인한 분만, 한 번만 받을 수 있어요.</span></p>';
     }
+
+    // ----- 튜토리얼 뒤: 페이지마다 자주 묻는 질문 -----
+    // q 질문 · a 답(HTML: 고정 글 + esc 한 데이터) · show 보일 때 · to 보러 가기로 갈 칸(open 이면 그 칸을 펼쳐요) · act 창 열기(rules 집계 기준 · plans 구독 플랜) · focus 커서 둘 칸
+    // 공지사항: 서율님 공지는 율무가 요약하지 않아요. 제목에 낱말이 든 공지를 찾아 그 제목을 읽고, 보러 가기로 그 공지만 펼쳐요(없으면 질문이 안 보여요).
+    const MI = DATA.mileage || null;
+    const RULES = (MI && MI.rules && typeof MI.rules === 'object' && MI.rules.enabled !== false) ? MI.rules : null;
+    const NOTICE_BOXES = ['noticeRules', 'noticeBenefit'];
+    function notice(key) {
+      for (const id of NOTICE_BOXES) {
+        const box = byId(id);
+        if (!box) continue;
+        for (const g of box.querySelectorAll('.gitem')) {
+          const t = g.querySelector('.gtitle');
+          if (t && t.textContent.includes(key)) return { el: g, title: t.textContent.trim() };
+        }
+      }
+      return null;
+    }
+    // 율무가 공지를 펼칠 때만: 펼쳐져 있던 다른 공지를 먼저 접어요(방문자가 직접 누를 때는 gWire 그대로 따로따로 열고 닫혀요)
+    function openNotice(el) {
+      NOTICE_BOXES.forEach(id => { const box = byId(id); if (box) box.querySelectorAll('.gitem.open').forEach(g => { if (g !== el) g.classList.remove('open'); }); });
+      el.classList.add('open');
+      return el;
+    }
+    // 시즌 답은 봇이 보낸 규칙(시즌 달 수 · 무엇이 0이 되는지)으로 만들어요. 상점 잔액은 상점이 열렸을 때만 말해요.
+    function seasonLine() {
+      const step = Math.max(1, Math.round(Number(RULES.seasonMonths)) || 2);
+      const sr = (RULES.seasonReset && typeof RULES.seasonReset === 'object') ? RULES.seasonReset : {};
+      const names = [['points', '시즌 점수'], ['tier', '티어']].concat(SHOP0 ? [['balance', '상점 잔액']] : [], [['streak', '연속 출석 일수']]);
+      const eun = (arr) => arr.slice(0, -1).concat([arr[arr.length - 1] + (jong(arr[arr.length - 1]) ? '은' : '는')]).join(' · ');
+      const zero = names.filter(([k]) => sr[k] === true).map(([, n]) => n);
+      const keep = names.filter(([k]) => sr[k] === false).map(([, n]) => n);
+      let s = `시즌은 ${step}달마다 바뀌어요.`;
+      if (zero.length && keep.length) s += ` 바뀌면 ${eun(zero)} 0에서 다시 시작하고, ${eun(keep)} 이어져요.`;
+      else if (zero.length) s += ` 바뀌면 ${eun(zero)} 0에서 다시 시작해요.`;
+      else if (keep.length) s += ` 바뀌어도 ${eun(keep)} 이어져요.`;
+      return esc(s);
+    }
+    const always = () => true;
+    const rulesShown = () => !!RULES && shown(byId('miRulesOpen'));
+    const noticeQ = (key, q, a) => ({ q, a: () => a(esc(notice(key).title)), show: () => !!notice(key), to: () => { const n = notice(key); return n && n.el; }, open: 'notice' });
+    const FAQ = {
+      home: [
+        { q: '방송은 언제 해요?', a: '오늘 방송은 맨 위 한 줄에, 이번 달 일정은 스케줄 달력에 있어요. 그날 바뀌는 것은 스푼 공지로 알려 드려요.', show: always, to: () => byId('schedule') },
+        { q: '오늘의 MVP는 어디서 봐요?', a: '기록의 오늘의 MVP 달력에서 날짜를 누르면 그날의 MVP가 보여요. 스푼 · 하트 탭으로 바꿔 볼 수 있어요.', show: always, to: () => byId('mvp') },
+        { q: '제작템은 언제 받아요?', a: '보이스카드 · 편지 같은 제작템은 서율이 하나씩 만들고 있어서 조금 늦을 수 있어요. 지금 만드는 것과 마감은 제작 공방 엿보기에 있어요.', show: () => PF0.workshop === true && shown(byId('workshop')), to: () => byId('workshop') },
+        { q: '아카이브에는 뭐가 올라가요?', a: '1,000스푼 이상 후원 이펙트를 기록해요. 사진을 누르면 크게 볼 수 있어요.', show: always, to: () => byId('archive') }
+      ],
+      notice: [
+        noticeQ('캡처', '캡처해도 돼요?', (t) => `캡처와 사진 기준은 「${t}」에 있어요. 보러 가기를 누르면 펼쳐 드릴게요.`),
+        noticeQ('손그림', '손그림 프로필은 어떻게 받아요?', (t) => `조건과 지급 제한은 「${t}」에 있어요. 보러 가기를 누르면 펼쳐 드릴게요.`),
+        noticeQ('박제', '박제는 몇 스푼부터예요?', (t) => `박제와 연장권 기준은 「${t}」에 모여 있어요. 보러 가기를 누르면 펼쳐 드릴게요.`),
+        noticeQ('채팅', '채팅은 어떻게 하면 좋아요?', (t) => `채팅할 때 서율의 부탁은 「${t}」에 있어요. 보러 가기를 누르면 펼쳐 드릴게요.`)
+      ],
+      mileage: [
+        { q: '마일리지는 어떻게 쌓여요?', a: `방송 채팅에 ${cmd('!체크인')} 한 뒤부터 쌓여요. 무엇으로 몇 점인지는 집계 기준 창에 있어요.`, show: rulesShown, act: 'rules' },
+        { q: '내 점수는 어디서 봐요?', a: `닉네임으로 찾으면 시즌 점수와 다음 단계까지 남은 점수가 나와요. 방송 중에는 채팅 ${cmd('!내정보')} 로도 볼 수 있어요 ⭐`, show: () => shown(byId('miSearch')), to: () => byId('miSearch'), focus: 'miSearchInput' },
+        { q: '상점은 언제 열려요?', a: '마일리지 상점은 1월에 공개될 예정이에요. 모은 마일리지로 바꿀 수 있는 것들이 열려요.', show: () => !SHOP0 && shown(byId('shop')), to: () => byId('shop') },
+        { q: '상점은 어떻게 써요?', a: `바꾸기는 방송 채팅 ${cmd('!상점 항목')} 으로 해요. 하루 한 번 바꿀 수 있고, 써도 시즌 점수와 티어는 줄지 않아요.`, show: () => SHOP0 && shown(byId('shop')), to: () => byId('shop') },
+        { q: '시즌이 바뀌면 점수는 어떻게 돼요?', a: seasonLine, show: rulesShown, act: 'rules' }
+      ],
+      log: [
+        { q: '서율로그는 어떻게 받아요?', a: '메일리(Maily)에서 메일 주소를 적어 두면 한 달에 한 번 메일로 와요. 받아 보는 곳은 여기예요 🪶', show: always, to: () => byId('logLink') },
+        { q: '개인정보는 뭘 적어요?', a: '메일 주소와 정해 주신 닉네임만 받아요. 그 밖의 개인정보는 받지 않아요.', show: always, to: () => byId('logMailyNote') },
+        { q: '지난 호도 볼 수 있어요?', a: '지난 호 목록을 누르면 메일리에서 열려요.', show: () => shown(byId('issues')), to: () => byId('issues') }
+      ],
+      menu: [
+        { q: '룰렛에 뭐가 나와요?', a: `룰렛 메뉴판에 나오는 항목이 모두 있어요. 방송 채팅 ${cmd('!룰렛메뉴')} 로도 이 주소를 받을 수 있어요 🎰`, show: () => PF0.menuBoard === true && shown(byId('gRoulette')), to: () => byId('gRoulette'), open: 'item' },
+        { q: '실드는 뭐예요?', a: `리액션을 막는 방패예요. 채팅에 ${cmd('!실드')} 를 치면 지금 개수를 볼 수 있어요.`, show: always, to: () => byId('rx') },
+        { q: '킵은 어떻게 써요?', a: `룰렛에서 당첨된 건 킵에 보관돼요. 채팅에 ${cmd('!킵')} 으로 번호를 보고 ${cmd('!킵사용 번호')} 로 써요.`, show: always, to: () => byId('words') },
+        { q: '연장권은 어떻게 받아요?', a: `깃발(그날 목표 스푼)을 마지막에 채운 분이 1장, 한 방송에 3,000스푼 이상 보낸 분이 2장 받아요. 쓸 때는 채팅에 ${cmd('!연장 개수')} 를 쳐요.`, show: always, to: () => byId('words') }
+      ],
+      guide: [
+        { q: '이번 주 비밀 단어가 뭐예요?', a: () => { const w = tutWord(); return `이번 주 비밀 단어는 ${wordHtml(w)}. 방송 채팅에 ${cmdHtml(w)} 치면 마일리지 ${ptsOf()}를 받아요 🌱`; }, show: () => !!tutWord() },
+        { q: '누구나 받을 수 있어요?', a: '체크인한 분만, 한 사람 한 번만 받을 수 있어요. 단어는 매주 월요일에 바뀌어요.', show: () => !!tutWord(), to: () => byId('checkin') },
+        { q: '구독하면 뭐가 달라요?', a: '정규 방송과는 다른 분위기의 구독 방송이 열려요. 플랜마다 혜택은 구독 플랜 창에 있어요 💜', show: () => !!document.querySelector('.js-plans-open'), act: 'plans' },
+        { q: '약속을 다시 보고 싶어요', a: '함께하는 약속은 이 페이지의 약속 칸과 공지사항에 있어요 🤍', show: always, to: () => byId('rules') }
+      ]
+    };
+    let faqNow = [];
+    const faqList = () => (FAQ[PAGE] || []).filter(f => { try { return f.show(); } catch (e) { return false; } }).slice(0, 4);
+    const hasGo = (f) => !!f.act || (!!f.to && shown(f.to()));
+
     const ACTS = {
       start: '<a class="pl" href="guide.html" data-a="start" data-track="yulmu-start">좋아요</a>',
       later: '<button type="button" data-a="later" data-track="yulmu-later">다음에</button>',
       go: '<button type="button" class="pl" data-a="go" data-track="yulmu-go">보러 가기</button>',
+      back: '<button type="button" data-a="back" data-track="yulmu-faq-back">다른 질문</button>',
       hide: '<button type="button" class="ghost" data-a="hide" data-track="yulmu-hide">숨기기</button>'
     };
+    const actsHtml = (acts) => `<div class="ym-acts">${acts.map(a => ACTS[a]).join('')}</div>`;
+    const linesHtml = (lines) => `<p class="ym-t">${lines.map(esc).join('<br>')}</p>`;
 
-    let wrap = null, fly = null, btn = null, bub = null, hideT = 0;
+    let wrap = null, fly = null, btn = null, bub = null, hideT = 0, faqCur = null, donePending = false, doneShown = false;
     function close() {
       clearTimeout(hideT);
+      doneShown = false;
       if (!wrap) return;
       wrap.classList.remove('open');
       btn.setAttribute('aria-expanded', 'false');
     }
     // auto = 저절로 뜬 말(6초 뒤 닫혀요). 누르거나 축하 말은 닫을 때까지 있어요.
-    function say(msg, auto) {
+    function sayHtml(html, auto) {
       if (!wrap) return;
       clearTimeout(hideT);
-      bub.innerHTML = `<p class="ym-t">${msg.lines.map(esc).join('<br>')}</p><div class="ym-acts">${msg.acts.map(a => ACTS[a]).join('')}</div>`;
+      doneShown = false;
+      bub.innerHTML = html;
       wrap.classList.add('open');
       btn.setAttribute('aria-expanded', 'true');
       if (auto) hideT = setTimeout(close, 6000);
+    }
+    const say = (msg, auto) => sayHtml(linesHtml(msg.lines) + actsHtml(msg.acts), auto);
+    function showFaq() {
+      faqNow = faqList();
+      faqCur = null;
+      if (!faqNow.length) return say({ lines: [INVITE.lines[0]], acts: ['hide'] });
+      sayHtml('<p class="ym-t">무엇이 궁금해요?</p><div class="ym-qs">'
+        + faqNow.map((f, i) => `<button type="button" data-a="q" data-i="${i}" data-track="yulmu-faq-${PAGE}-${i + 1}">${esc(f.q)}</button>`).join('')
+        + '</div>' + actsHtml(['hide']));
+    }
+    function showAnswer(i) {
+      const f = faqNow[i];
+      if (!f) return showFaq();
+      faqCur = f;
+      sayHtml(`<p class="ym-q">${esc(f.q)}</p><p class="ym-t">${typeof f.a === 'function' ? f.a() : f.a}</p>` + actsHtml((hasGo(f) ? ['go'] : []).concat(['back', 'hide'])));
+    }
+    function tap() {
+      if (PAGE === 'guide' && !isDone()) return say({ lines: [STOP_LINES[curStop] || heroLine()], acts: ['hide'] });
+      if (!isDone()) return say(INVITE);
+      donePending = false;
+      showFaq();
     }
     function hop() {
       if (RM || !fly) return;
       fly.classList.remove('ym-in', 'ym-hi'); void fly.offsetWidth; fly.classList.add('ym-hi');
     }
+    // 보러 가기: 그 칸으로 스크롤하고 잠깐 빛나게. 키가 큰 칸(펼친 공지 등)은 제목이 메뉴 바로 아래에 오게 해요.
     function goTo() {
-      const tip = TIPS[PAGE];
-      const els = targets(tip);
+      const f = faqCur;
       close();
-      if (!els.length) return;
-      els[0].scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
-      els.forEach(el => { el.classList.remove('ym-spot'); void el.offsetWidth; el.classList.add('ym-spot'); setTimeout(() => el.classList.remove('ym-spot'), 1600); });
-      const f = tip.focus && byId(tip.focus);
-      if (f) setTimeout(() => f.focus({ preventScroll: true }), RM ? 0 : 500);
+      if (!f) return;
+      // 이 누름이 끝난 다음 차례에 창을 열어요(바깥 누름 닫기와 겹치지 않게)
+      if (f.act) { setTimeout(() => { const o = f.act === 'rules' ? byId('miRulesOpen') : document.querySelector('.js-plans-open'); if (o) o.click(); }, 0); return; }
+      const el = f.to && f.to();
+      if (!shown(el)) return;
+      if (f.open === 'notice') openNotice(el); else if (f.open) el.classList.add('open');
+      const r = el.getBoundingClientRect();
+      const navH = (() => { const n = byId('nav'); return n ? n.getBoundingClientRect().bottom : 0; })();
+      if (r.height > innerHeight * 0.6) scrollTo({ top: r.top + scrollY - navH - 16, behavior: RM ? 'auto' : 'smooth' });
+      else el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+      el.classList.remove('ym-spot'); void el.offsetWidth; el.classList.add('ym-spot');
+      setTimeout(() => el.classList.remove('ym-spot'), 1600);
+      const fo = f.focus && byId(f.focus);
+      if (fo) setTimeout(() => fo.focus({ preventScroll: true }), RM ? 0 : 500);
     }
+
+    // ----- 처음 오셨나요? 완료 말(비밀 단어) -----
+    // 휴대폰에서는 말풍선이 별 막대(#exploreBar)나 끝 상자(#exploreEnd)를 가리지 않게 해요.
+    //   별 막대를 가리면(페이지 맨 위) 조금 내려서 별 막대가 위에 붙을 때 말해요. 끝 상자를 가리면 끝 상자가 말풍선 위에 오도록 페이지를 올려요.
+    const hit = (a, b) => !!a && !!b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const rectOf = (el) => shown(el) ? el.getBoundingClientRect() : null;
+    // 말풍선 자리는 움직임(스크롤 따라오기 · 폴짝 · 나타나기)을 빼고 재요
+    function bubRect() {
+      const cs = getComputedStyle(wrap), de = document.documentElement;
+      const top = de.clientHeight - parseFloat(cs.bottom) - wrap.offsetHeight + bub.offsetTop;
+      const left = de.clientWidth - parseFloat(cs.right) - wrap.offsetWidth + bub.offsetLeft;
+      return { top, left, bottom: top + bub.offsetHeight, right: left + bub.offsetWidth };
+    }
+    function sayDone() {
+      if (!wrap) return;
+      donePending = false;
+      sayHtml(completionHtml() + actsHtml(['hide']));
+      doneShown = true;
+      if (PAGE !== 'guide' || isPC()) return;
+      const de = document.documentElement;
+      const br = bubRect();
+      if (hit(br, rectOf(byId('exploreBar')))) { close(); donePending = true; return; }
+      const end = byId('exploreEnd'), er = rectOf(end);
+      if (!er) return;
+      // 맨 아래까지 내려도 끝 상자가 말풍선 위에 오도록 끝 상자 아래 여백을 늘려요(말풍선 위 12px 띄움)
+      const below = de.scrollHeight - (er.bottom + scrollY);
+      const want = Math.ceil(de.clientHeight - br.top + 12);
+      if (below < want) end.style.marginBottom = (parseFloat(getComputedStyle(end).marginBottom) + want - below) + 'px';
+      // 지금 끝 상자를 가리고 있으면 끝 상자가 말풍선 위로 오게 페이지를 올려요
+      if (hit(br, er)) scrollBy({ top: Math.ceil(er.bottom - br.top + 12), behavior: RM ? 'auto' : 'smooth' });
+    }
+    // 휴대폰: 완료 말이 떠 있는 채로 맨 위로 올라가 별 막대를 가리게 되면 잠깐 접고, 다시 내려가면 또 말해요
+    if (PAGE === 'guide') {
+      let raf = 0;
+      addEventListener('scroll', () => {
+        if (raf || !wrap || isPC() || !(donePending || doneShown)) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          if (!wrap) return;
+          const open = wrap.classList.contains('open');
+          if (donePending && !open) sayDone();
+          else if (doneShown && open && hit(bubRect(), rectOf(byId('exploreBar')))) { close(); donePending = true; }
+        });
+      }, { passive: true });
+    }
+
     function build() {
       const look = lookNow();
       wrap = document.createElement('div');
@@ -1719,15 +1860,21 @@
       wrap.innerHTML = `<div class="ym-fly${RM ? '' : ' ym-in'}"><button type="button" class="ym-btn" aria-label="율무 안내" aria-expanded="false" aria-controls="yulmuBub" data-track="yulmu-tap"><span class="ym-fig">${YULMU.make(look, 'w')}</span></button></div>`
         + '<div class="ym-bub" id="yulmuBub" role="status" aria-live="polite"></div>';
       fly = wrap.querySelector('.ym-fly'); btn = wrap.querySelector('.ym-btn'); bub = wrap.querySelector('.ym-bub');
-      btn.addEventListener('click', () => { if (wrap.classList.contains('open')) close(); else say(tapMsg()); });
+      btn.addEventListener('click', () => { if (wrap.classList.contains('open')) close(); else tap(); });
       bub.addEventListener('click', (e) => {
         const a = e.target.closest('[data-a]');
         if (!a) return;
         const act = a.dataset.a;
         if (act === 'later') { SS.set(LATER, '1'); close(); } else if (act === 'hide') hide(); else if (act === 'go') goTo();
+        else if (act === 'q') showAnswer(Number(a.dataset.i)); else if (act === 'back') showFaq();
         // start 는 그냥 링크(guide.html)라 따로 할 일이 없어요
       });
       document.body.appendChild(wrap);
+    }
+    function comeBack() {
+      LS.set(KEY, 'on');
+      document.querySelectorAll('.ym-call-row, .ym-end-call').forEach(r => r.remove());
+      build();
     }
     function callRow() {
       const foot = document.querySelector('footer');
@@ -1736,25 +1883,38 @@
       row.className = 'ym-call-row';
       row.innerHTML = '<button type="button" class="ym-call" data-track="yulmu-call">🌱 율무 부르기</button>';
       row.firstChild.addEventListener('click', () => {
-        LS.set(KEY, 'on');
-        row.remove();
-        build();
+        comeBack();
         // 이 누름이 바깥 누름으로 잡혀 말풍선이 바로 닫히지 않게 다음 차례에 말해요
         setTimeout(() => { hop(); say({ lines: ['다시 왔어요!'], acts: ['hide'] }); btn.focus({ preventScroll: true }); }, 0);
       });
       foot.appendChild(row);
     }
+    // 끝 상자의 '율무 부르기': 율무를 숨겨 둔 분도 비밀 단어를 받을 수 있게(별을 다 모았고 단어가 있을 때만)
+    function endCall() {
+      const msg = document.querySelector('#exploreEnd .done-msg');
+      if (PAGE !== 'guide' || !msg || wrap || !isDone() || !tutWord() || msg.querySelector('.ym-end-call')) return;
+      const row = document.createElement('div');
+      row.className = 'ym-end-call';
+      row.innerHTML = '<button type="button" class="ym-call" data-track="yulmu-end-call">🌱 율무 부르기</button>';
+      row.firstChild.addEventListener('click', () => {
+        comeBack();
+        setTimeout(() => { hop(); sayDone(); btn.focus({ preventScroll: true }); }, 0);
+      });
+      msg.appendChild(row);
+    }
     function hide() {
       LS.set(KEY, 'off');
       close();
+      donePending = false;
       if (wrap) { wrap.remove(); wrap = fly = btn = bub = null; }
       callRow();
+      endCall();
     }
 
-    if (LS.get(KEY) === 'off') callRow(); else build();
-    // 말풍선 닫기: Esc · 율무 바깥을 누르면
+    if (LS.get(KEY) === 'off') { callRow(); endCall(); } else build();
+    // 말풍선 닫기: Esc · 율무 바깥을 누르면(말풍선 안 버튼이 글을 바꿔도 바깥으로 치지 않아요)
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wrap && wrap.classList.contains('open')) close(); });
-    document.addEventListener('click', (e) => { if (wrap && wrap.classList.contains('open') && !wrap.contains(e.target)) close(); });
+    document.addEventListener('click', (e) => { if (wrap && wrap.classList.contains('open') && !e.composedPath().includes(wrap)) close(); });
     // 스크롤을 따라 살짝 늦게(최대 10px) 따라오다 제자리로
     if (!RM) {
       let off = 0, lastY = scrollY, raf = 0;
@@ -1769,14 +1929,22 @@
         off = Math.max(-10, Math.min(10, off + d * 0.25));
         if (!raf) raf = requestAnimationFrame(tick);
       }, { passive: true });
+      // PC 눈길: 2.6초 뒤 한 번, 그 뒤 45초마다(최대 세 번). 말풍선이 열려 있거나 휴대폰 너비면 그 차례는 건너뛰어요.
+      let cues = 0;
+      const cue = () => {
+        cues++;
+        if (isPC() && wrap && !wrap.classList.contains('open')) hop();
+        if (cues < 3) setTimeout(cue, 45000);
+      };
+      setTimeout(cue, 2600);
     }
 
     if (PAGE === 'home' && !isDone() && SS.get(LATER) !== '1') {
       setTimeout(() => { if (wrap && !wrap.classList.contains('open')) { hop(); say(INVITE); } }, 1200);
     }
     if (PAGE === 'guide') {
-      // 별을 다 모으면(이 페이지에서 막 끝났을 때) 축하 + 단어
-      document.addEventListener('seoyul:tutorial-done', () => { if (wrap) { hop(); say(completion()); } });
+      // 별을 다 모으면(이 페이지에서 막 끝났을 때) 축하 + 단어. 율무를 숨겨 두었으면 끝 상자에 '율무 부르기'
+      document.addEventListener('seoyul:tutorial-done', () => { if (wrap) { hop(); sayDone(); } else endCall(); });
       const stops = [...document.querySelectorAll('main [data-stop]')];
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((es) => es.forEach(e => {
@@ -1788,7 +1956,7 @@
       }
       setTimeout(() => {
         if (!wrap || wrap.classList.contains('open')) return;
-        if (isDone()) say(completion());
+        if (isDone()) sayDone();
         else if (!curStop) say({ lines: [heroLine()], acts: ['hide'] }, true);
       }, 1200);
     }

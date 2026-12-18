@@ -7,10 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=8">
+<link rel="stylesheet" href="./site.css?v=9">
 </head>
 <!-- ✨ 처음 오셨나요?: 서율 튜토리얼. 처음 온 분이 별을 하나씩 켜면서 둘러보는 곳. 멈춤 칸 = main 안의 [data-stop] (꺼진 기능의 칸은 자리째 빠지고 별도 줄어요)
-     별을 다 켜면 끝 상자에 '튜토리얼 완료!'. 사이트 데이터에 SEOYUL.tutorial(이번 주 비밀 단어 · 점수, 마일리지 공개일 때만)이 있으면 그 단어도 보여 줘요(#tutWord) -->
+     별을 다 켜면 끝 상자에 '튜토리얼 완료!'. 이번 주 비밀 단어(SEOYUL.tutorial, 마일리지 공개일 때만)는 끝 상자에 없고 율무 완료 말에서만 알려 줘요.
+     율무를 숨겨 두었으면 끝 상자 HOME으로 위에 '🌱 율무 부르기'가 생겨요(site.js yulmuGuide) -->
 <body data-page="guide">
 
 <header class="nav" id="nav"></header>
@@ -84,8 +85,7 @@
 
   <div class="explore-end" id="exploreEnd">
     <div class="todo-msg"><h3>아직 켜지 않은 별이 있어요</h3><p>위 별자리를 누르면 그 자리로 갈 수 있어요.</p></div>
-    <div class="done-msg"><h3>별을 모두 켰어요 ✨</h3><p>튜토리얼 완료! 이제 HOME으로 가 볼까요?</p>
-      <div class="tut-word" id="tutWord" hidden></div></div>
+    <div class="done-msg"><h3>별을 모두 켰어요 ✨</h3><p>튜토리얼 완료! 이제 HOME으로 가 볼까요?</p></div>
     <a class="btn p" href="index.html" data-track="explore-end-home">HOME으로</a>
   </div>
 </main>
@@ -112,6 +112,6 @@
 <script>
   document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
 </script>
-<script src="./site.js?v=8"></script>
+<script src="./site.js?v=9"></script>
 </body>
 </html>

@@ -582,13 +582,8 @@
   .explore-end.done{border:0;background:linear-gradient(130deg,#efe9fb,#dff1ee);box-shadow:0 14px 36px rgba(139,111,209,.18)}
   .explore-end.done .done-msg{display:block}
   .explore-end.done .todo-msg{display:none}
-  /* 튜토리얼 비밀 단어(마일리지 공개 + 사이트 데이터에 단어가 있을 때만) */
-  .tut-word{margin:0 auto 18px;padding:16px 14px;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(139,111,209,.12);overflow-wrap:anywhere;word-break:keep-all}
-  .tut-word[hidden]{display:none}
-  .tut-word .tw-l{display:block;font-size:12.5px;font-weight:700;color:var(--purple-deep);letter-spacing:.02em}
-  .tut-word .tw-w{display:block;margin:4px 0 10px;font-family:var(--title);font-size:30px;line-height:1.3;color:var(--ink)}
-  .explore-end .tut-word p{margin:0 0 6px;color:var(--ink);font-size:14px;line-height:1.6}
-  .explore-end .tut-word p.tw-n{margin:0;color:var(--muted);font-size:12.5px}
+  /* 비밀 단어는 끝 상자에 없어요(율무 완료 말에서만). 율무를 숨겨 둔 분에게만 HOME으로 위에 '🌱 율무 부르기' */
+  .ym-end-call{margin:-4px 0 16px}
   .mi-down{margin-top:14px}
   .mi-down .more-link{margin-top:0}
   @media(max-width:760px){
@@ -675,7 +670,8 @@
 
   /* ----- 율무 안내 캐릭터 (site.js yulmuGuide): 오른쪽 아래에 떠 있어요. 날갯짓은 나비와 같은 박자(.6초), 몸은 5초에 한 번 둥실 ----- */
   /* 층: .ym(제자리 · 스크롤 따라오기) > .ym-fly(날아오기 · 인사 폴짝) > .ym-btn > .ym-fig(둥실) · .ym-bub(말풍선) */
-  .ym{position:fixed;right:24px;bottom:24px;width:64px;height:64px;z-index:58}
+  /* 크기: PC 104px(2026-12-18 서율님 B) · 휴대폰 52px(아래 760px 이하) */
+  .ym{position:fixed;right:24px;bottom:24px;width:104px;height:104px;z-index:58}
   .ym-fly{width:100%;height:100%}
   .ym-fly.ym-in{animation:ym-in .9s cubic-bezier(.2,.8,.3,1) both}
   .ym-fly.ym-hi{animation:ym-hi 1s ease-in-out}
@@ -696,14 +692,23 @@
   @keyframes ym-in{from{opacity:0;transform:translate(12px,-26px) rotate(8deg) scale(.8)}to{opacity:1;transform:none}}
   @keyframes ym-hi{0%,100%{transform:none}40%{transform:translate(-14px,-10px) rotate(-6deg)}70%{transform:translate(-6px,-3px) rotate(-2deg)}}
   /* 말풍선: 너비 180~260px(휴대폰에서는 화면 안으로 줄어요), 한국어는 낱말 사이에서만 줄바꿈, 버튼은 한 줄씩 나란히 */
-  .ym-bub{display:none;position:absolute;right:-2px;bottom:76px;width:max-content;min-width:min(180px,calc(100vw - 24px));max-width:min(260px,calc(100vw - 24px));box-sizing:border-box;padding:10px 13px;border-radius:14px;background:#fff;border:1.5px solid #d9d0f5;box-shadow:0 6px 18px rgba(90,70,160,.14);color:var(--ink);font-size:13.5px;line-height:1.6;text-align:left;word-break:keep-all;overflow-wrap:break-word}
+  .ym-bub{display:none;position:absolute;right:-2px;bottom:114px;width:max-content;min-width:min(180px,calc(100vw - 24px));max-width:min(260px,calc(100vw - 24px));box-sizing:border-box;padding:10px 13px;border-radius:14px;background:#fff;border:1.5px solid #d9d0f5;box-shadow:0 6px 18px rgba(90,70,160,.14);color:var(--ink);font-size:13.5px;line-height:1.6;text-align:left;word-break:keep-all;overflow-wrap:break-word}
   .ym.open .ym-bub{display:block;animation:ym-pop .25s ease-out}
-  .ym-bub::after{content:'';position:absolute;right:26px;bottom:-7.5px;width:12px;height:12px;background:#fff;border-right:1.5px solid #d9d0f5;border-bottom:1.5px solid #d9d0f5;transform:rotate(45deg)}
+  .ym-bub::after{content:'';position:absolute;right:44px;bottom:-7.5px;width:12px;height:12px;background:#fff;border-right:1.5px solid #d9d0f5;border-bottom:1.5px solid #d9d0f5;transform:rotate(45deg)}
   .ym-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .ym-acts a,.ym-acts button{flex:0 0 auto;white-space:nowrap;font:inherit;font-size:12.5px;line-height:1.5;border:0;border-radius:999px;padding:4px 11px;background:#efeafd;color:#4a3bb0;cursor:pointer;text-decoration:none}
   .ym-acts .pl{background:#6a55d8;color:#fff}
   .ym-acts .ghost{background:transparent;color:#77708f;text-decoration:underline;padding:4px 6px}
   .ym-acts a:focus-visible,.ym-acts button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+  /* 자주 묻는 질문(튜토리얼 뒤): 질문 버튼은 한 줄에 하나, 길면 낱말 사이에서 줄바꿈 · 답 위에 작은 질문 */
+  .ym-qs{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+  .ym-qs button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;line-height:1.45;border:1px solid #e2daf8;border-radius:12px;padding:6px 10px;background:#f7f4ff;color:#3d318f;cursor:pointer;word-break:keep-all}
+  .ym-qs button:hover{background:#efeafd}
+  .ym-qs button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+  .ym-q{margin:0 0 4px;font-size:12.5px;font-weight:700;color:#4a3bb0}
+  .ym-bub .ym-word{font-family:var(--title);font-size:17px;color:var(--purple-deep);white-space:nowrap}
+  .ym-bub .ym-cmd{font-weight:700;color:#4a3bb0;white-space:nowrap}
+  .ym-bub .ym-note{display:block;margin-top:4px;font-size:12.5px;color:#77708f}
   @keyframes ym-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   /* 숨긴 뒤 페이지 맨 아래 '율무 부르기' */
   .ym-call-row{margin-top:14px}
