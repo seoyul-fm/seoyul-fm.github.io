@@ -1289,6 +1289,36 @@
     el.innerHTML = `<span aria-hidden="true">${bday ? '🎂' : '🌙'}</span> ${esc(text)}`;
   })();
 
+  // ===== 2400일 카드 (HOME #anniv, 2026-12-22 방송) =====
+  // 컨트롤 센터 🌐 웹페이지 › 2400일 카드에서 '홈에 2400일 카드 보이기'를 켰을 때만 사이트 데이터에 anniversary 가 있어요. 없으면 자리째 없애요.
+  // 위: 날짜 · 제목 · 오늘 순서 셋. 아래 결과(서율고사 1~3등 · 별똥별 어워즈 · 추첨)는 '결과 공개'를 켜고 적은 것만 와요(이름만, 숫자 · 고유닉 없음).
+  // 마일리지가 비공개면 연속 출석왕(출석 = 마일리지 기능)은 데이터에도 없지만, 여기서도 한 번 더 빼요. 폼 링크는 없어요(DJ 가 채팅으로 보내요).
+  (function renderAnniversary() {
+    const el = document.getElementById('anniv');
+    if (!el) return;
+    const A = DATA.anniversary;
+    if (!A || typeof A !== 'object' || !A.title) { el.remove(); return; }
+    const MILEAGE_AWARDS = ['streak'];
+    const dm = String(A.date || '').match(/^\d{4}-(\d{2})-(\d{2})$/);
+    const items = (Array.isArray(A.items) ? A.items : []).filter(Boolean);
+    const R = (A.results && typeof A.results === 'object') ? A.results : {};
+    const named = (arr) => (Array.isArray(arr) ? arr : []).filter(x => x && String(x.name || '').trim());
+    const exam = named(R.exam);
+    const awards = named(R.awards).filter(a => PF0.mileage === true || !MILEAGE_AWARDS.includes(a.id));
+    const draws = (Array.isArray(R.draws) ? R.draws : []).map(d => ({ label: d && d.label, picks: named(d && d.picks) })).filter(d => d.label && d.picks.length);
+    const row = (k, name) => `<li><span class="anv-k">${esc(k)}</span><b class="anv-n">${esc(name)}</b></li>`;
+    const group = (title, rows, cls) => `<div class="anv-g${cls ? ' ' + cls : ''}"><div class="anv-gh">${esc(title)}</div><ul>${rows.join('')}</ul></div>`;
+    const groups = [];
+    if (exam.length) groups.push(group('서율고사', exam.map(e => row(e.rank + '등', e.name))));
+    if (awards.length) groups.push(group('별똥별 어워즈', awards.map(a => row(a.label, a.name))));
+    draws.forEach(d => groups.push(group(d.label, d.picks.map(p => row(p.item, p.name)), 'anv-draw')));
+    el.innerHTML = (dm ? `<div class="anv-date">${Number(dm[1])}월 ${Number(dm[2])}일</div>` : '')
+      + `<h3 class="anv-title">${esc(A.title)}</h3>`
+      + (items.length ? `<ol class="anv-items">${items.map((t, i) => `<li><i>${i + 1}</i>${esc(t)}</li>`).join('')}</ol>` : '')
+      + (groups.length ? `<div class="anv-res">${groups.join('')}</div>` : '');
+    el.hidden = false;
+  })();
+
   // ===== 처음 온 분 카드 (HOME, 처음 한 번만) =====
   // 닫거나 처음 오셨나요? 페이지에 다녀오면 이 브라우저에서는 다시 안 떠요.
   (function firstVisit() {
@@ -1602,7 +1632,7 @@
   })();
 
   // ===== 율무 안내 캐릭터 (여섯 페이지 공통, 화면 오른쪽 아래) =====
-  // 나비처럼 날갯짓하며 둥실 떠 있고, 스크롤하면 살짝 늦게 따라와요. 페이지를 넘겨도 같은 자리에 날아와요. 크기는 PC 104px · 휴대폰 52px(site.css).
+  // 나비처럼 날갯짓하며 둥실 떠 있고, 스크롤하면 살짝 늦게 따라와요. 페이지를 넘겨도 같은 자리에 날아와요. 크기는 PC 104px(761~1199px 는 80px) · 휴대폰 52px(site.css).
   // 튜토리얼 전: 기본 율무(처음 오셨나요?에서는 요정). 누르면 튜토리얼로 초대해요. HOME 에서는 1.2초 뒤 먼저 말을 걸어요('다음에'를 누르면 이번 방문 동안은 먼저 말을 걸지 않아요).
   // 튜토리얼 중(처음 오셨나요?): 화면 가운데 칸마다 한마디(6초 뒤 닫혀요). 별을 다 모으면 축하 + 이번 주 비밀 단어(마일리지 공개 + 단어가 있을 때만). 비밀 단어는 이 완료 말에서만 알려 줘요.
   // 튜토리얼 뒤(seoyul.tutorialDone = 1): 페이지마다 다른 모습. 누르면 그 페이지에서 자주 묻는 질문(2~4개)이 뜨고, 질문을 누르면 한두 문장 답 + 갈 곳이 있으면 '보러 가기'.
@@ -1811,6 +1841,7 @@
     // ----- 처음 오셨나요? 완료 말(비밀 단어) -----
     // 휴대폰에서는 말풍선이 별 막대(#exploreBar)나 끝 상자(#exploreEnd)를 가리지 않게 해요.
     //   별 막대를 가리면(페이지 맨 위) 조금 내려서 별 막대가 위에 붙을 때 말해요. 끝 상자를 가리면 끝 상자가 말풍선 위에 오도록 페이지를 올려요.
+    //   PC 에서는 말풍선이 끝 상자와 가로로 겹칠 때(좁은 PC, 1199px 이하)만 끝 상자 쪽을 똑같이 해요. 넓은 PC 는 그대로예요.
     const hit = (a, b) => !!a && !!b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
     const rectOf = (el) => shown(el) ? el.getBoundingClientRect() : null;
     // 말풍선 자리는 움직임(스크롤 따라오기 · 폴짝 · 나타나기)을 빼고 재요
@@ -1825,12 +1856,14 @@
       donePending = false;
       sayHtml(completionHtml() + actsHtml(['hide']));
       doneShown = true;
-      if (PAGE !== 'guide' || isPC()) return;
+      if (PAGE !== 'guide') return;
+      const pc = isPC();
       const de = document.documentElement;
       const br = bubRect();
-      if (hit(br, rectOf(byId('exploreBar')))) { close(); donePending = true; return; }
+      if (!pc && hit(br, rectOf(byId('exploreBar')))) { close(); donePending = true; return; }
       const end = byId('exploreEnd'), er = rectOf(end);
       if (!er) return;
+      if (pc && !(br.left < er.right && br.right > er.left)) return;
       // 맨 아래까지 내려도 끝 상자가 말풍선 위에 오도록 끝 상자 아래 여백을 늘려요(말풍선 위 12px 띄움)
       const below = de.scrollHeight - (er.bottom + scrollY);
       const want = Math.ceil(de.clientHeight - br.top + 12);
