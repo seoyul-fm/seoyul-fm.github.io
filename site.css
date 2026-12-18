@@ -673,7 +673,53 @@
     .words dd{margin-bottom:10px}
   }
 
+  /* ----- 율무 안내 캐릭터 (site.js yulmuGuide): 오른쪽 아래에 떠 있어요. 날갯짓은 나비와 같은 박자(.6초), 몸은 5초에 한 번 둥실 ----- */
+  /* 층: .ym(제자리 · 스크롤 따라오기) > .ym-fly(날아오기 · 인사 폴짝) > .ym-btn > .ym-fig(둥실) · .ym-bub(말풍선) */
+  .ym{position:fixed;right:24px;bottom:24px;width:64px;height:64px;z-index:58}
+  .ym-fly{width:100%;height:100%}
+  .ym-fly.ym-in{animation:ym-in .9s cubic-bezier(.2,.8,.3,1) both}
+  .ym-fly.ym-hi{animation:ym-hi 1s ease-in-out}
+  .ym-btn{display:block;width:100%;height:100%;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ym-btn:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+  .ym-fig{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 7px rgba(90,70,160,.22));animation:ym-drift 5s ease-in-out infinite}
+  .ym-svg{display:block;width:100%;height:100%;overflow:visible}
+  .ym .ym-wing{transform-box:fill-box;transform-origin:50% 60%;animation:flutter .6s ease-in-out infinite alternate}
+  .ym .ym-spark{transform-box:fill-box;transform-origin:center;animation:ym-tw 4.5s ease-in-out infinite}
+  .ym .ym-sprout{transform-box:fill-box;transform-origin:45% 100%;animation:ym-sway 3.8s ease-in-out infinite alternate}
+  .ym .ym-eyes{transform-box:fill-box;transform-origin:50% 70%;animation:ym-blink 6s ease-in-out infinite}
+  .ym .ym-cheek{animation:ym-glow 4.2s ease-in-out infinite}
+  @keyframes ym-tw{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+  @keyframes ym-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+  @keyframes ym-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.45)}}
+  @keyframes ym-glow{0%,100%{opacity:.8}50%{opacity:1}}
+  @keyframes ym-drift{0%,100%{transform:translate(0,0) rotate(-2deg)}30%{transform:translate(0,-5px) rotate(1deg)}55%{transform:translate(0,-6px) rotate(4deg)}75%{transform:translate(0,-2px) rotate(3deg)}}
+  @keyframes ym-in{from{opacity:0;transform:translate(12px,-26px) rotate(8deg) scale(.8)}to{opacity:1;transform:none}}
+  @keyframes ym-hi{0%,100%{transform:none}40%{transform:translate(-14px,-10px) rotate(-6deg)}70%{transform:translate(-6px,-3px) rotate(-2deg)}}
+  /* 말풍선: 너비 180~260px(휴대폰에서는 화면 안으로 줄어요), 한국어는 낱말 사이에서만 줄바꿈, 버튼은 한 줄씩 나란히 */
+  .ym-bub{display:none;position:absolute;right:-2px;bottom:76px;width:max-content;min-width:min(180px,calc(100vw - 24px));max-width:min(260px,calc(100vw - 24px));box-sizing:border-box;padding:10px 13px;border-radius:14px;background:#fff;border:1.5px solid #d9d0f5;box-shadow:0 6px 18px rgba(90,70,160,.14);color:var(--ink);font-size:13.5px;line-height:1.6;text-align:left;word-break:keep-all;overflow-wrap:break-word}
+  .ym.open .ym-bub{display:block;animation:ym-pop .25s ease-out}
+  .ym-bub::after{content:'';position:absolute;right:26px;bottom:-7.5px;width:12px;height:12px;background:#fff;border-right:1.5px solid #d9d0f5;border-bottom:1.5px solid #d9d0f5;transform:rotate(45deg)}
+  .ym-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .ym-acts a,.ym-acts button{flex:0 0 auto;white-space:nowrap;font:inherit;font-size:12.5px;line-height:1.5;border:0;border-radius:999px;padding:4px 11px;background:#efeafd;color:#4a3bb0;cursor:pointer;text-decoration:none}
+  .ym-acts .pl{background:#6a55d8;color:#fff}
+  .ym-acts .ghost{background:transparent;color:#77708f;text-decoration:underline;padding:4px 6px}
+  .ym-acts a:focus-visible,.ym-acts button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+  @keyframes ym-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  /* 숨긴 뒤 페이지 맨 아래 '율무 부르기' */
+  .ym-call-row{margin-top:14px}
+  .ym-call{font:inherit;font-size:13px;font-weight:700;border:1px solid #d9d0f5;background:#fff;border-radius:999px;padding:7px 16px;color:#4a3bb0;cursor:pointer}
+  /* '보러 가기'로 간 곳을 잠깐(1.6초) 빛나게 */
+  .ym-spot{outline:3px solid transparent;outline-offset:4px;animation:ym-spot 1.6s ease-out}
+  @keyframes ym-spot{0%{outline-color:rgba(139,111,209,0)}20%,60%{outline-color:rgba(139,111,209,.75)}100%{outline-color:rgba(139,111,209,0)}}
+  @media(max-width:760px){
+    .ym{right:12px;bottom:calc(58px + env(safe-area-inset-bottom) + 12px);width:52px;height:52px}
+    .ym-bub{bottom:62px}
+    .ym-bub::after{right:20px}
+  }
+
   @media (prefers-reduced-motion:reduce){
+    .ym-fly,.ym-fig,.ym-bub,.ym .ym-wing,.ym .ym-spark,.ym .ym-sprout,.ym .ym-eyes,.ym .ym-cheek{animation:none!important}
+    .ym-spot{animation:none;outline-color:rgba(139,111,209,.75)}
     .tier-art .tw,.tier-art .win,.explore-hero::before{animation:none!important}
     .tier-art .shoot{animation:none!important;stroke-dashoffset:0;opacity:.7}
     .tier-journey .tier,.door,.quick a{transition:none}
