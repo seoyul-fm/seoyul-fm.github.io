@@ -572,7 +572,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-17T23:28:43.899Z",
+  "updatedAt": "2026-12-18T06:13:20.794Z",
   "guide": {
     "items": [
       {
@@ -640,9 +640,14 @@ window.SEOYUL = {
     "workshop": true,
     "menuBoard": true
   },
-  "botEvents": [],
+  "botEvents": [
+    {
+      "date": "2026-12-22",
+      "name": "서율 2400 DAY 🎉"
+    }
+  ],
   "mileage": {
-    "updatedAt": "2026-12-17T23:28:43.893Z",
+    "updatedAt": "2026-12-18T06:13:20.777Z",
     "season": {
       "id": "2026-11",
       "number": 0,
@@ -976,6 +981,7 @@ window.SEOYUL = {
       "likeDailyCap": 50,
       "attendancePoints": 10,
       "welcomePoints": 10,
+      "tutorialPoints": 30,
       "streakBonuses": [
         {
           "days": 3,
@@ -984,6 +990,14 @@ window.SEOYUL = {
         {
           "days": 7,
           "points": 50
+        },
+        {
+          "days": 30,
+          "points": 100
+        },
+        {
+          "days": 100,
+          "points": 300
         }
       ],
       "subscriberBonus": [
@@ -993,11 +1007,11 @@ window.SEOYUL = {
         },
         {
           "plan": 2,
-          "points": 10
+          "points": 20
         },
         {
           "plan": 3,
-          "points": 20
+          "points": 100
         }
       ],
       "seasonMonths": 2,
@@ -1008,6 +1022,10 @@ window.SEOYUL = {
         "streak": false
       }
     }
+  },
+  "tutorial": {
+    "word": "클로버",
+    "points": 30
   },
   "workshop": {
     "excuseLabel": "🙈 서율의 변명",
@@ -1152,6 +1170,10 @@ window.SEOYUL = {
           {
             "cmd": "!랭킹",
             "desc": "이번 시즌 1위를 이름만 알려줘요"
+          },
+          {
+            "cmd": "!튜토리얼 단어",
+            "desc": "✨처음 오셨나요?에서 별을 모두 모으면 나오는 단어를 적으면 점수를 받아요(한 사람 한 번)"
           }
         ]
       },
