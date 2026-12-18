@@ -582,6 +582,15 @@
   .explore-end.done{border:0;background:linear-gradient(130deg,#efe9fb,#dff1ee);box-shadow:0 14px 36px rgba(139,111,209,.18)}
   .explore-end.done .done-msg{display:block}
   .explore-end.done .todo-msg{display:none}
+  /* 튜토리얼 비밀 단어(마일리지 공개 + 사이트 데이터에 단어가 있을 때만) */
+  .tut-word{margin:0 auto 18px;padding:16px 14px;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(139,111,209,.12);overflow-wrap:anywhere;word-break:keep-all}
+  .tut-word[hidden]{display:none}
+  .tut-word .tw-l{display:block;font-size:12.5px;font-weight:700;color:var(--purple-deep);letter-spacing:.02em}
+  .tut-word .tw-w{display:block;margin:4px 0 10px;font-family:var(--title);font-size:30px;line-height:1.3;color:var(--ink)}
+  .explore-end .tut-word p{margin:0 0 6px;color:var(--ink);font-size:14px;line-height:1.6}
+  .explore-end .tut-word p.tw-n{margin:0;color:var(--muted);font-size:12.5px}
+  .mi-down{margin-top:14px}
+  .mi-down .more-link{margin-top:0}
   @media(max-width:760px){
     .doors{grid-template-columns:1fr}
     .explore-bar{top:58px}
