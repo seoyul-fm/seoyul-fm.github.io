@@ -89,6 +89,11 @@ window.SEOYUL = {
         "type": "reg",
         "label": "정규",
         "time": "23:00"
+      },
+      "2026-12-20": {
+        "type": "reg",
+        "label": "정규",
+        "time": "당일공지"
       }
     },
     "publicUntil": "2026-12-31"
@@ -579,7 +584,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-18T23:19:11.643Z",
+  "updatedAt": "2026-12-18T23:20:20.004Z",
   "guide": {
     "items": [
       {
@@ -654,7 +659,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-18T23:19:11.634Z",
+    "updatedAt": "2026-12-18T23:20:19.996Z",
     "season": {
       "id": "2026-11",
       "number": 0,
