@@ -94,7 +94,7 @@
     }
   })();
 
-  // 베타 기능(마일리지·제작 공방)은 컨트롤 센터 '공개 설정'에서 켠 것만 보여요. 플래그가 없으면 자리째 없애요(섹션 · 빠른 버튼 · 탐험의 별).
+  // 베타 기능(마일리지·제작 공방)은 컨트롤 센터 '공개 설정'에서 켠 것만 보여요. 플래그가 없으면 자리째 없애요(섹션 · 빠른 버튼 · 튜토리얼의 별).
   // 상점(#shop · [data-feature="shop"] 상점 보기 버튼)은 마일리지가 공개되면 남아요. 상점이 열리기 전(SHOP0 아님)에는 #shop 안을 '1월 공개' 안내로 바꿔요.
   (function hideBetaSections() {
     const ON = { mileage: PF0.mileage === true, workshop: PF0.workshop === true, shop: PF0.mileage === true };
@@ -530,7 +530,7 @@
 
     // ===== 마일리지는 어떤 기준으로 집계되나요? (같은 페이지에 뜨는 창, 주소는 그대로) =====
     // mileage.rules = { enabled, listenPerMinute, chatPoints, chatDailyCap, chatMinLength, chatRepeatSeconds, spoonPerSpoon, spoonDailyCap, likePoints, likeDailyCap,
-    //   attendancePoints, welcomePoints, streakBonuses:[{days,points}], subscriberBonus:[{plan,points}], seasonMonths, seasonReset:{points,tier,balance,streak} }
+    //   attendancePoints, welcomePoints, tutorialPoints(튜토리얼 비밀 단어 보상, 한 사람 한 번), streakBonuses:[{days,points}], subscriberBonus:[{plan,points}], seasonMonths, seasonReset:{points,tier,balance,streak} }
     // 봇 설정에서 자동으로 나오는 숫자예요. 여기에는 숫자를 적어 두지 않아요(규칙이 없으면 버튼을 숨겨요). 청취자 기록은 들어 있지 않아요.
     const rulesBtns = [...document.querySelectorAll('.js-rules-open')];
     let rulesOpener = null;
@@ -552,6 +552,7 @@
       if (N(r.likePoints) > 0) row('좋아요', `1개에 ${P(r.likePoints)}`, cap(r.likeDailyCap));
       if (N(r.attendancePoints) > 0) row('출석 (방송에 들어오기)', P(r.attendancePoints), '하루 한 번');
       if (N(r.welcomePoints) > 0) row('첫 체크인', P(r.welcomePoints), '처음 한 번');
+      if (N(r.tutorialPoints) > 0) row('튜토리얼 완료', '+' + P(r.tutorialPoints), '처음 한 번');
       (Array.isArray(r.streakBonuses) ? r.streakBonuses : []).forEach(b => row(`연속 출석 ${C(b.days)}일째`, '+' + P(b.points), '그날 한 번'));
       (Array.isArray(r.subscriberBonus) ? r.subscriberBonus : []).forEach(b => row(`구독자 출석 보너스 (플랜 ${C(b.plan)})`, '+' + P(b.points), '하루 한 번'));
 
@@ -583,7 +584,7 @@
           + `<table class="mi-rules-tb" id="miRulesShare"><thead><tr><th>어디서</th><th class="n">가장 많이</th><th class="n">몫</th></tr></thead><tbody>`
           + parts.map(p => `<tr><td><span class="mi-rules-dot" style="background:${p.color}"></span>${p.name}</td><td class="n">${P(p.pts)}</td><td class="n">${p.pct}%</td></tr>`).join('')
           + `<tr class="sum"><td>합계</td><td class="n">${P(total)}</td><td class="n">100%</td></tr></tbody></table>`
-          + `<p class="mi-rules-note">이렇게 계산했어요: ${HOURS}시간(${HOURS * 60}분) 방송을 처음부터 끝까지 듣고, 채팅 · 스푼 · 좋아요를 하루 상한까지 채웠을 때예요. 첫 체크인 · 연속 출석 · 구독자 보너스는 넣지 않았어요. 몫(%)은 반올림한 값이에요.</p>`
+          + `<p class="mi-rules-note">이렇게 계산했어요: ${HOURS}시간(${HOURS * 60}분) 방송을 처음부터 끝까지 듣고, 채팅 · 스푼 · 좋아요를 하루 상한까지 채웠을 때예요. 첫 체크인 · ${N(r.tutorialPoints) > 0 ? '튜토리얼 · ' : ''}연속 출석 · 구독자 보너스는 넣지 않았어요. 몫(%)은 반올림한 값이에요.</p>`
           + `<p>듣기만 해도 ${P(listenOnly)}${spoonPart ? `, 스푼이 차지할 수 있는 몫은 많아도 ${spoonPart.pct}%예요.` : '예요.'}</p>`
         : '';
 
@@ -1299,7 +1300,7 @@
     card.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { LS.set('seoyul.seenGuide', '1'); show(false); }));
   })();
 
-  // ===== 서율의 밤 탐험 (처음 오셨나요? 페이지) =====
+  // ===== 튜토리얼 (처음 오셨나요? 페이지) =====
   // 멈춤 칸(main [data-stop])마다 별 하나. 그 칸이 화면 가운데를 지나가면 별이 켜지고, 켠 별은 이 브라우저에 기억돼요.
   (function explore() {
     if (PAGE !== 'guide') return;
@@ -1340,13 +1341,32 @@
       });
       const cnt = document.getElementById('exploreCount');
       if (cnt) cnt.textContent = `${visited.size}/${N}`;
-      if (endEl) endEl.classList.toggle('done', visited.size === N);
+      const done = visited.size === N;
+      if (endEl) endEl.classList.toggle('done', done);
+      if (done) { LS.set('seoyul.tutorialDone', '1'); showWord(); }
+    }
+    // 튜토리얼 비밀 단어: 봇이 매주 월요일에 바꾸고 사이트 반영 때 SEOYUL.tutorial = { word, points } 로 와요(마일리지 공개일 때만).
+    // 없거나 모양이 이상하면 단어 없이 '튜토리얼 완료!'만 보여요.
+    function showWord() {
+      const box = document.getElementById('tutWord');
+      if (!box) return;
+      const T = DATA.tutorial;
+      const word = PF0.mileage === true && T && typeof T.word === 'string' ? T.word.trim() : '';
+      const points = Number(T && T.points);
+      if (!word || !(points > 0)) { box.hidden = true; box.innerHTML = ''; return; }
+      const pt = esc(points.toLocaleString() + 'pt');
+      box.innerHTML = `<span class="tw-l">이번 주 비밀 단어</span><b class="tw-w">${esc(word)}</b>`
+        + `<p>방송 채팅에 <b class="mi-cmd">!튜토리얼 ${esc(word)}</b> 를 치면 마일리지 ${pt}를 받아요.</p>`
+        + `<p class="tw-n">체크인한 분만, 한 번만 받을 수 있어요. 단어는 매주 월요일에 바뀌어요.</p>`;
+      box.hidden = false;
     }
     function mark(id) {
       if (visited.has(id)) return;
       visited.add(id);
       LS.set(KEY, JSON.stringify([...visited]));
       update();
+      // 이 페이지에서 막 다 켰을 때 한 번(율무 안내가 들어요)
+      if (visited.size === N) document.dispatchEvent(new CustomEvent('seoyul:tutorial-done'));
     }
     update();
     if ('IntersectionObserver' in window) {
