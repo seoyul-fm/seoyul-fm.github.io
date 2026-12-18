@@ -86,8 +86,8 @@ window.SEOYUL = {
         "label": "휴방"
       },
       "2026-12-22": {
-        "type": "event",
-        "label": "서율 2400일 🎉",
+        "type": "reg",
+        "label": "정규",
         "time": "23:00"
       }
     },
@@ -579,7 +579,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-18T22:52:41.879Z",
+  "updatedAt": "2026-12-18T23:19:11.643Z",
   "guide": {
     "items": [
       {
@@ -654,7 +654,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-18T22:52:41.864Z",
+    "updatedAt": "2026-12-18T23:19:11.634Z",
     "season": {
       "id": "2026-11",
       "number": 0,
