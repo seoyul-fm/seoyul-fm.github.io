@@ -348,6 +348,18 @@ window.SEOYUL = {
       "2026-12-18": {
         "name": "greed",
         "note": "그리드의 왕년을 알아버렸다😏"
+      },
+      "2026-12-23": {
+        "status": "off"
+      },
+      "2026-12-28": {
+        "status": "off"
+      },
+      "2026-12-29": {
+        "status": "off"
+      },
+      "2026-12-30": {
+        "status": "off"
       }
     },
     "heart": {
@@ -415,6 +427,18 @@ window.SEOYUL = {
       },
       "2026-12-18": {
         "name": "슈"
+      },
+      "2026-12-23": {
+        "status": "off"
+      },
+      "2026-12-28": {
+        "status": "off"
+      },
+      "2026-12-29": {
+        "status": "off"
+      },
+      "2026-12-30": {
+        "status": "off"
       }
     }
   },
@@ -580,7 +604,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-19T00:36:38.190Z",
+  "updatedAt": "2026-12-19T00:38:21.577Z",
   "guide": {
     "items": [
       {
@@ -655,7 +679,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-19T00:36:38.181Z",
+    "updatedAt": "2026-12-19T00:38:21.569Z",
     "season": {
       "id": "2026-11",
       "number": 0,
