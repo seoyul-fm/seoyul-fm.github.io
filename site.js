@@ -1291,7 +1291,7 @@
 
   // ===== 2400일 카드 (HOME #anniv, 2026-12-22 방송) =====
   // 컨트롤 센터 🌐 웹페이지 › 2400일 카드에서 '홈에 2400일 카드 보이기'를 켰을 때만 사이트 데이터에 anniversary 가 있어요. 없으면 자리째 없애요.
-  // 위: 날짜 · 제목 · 오늘 순서 셋. 아래 결과(서율고사 1~3등 · 크리스마스 어워즈 · 추첨)는 '결과 공개'를 켜고 적은 것만 와요(이름만, 숫자 · 고유닉 없음).
+  // 위: 날짜 · 제목 · 오늘 순서 셋. 아래 결과(서율 덕력고사 1~3등 · 크리스마스 어워즈 · 추첨)는 '결과 공개'를 켜고 적은 것만 와요(이름만, 숫자 · 고유닉 없음).
   // 마일리지가 비공개면 연속 출석왕(출석 = 마일리지 기능)은 데이터에도 없지만, 여기서도 한 번 더 빼요. 폼 링크는 없어요(DJ 가 채팅으로 보내요).
   (function renderAnniversary() {
     const el = document.getElementById('anniv');
@@ -1309,7 +1309,7 @@
     const row = (k, name) => `<li><span class="anv-k">${esc(k)}</span><b class="anv-n">${esc(name)}</b></li>`;
     const group = (title, rows, cls) => `<div class="anv-g${cls ? ' ' + cls : ''}"><div class="anv-gh">${esc(title)}</div><ul>${rows.join('')}</ul></div>`;
     const groups = [];
-    if (exam.length) groups.push(group('서율고사', exam.map(e => row(e.rank + '등', e.name))));
+    if (exam.length) groups.push(group('서율 덕력고사', exam.map(e => row(e.rank + '등', e.name))));
     if (awards.length) groups.push(group('크리스마스 어워즈', awards.map(a => row(a.label, a.name))));
     draws.forEach(d => groups.push(group(d.label, d.picks.map(p => row(p.item, p.name)), 'anv-draw')));
     el.innerHTML = (dm ? `<div class="anv-date">${Number(dm[1])}월 ${Number(dm[2])}일</div>` : '')
