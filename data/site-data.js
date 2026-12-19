@@ -27,10 +27,6 @@ window.SEOYUL = {
         "type": "off",
         "label": "휴방"
       },
-      "2026-12-07": {
-        "type": "off",
-        "label": "휴방"
-      },
       "2026-12-28": {
         "type": "off",
         "label": "휴방"
@@ -86,7 +82,7 @@ window.SEOYUL = {
         "label": "휴방"
       },
       "2026-12-22": {
-        "type": "event",
+        "type": "reg",
         "label": "정규",
         "time": "23:00"
       },
@@ -584,7 +580,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-18T23:21:01.622Z",
+  "updatedAt": "2026-12-19T00:36:38.190Z",
   "guide": {
     "items": [
       {
@@ -659,7 +655,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-18T23:21:01.614Z",
+    "updatedAt": "2026-12-19T00:36:38.181Z",
     "season": {
       "id": "2026-11",
       "number": 0,
