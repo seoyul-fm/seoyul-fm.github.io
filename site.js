@@ -1637,8 +1637,9 @@
   // 튜토리얼 중(처음 오셨나요?): 화면 가운데 칸마다 한마디(6초 뒤 닫혀요). 별을 다 모으면 축하 + 이번 주 비밀 단어(마일리지 공개 + 단어가 있을 때만). 비밀 단어는 이 완료 말에서만 알려 줘요.
   // 튜토리얼 뒤(seoyul.tutorialDone = 1): 페이지마다 다른 모습. 누르면 그 페이지에서 자주 묻는 질문(2~4개)이 뜨고, 질문을 누르면 한두 문장 답 + 갈 곳이 있으면 '보러 가기'.
   //   질문 · 답은 서율님이 확인한 글(2026-12-18, spoon-bot/.agents/tasks/yulmu-faq/faq-draft.md) 그대로예요. 꺼진 기능 · 없는 칸 · 없는 공지의 질문은 안 보여요.
-  // HOME 은 질문 대신 바로 가기(2026-12-19 서율님): 누르면 스케줄 · 오늘의 MVP · 제작 공방 엿보기 · 아카이브 버튼. 누르면 그 칸으로 가서 잠깐 빛나요.
-  //   안 보이는 칸(예: 제작 공방 비공개)의 버튼은 없어요. 튜토리얼 전에는 '✨ 튜토리얼'(guide.html)이 하나 더 붙어요(처음 1.2초 뒤 초대는 그대로).
+  // HOME 은 질문 대신 바로 가기(2026-12-19 서율님, 튜토리얼 뒤): 누르면 말풍선 없이 율무 바로 위에 작은 버튼(스케줄 · 오늘의 MVP · 제작 공방 · 아카이브)만 세로로 떠요.
+  //   버튼을 누르면 그 칸으로 가서 잠깐 빛나고 버튼이 닫혀요. 율무를 다시 누르거나 바깥을 눌러도 닫혀요. 안 보이는 칸(예: 제작 공방 비공개)의 버튼은 없어요.
+  //   맨 위 작은 '×'(율무 숨기기)가 다른 페이지의 '숨기기'와 같아요. 튜토리얼 전에는 HOME 도 다른 페이지처럼 튜토리얼 초대(처음 1.2초 뒤 초대도 그대로).
   // PC(761px 이상): 말 없이 페이지를 열고 2.6초 뒤, 그 뒤 45초마다 한 번 폴짝(페이지마다 최대 세 번). 말풍선이 열려 있으면 건너뛰고, '움직임 줄이기' 설정이면 안 움직여요.
   // 숨기기 → 이 브라우저에 기억(seoyul.yulmu = off)하고 페이지 맨 아래에 '🌱 율무 부르기' 버튼. 누르면 다시 와요(seoyul.yulmu = on).
   //   처음 오셨나요?에서 별을 다 모았고 단어가 있으면 끝 상자(HOME으로 위)에도 '🌱 율무 부르기'가 생겨요. 누르면 율무가 와서 바로 완료 말(단어)을 해요.
@@ -1777,7 +1778,7 @@
       clearTimeout(hideT);
       doneShown = false;
       if (!wrap) return;
-      wrap.classList.remove('open');
+      wrap.classList.remove('open', 'ym-chips');
       btn.setAttribute('aria-expanded', 'false');
     }
     // auto = 저절로 뜬 말(6초 뒤 닫혀요). 누르거나 축하 말은 닫을 때까지 있어요.
@@ -1786,6 +1787,7 @@
       clearTimeout(hideT);
       doneShown = false;
       bub.innerHTML = html;
+      wrap.classList.remove('ym-chips');
       wrap.classList.add('open');
       btn.setAttribute('aria-expanded', 'true');
       if (auto) hideT = setTimeout(close, 6000);
@@ -1799,15 +1801,15 @@
         + faqNow.map((f, i) => `<button type="button" data-a="q" data-i="${i}" data-track="yulmu-faq-${PAGE}-${i + 1}">${esc(f.q)}</button>`).join('')
         + '</div>' + actsHtml(['hide']));
     }
-    // ----- HOME 바로 가기: [칸 id, 버튼 글]. 칸이 안 보이면(제작 공방 비공개 등) 버튼도 없어요 -----
-    const JUMPS = [['schedule', '스케줄'], ['mvp', '오늘의 MVP'], ['workshop', '제작 공방 엿보기'], ['archive', '아카이브']];
+    // ----- HOME 바로 가기(튜토리얼 뒤): [칸 id, 버튼 글]. 칸이 안 보이면(제작 공방 비공개 등) 버튼도 없어요. 말풍선 모양 없이 버튼만(.ym-chips) -----
+    const JUMPS = [['schedule', '스케줄'], ['mvp', '오늘의 MVP'], ['workshop', '제작 공방'], ['archive', '아카이브']];
     function showJump() {
       const list = JUMPS.filter(([id]) => (id !== 'workshop' || PF0.workshop === true) && shown(byId(id)));
-      const tut = isDone() ? '' : '<a class="pl" href="guide.html" data-a="start" data-track="yulmu-jump-tutorial">✨ 튜토리얼</a>';
-      if (!list.length && !tut) return say({ lines: [INVITE.lines[0]], acts: ['hide'] });
-      sayHtml('<p class="ym-t">어디로 가 볼까요?</p><div class="ym-jump">'
-        + list.map(([id, t]) => `<button type="button" data-a="jump" data-to="${id}" data-track="yulmu-jump-${id}">${t}</button>`).join('') + tut
-        + '</div>' + actsHtml(['hide']));
+      if (!list.length) return say({ lines: [INVITE.lines[0]], acts: ['hide'] });
+      sayHtml('<div class="ym-chip"><button type="button" class="ym-x" data-a="hide" data-track="yulmu-hide" aria-label="율무 숨기기" title="율무 숨기기">×</button>'
+        + list.map(([id, t]) => `<button type="button" data-a="jump" data-to="${id}" data-track="yulmu-jump-${id}">${t}</button>`).join('')
+        + '</div>');
+      wrap.classList.add('ym-chips');
     }
     function showAnswer(i) {
       const f = faqNow[i];
@@ -1817,8 +1819,8 @@
     }
     function tap() {
       if (PAGE === 'guide' && !isDone()) return say({ lines: [STOP_LINES[curStop] || heroLine()], acts: ['hide'] });
-      if (PAGE === 'home') return showJump();
       if (!isDone()) return say(INVITE);
+      if (PAGE === 'home') return showJump();
       donePending = false;
       showFaq();
     }
