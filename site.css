@@ -721,6 +721,12 @@
   .ym-qs button:hover{background:#efeafd}
   .ym-qs button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
   .ym-q{margin:0 0 4px;font-size:12.5px;font-weight:700;color:#4a3bb0}
+  /* HOME 바로 가기(2026-12-19): 버튼은 한 줄 글자 그대로 나란히, 자리가 모자라면 다음 줄로 */
+  .ym-jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .ym-jump a,.ym-jump button{flex:0 0 auto;white-space:nowrap;font:inherit;font-size:13px;line-height:1.5;border:1px solid #e2daf8;border-radius:999px;padding:4px 11px;background:#f7f4ff;color:#3d318f;cursor:pointer;text-decoration:none}
+  .ym-jump button:hover{background:#efeafd}
+  .ym-jump .pl{background:#6a55d8;border-color:#6a55d8;color:#fff}
+  .ym-jump a:focus-visible,.ym-jump button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
   .ym-bub .ym-word{font-family:var(--title);font-size:17px;color:var(--purple-deep);white-space:nowrap}
   .ym-bub .ym-cmd{font-weight:700;color:#4a3bb0;white-space:nowrap}
   .ym-bub .ym-note{display:block;margin-top:4px;font-size:12.5px;color:#77708f}
@@ -728,7 +734,7 @@
   /* 숨긴 뒤 페이지 맨 아래 '율무 부르기' */
   .ym-call-row{margin-top:14px}
   .ym-call{font:inherit;font-size:13px;font-weight:700;border:1px solid #d9d0f5;background:#fff;border-radius:999px;padding:7px 16px;color:#4a3bb0;cursor:pointer}
-  /* '보러 가기'로 간 곳을 잠깐(1.6초) 빛나게 */
+  /* '보러 가기' · HOME 바로 가기로 간 곳을 잠깐(1.6초) 빛나게 */
   .ym-spot{outline:3px solid transparent;outline-offset:4px;animation:ym-spot 1.6s ease-out}
   @keyframes ym-spot{0%{outline-color:rgba(139,111,209,0)}20%,60%{outline-color:rgba(139,111,209,.75)}100%{outline-color:rgba(139,111,209,0)}}
   @media(min-width:761px) and (max-width:1199px){
