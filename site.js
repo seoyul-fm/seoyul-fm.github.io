@@ -232,7 +232,8 @@
 
   // ===== 리액션 북 — 명령어 안내 · 룰렛 메뉴판 (#menuboard) =====
   // 컨트롤 센터 '공개 설정'(SEOYUL.publicFeatures.menuBoard)이 켜졌을 때만 보여요. 꺼져 있으면(기본) 자리째 없애요.
-  // SEOYUL.botGuide = { commands:[{group,items:[{cmd,desc}]}], roulette:['항목 이름', …] } (봇 설정에서 자동으로 나와요. 확률은 없어요)
+  // SEOYUL.botGuide = { commands:[{group,items:[{cmd,desc}]}], roulette:['항목 이름', …], managers:[{cmd,desc}] } (봇 설정에서 자동으로 나와요. 확률은 없어요)
+  // 명령어 안내 = 청취자 명령어 묶음들 → 👮 매니저만 사용 가능한 명령어 묶음(2026-12-21, managers 가 있을 때만)
   // 설명서 항목과 같은 모양으로 접혀 있고, 제목 줄(화살표)을 누르면 펼쳐져요. 내용이 없는 항목은 만들지 않아요.
   (function renderBotGuide() {
     const board = document.getElementById('menuboard');
@@ -243,6 +244,10 @@
       .map(g => ({ group: g && g.group, items: (g && Array.isArray(g.items) ? g.items : []).filter(it => it && it.cmd) }))
       .filter(g => g.items.length);
     const names = (Array.isArray(G.roulette) ? G.roulette : []).map(n => String(n == null ? '' : n).trim()).filter(Boolean);
+    // G.managers = [{cmd,desc}] 권한이 매니저+DJ 인 명령어(봇 권한 표에서 자동, DJ만 · 신청곡 명령어는 안 와요).
+    // 명령어 안내 안에서 청취자 명령어 묶음들 아래에 '👮 매니저만 사용 가능한 명령어' 묶음으로 바로 보여요(따로 접지 않아요)
+    const mgrs = (Array.isArray(G.managers) ? G.managers : []).filter(it => it && it.cmd);
+    if (mgrs.length) groups.push({ group: '👮 매니저만 사용 가능한 명령어', items: mgrs, mgr: true });
     if (PF.menuBoard !== true || (!groups.length && !names.length)) { board.remove(); return; }
     const item = (id, tag, title, body) => `<div class="gitem" id="${id}">
         <button class="ghead" data-track="menuboard-${id === 'gCmd' ? 'commands' : 'roulette'}">
@@ -252,7 +257,7 @@
         </button>
         <div class="gbody">${body}</div>
       </div>`;
-    const cmdHtml = '<div class="gcmd" id="gCmdList">' + groups.map(g => `<div class="gcmd-g">${esc(g.group)}</div>`
+    const cmdHtml = '<div class="gcmd" id="gCmdList">' + groups.map(g => `<div class="gcmd-g${g.mgr ? ' gcmd-mgr" id="gMgrHead' : ''}">${esc(g.group)}</div>`
       + g.items.map(it => `<div class="gcmd-r"><b class="cmd">${esc(it.cmd)}</b><span class="desc">${esc(it.desc)}</span></div>`).join('')).join('') + '</div>';
     const rlHtml = '<ul class="groul" id="gRouletteList">' + names.map(n => `<li>${esc(n)}</li>`).join('') + '</ul>';
     board.innerHTML = (groups.length ? item('gCmd', '💬 명령어', '명령어 안내', cmdHtml) : '') + (names.length ? item('gRoulette', '🎰 룰렛', '룰렛 메뉴판', rlHtml) : '');
