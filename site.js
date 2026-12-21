@@ -822,6 +822,50 @@
     }
     if (!Object.keys(PUB).length) { const lg = document.getElementById('legendPub'); if (lg) lg.remove(); }
 
+    // 휴대폰처럼 칸이 좁을 때: 글자를 자르지 않아요. 칸에 안 들어가는 낱말만 차례로
+    // ① 한글 낱말(4글자 이상)을 가운데에서 한 번 내리고 ② 글자를 9px 로 줄이고 ③ 그래도 넘치면 낱말 안에서 줄을 바꿔요.
+    const over = c => c.scrollWidth > c.clientWidth + 1;
+    const splitWords = s => esc(s).replace(/[\uac00-\ud7a3]{4,}/g, w => { const h = Math.ceil(w.length / 2); return w.slice(0, h) + '<wbr>' + w.slice(h); });
+    function fitChips() {
+      cal.querySelectorAll('.cal-ev').forEach(c => {
+        if (c.dataset.full == null) { c.dataset.full = c.textContent; if (!c.title) c.title = c.textContent; }
+        else c.textContent = c.dataset.full;
+        c.style.fontSize = '';
+        c.classList.remove('squeeze');
+        if (!over(c)) return;
+        c.innerHTML = splitWords(c.dataset.full);
+        if (!over(c)) return;
+        c.style.fontSize = '9px';
+        if (!over(c)) return;
+        c.classList.add('squeeze');
+      });
+    }
+    // 칸을 누르면 달력 아래에 그날 글을 줄이지 않고 전부 보여 줘요. 같은 칸을 한 번 더 누르면 닫혀요.
+    const wdKo = ['일', '월', '화', '수', '목', '금', '토'];
+    const detail = document.createElement('p');
+    detail.className = 'cal-detail';
+    detail.id = 'calDetail';
+    detail.setAttribute('aria-live', 'polite');
+    detail.hidden = true;
+    cal.parentNode.insertBefore(detail, cal.nextSibling);
+    let selCell = null;
+    function hideDetail() { detail.hidden = true; if (selCell) selCell.classList.remove('sel'); selCell = null; }
+    cal.addEventListener('click', e => {
+      const cell = e.target.closest('.cal-cell.has-ev');
+      if (!cell || !cal.contains(cell)) return;
+      if (cell === selCell) { hideDetail(); return; }
+      hideDetail();
+      const ds = cell.getAttribute('data-date');
+      const p = ds.split('-').map(Number);
+      const texts = [...cell.querySelectorAll('.cal-ev')].map(c => { const t = c.dataset.full || c.textContent, ti = c.getAttribute('title') || ''; return (ti && ti !== t) ? `${t} (${ti})` : t; });
+      detail.innerHTML = `<span class="cdd">${mdKo(ds)} (${wdKo[new Date(p[0], p[1] - 1, p[2]).getDay()]})</span>${texts.map(esc).join(' · ')}`;
+      detail.hidden = false;
+      selCell = cell; cell.classList.add('sel');
+    });
+    let fitT = 0;
+    window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitChips, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitChips);
+
     function draw() {
       const y = dy, m = dm;
       const isCurMonth = (y === now.getFullYear() && m === now.getMonth());
@@ -863,9 +907,11 @@
         if (bday) chips += `<div class="cal-ev bday">🎂 ${esc(bday.name || '생일')}</div>`;
         const pubs = PUB[diso]; // 예정이라 아직 공개 전인 날(흐린 칸)에도 표시
         if (pubs) chips += `<div class="cal-ev pub" title="${esc(pubs.map(p => p.title || p.type || '').filter(Boolean).join(', '))}">📮 발행 예정${pubs.length > 1 ? ' ' + pubs.length : ''}</div>`;
-        html += `<div class="cal-cell${(isCurMonth && diso === tIso) ? ' now' : ''}${future ? ' future' : ''}"><div class="cd">${d}</div>${chips}</div>`;
+        html += `<div class="cal-cell${(isCurMonth && diso === tIso) ? ' now' : ''}${future ? ' future' : ''}${chips ? ' has-ev' : ''}" data-date="${diso}"><div class="cd">${d}</div>${chips}</div>`;
       }
       cal.innerHTML = html;
+      hideDetail();
+      fitChips();
       const title = document.getElementById('sch-title');
       if (title) title.textContent = `${m + 1}월 스케줄${(PREVIEW && !isCurMonth) ? ' (미리보기)' : ''}`;
       if (navLbl) navLbl.textContent = `${y}년 ${m + 1}월`;
