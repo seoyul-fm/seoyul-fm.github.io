@@ -12,6 +12,10 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 기억 못 해도 괜찮아요 */ } }
   };
+  // 전에 와 본 분인지: 이 사이트가 남기는 기억(처음 온 분 카드 · 켠 별 · 튜토리얼 · 율무 · 업데이트 소식)이 하나라도 있으면 와 본 분이에요.
+  // 이 페이지가 무언가 적기 전에 먼저 봐요(처음 오셨나요? 페이지는 열자마자 seenGuide 를 적어요).
+  const RETURNING = ['seoyul.seenGuide', 'seoyul.explore', 'seoyul.tutorialDone', 'seoyul.yulmu', 'seoyul.updatesSeen'].some(k => LS.get(k) != null);
+  let UPD_OPEN = false; // 업데이트 소식 창이 떠 있는 동안 true. 율무의 저절로 뜨는 말은 창을 닫은 뒤로 미뤄요.
 
   // 예전 한 페이지 시절 주소(#칸 이름) → 새 자리. 봇의 !메뉴판 답이 https://seoyul-fm.github.io/#menuboard 를 알려 줘요.
   // #home · #schedule · #records · #mvp · #workshop · #archive 는 HOME 에 있어서 옮기지 않아요(제작 공방이 공개 전이면 HOME 맨 위에 머물러요).
@@ -1365,6 +1369,51 @@
     el.hidden = false;
   })();
 
+  // ===== 업데이트 소식 창 (모든 페이지) =====
+  // 목록은 data/updates.js 의 window.SEOYUL_UPDATES([{ id, date, text }]). 컨트롤 센터가 덮어쓰는 site-data.js 와 따로예요. 파일이 없으면 아무것도 안 떠요.
+  // 이 브라우저가 아직 못 본 항목만 최신 날짜부터 한 줄씩 보여 주고, 확인 · Esc · 창 바깥을 누르면 본 것으로 기억해요(seoyul.updatesSeen).
+  // 처음 온 분(위 RETURNING 이 아님)에게는 지난 소식을 띄우지 않고 지금 목록을 본 것으로만 적어 둬요. 다음 소식부터 보여요.
+  (function updatesPopup() {
+    const KEY = 'seoyul.updatesSeen';
+    const all = (Array.isArray(window.SEOYUL_UPDATES) ? window.SEOYUL_UPDATES : [])
+      .filter(u => u && typeof u.id === 'string' && u.id && typeof u.text === 'string' && u.text.trim());
+    if (!all.length) return;
+    let seen = null;
+    try { seen = JSON.parse(LS.get(KEY) || 'null'); } catch (e) { seen = null; }
+    const had = Array.isArray(seen);
+    seen = had ? seen.filter(x => typeof x === 'string') : [];
+    const remember = (ids) => LS.set(KEY, JSON.stringify([...new Set(seen.concat(ids))]));
+    if (!had && !RETURNING) { remember(all.map(u => u.id)); return; }
+    // 날짜가 늦은 것부터, 같은 날이면 파일에 적힌 순서대로
+    const fresh = all.map((u, i) => ({ u, i })).filter(o => !seen.includes(o.u.id))
+      .sort((a, b) => String(b.u.date || '').localeCompare(String(a.u.date || '')) || a.i - b.i).map(o => o.u);
+    if (!fresh.length) return;
+    const short = (d) => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(d || '')); return m ? `${Number(m[1])}.${Number(m[2])}` : ''; };
+    const pop = document.createElement('div');
+    pop.className = 'up-pop'; pop.id = 'updatePop';
+    pop.innerHTML = '<div class="up-box" role="dialog" aria-modal="true" aria-labelledby="upTitle">'
+      + '<h3 class="up-h" id="upTitle">업데이트 소식</h3><ul class="up-list">'
+      + fresh.map(u => `<li>${short(u.date) ? `<span class="up-d">${short(u.date)}</span>` : ''}<span class="up-t">${esc(u.text.trim())}</span></li>`).join('')
+      + '</ul><button type="button" class="btn p up-ok" data-track="update-ok">확인</button></div>';
+    const ok = pop.querySelector('.up-ok');
+    const key = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.key === 'Tab') { e.preventDefault(); ok.focus(); } // 버튼이 하나라 포커스는 확인에 머물러요
+    };
+    function close() {
+      if (!UPD_OPEN) return;
+      UPD_OPEN = false;
+      remember(fresh.map(u => u.id));
+      pop.remove();
+      document.removeEventListener('keydown', key, true);
+      document.dispatchEvent(new CustomEvent('seoyul:updates-closed'));
+    }
+    pop.addEventListener('click', (e) => { if (e.target === pop || e.target === ok) close(); });
+    UPD_OPEN = true;
+    document.body.appendChild(pop);
+    document.addEventListener('keydown', key, true);
+    ok.focus({ preventScroll: true });
+  })();
+
   // ===== 처음 온 분 카드 (HOME, 처음 한 번만) =====
   // 닫거나 처음 오셨나요? 페이지에 다녀오면 이 브라우저에서는 다시 안 떠요.
   (function firstVisit() {
@@ -2037,8 +2086,10 @@
       setTimeout(cue, 2600);
     }
 
+    // 업데이트 소식 창이 떠 있으면 저절로 뜨는 말은 창을 닫은 뒤에 시작해요(창 위에 겹치지 않게)
+    const afterUpdates = (fn) => { if (UPD_OPEN) document.addEventListener('seoyul:updates-closed', fn, { once: true }); else fn(); };
     if (PAGE === 'home' && !isDone() && SS.get(LATER) !== '1') {
-      setTimeout(() => { if (wrap && !wrap.classList.contains('open')) { hop(); say(INVITE); } }, 1200);
+      afterUpdates(() => setTimeout(() => { if (wrap && !wrap.classList.contains('open')) { hop(); say(INVITE); } }, 1200));
     }
     if (PAGE === 'guide') {
       // 별을 다 모으면(이 페이지에서 막 끝났을 때) 축하 + 단어. 율무를 숨겨 두었으면 끝 상자에 '율무 부르기'
@@ -2046,17 +2097,17 @@
       const stops = [...document.querySelectorAll('main [data-stop]')];
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((es) => es.forEach(e => {
-          if (!e.isIntersecting || isDone() || e.target.id === curStop) return;
+          if (!e.isIntersecting || isDone() || e.target.id === curStop || UPD_OPEN) return;
           curStop = e.target.id;
           if (STOP_LINES[curStop]) say({ lines: [STOP_LINES[curStop]], acts: ['hide'] }, true);
         }), { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
         stops.forEach(s => io.observe(s));
       }
-      setTimeout(() => {
+      afterUpdates(() => setTimeout(() => {
         if (!wrap || wrap.classList.contains('open')) return;
         if (isDone()) sayDone();
         else if (!curStop) say({ lines: [heroLine()], acts: ['hide'] }, true);
-      }, 1200);
+      }, 1200));
     }
   })();
 
