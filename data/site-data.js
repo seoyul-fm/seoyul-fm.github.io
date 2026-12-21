@@ -478,6 +478,10 @@ window.SEOYUL = {
       {
         "season": "크리스마스 스푸니",
         "image": "assets/firstspoon/2026-12-17_s-40845319_3acd73.jpg"
+      },
+      {
+        "season": "연말연시",
+        "image": "assets/firstspoon/2026-12-21_kakaotalk-20261221-14432_d7db3f.jpg"
       }
     ]
   },
@@ -623,7 +627,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-21T05:45:39.680Z",
+  "updatedAt": "2026-12-21T05:47:30.181Z",
   "guide": {
     "items": [
       {
@@ -698,7 +702,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-21T05:45:39.670Z",
+    "updatedAt": "2026-12-21T05:47:30.170Z",
     "season": {
       "id": "2026-11",
       "number": 0,
@@ -759,12 +763,12 @@ window.SEOYUL = {
     "ranking": [
       {
         "nickname": "서  동  주",
-        "points": 2712,
+        "points": 2724,
         "tier": "warm"
       },
       {
         "nickname": "ᴄʜɪɴ",
-        "points": 2639,
+        "points": 2641,
         "tier": "warm"
       },
       {
@@ -774,7 +778,7 @@ window.SEOYUL = {
       },
       {
         "nickname": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩",
-        "points": 2249,
+        "points": 2251,
         "tier": "warm"
       },
       {
@@ -787,8 +791,8 @@ window.SEOYUL = {
       "32089ef509a284f4032f968e4d698e78ad0c5ac774ce44797cb5ac292e07a441": [
         {
           "tier": "warm",
-          "points": 2249,
-          "remaining": 751,
+          "points": 2251,
+          "remaining": 749,
           "streak": 9,
           "rank": 4
         }
@@ -823,8 +827,8 @@ window.SEOYUL = {
       "1571a8406a0eaece47e89521fce242abd36e0ac2081061be2b51ca92a6cded25": [
         {
           "tier": "warm",
-          "points": 2712,
-          "remaining": 288,
+          "points": 2724,
+          "remaining": 276,
           "streak": 5,
           "rank": 1
         }
@@ -832,8 +836,8 @@ window.SEOYUL = {
       "53a17036797974d37fceb2d7d1de25b2ac03e930ace7eecd9ae321a647c2282e": [
         {
           "tier": "warm",
-          "points": 2639,
-          "remaining": 361,
+          "points": 2641,
+          "remaining": 359,
           "streak": 9,
           "rank": 2
         }
@@ -859,8 +863,8 @@ window.SEOYUL = {
       "61a98ea5a6a58bc00b3206171d5137bac3b9003c9b9cc3d3b0b38e61019d2018": [
         {
           "tier": "warm",
-          "points": 1639,
-          "remaining": 1361,
+          "points": 1641,
+          "remaining": 1359,
           "streak": 5,
           "rank": 7
         }
@@ -889,7 +893,7 @@ window.SEOYUL = {
           "points": 43,
           "remaining": 957,
           "streak": 1,
-          "rank": 29
+          "rank": 30
         }
       ],
       "56b729bb4a9b61701df0b513fc9e9195b3190242f2766ae47f6b447f09bc4d12": [
@@ -913,9 +917,9 @@ window.SEOYUL = {
       "21319a7b6353f323654b1205c07fc3e425333402a1db870080e43b74b9f245c2": [
         {
           "tier": "first",
-          "points": 260,
-          "remaining": 740,
-          "streak": 3,
+          "points": 270,
+          "remaining": 730,
+          "streak": 1,
           "rank": 19
         }
       ],
@@ -931,8 +935,8 @@ window.SEOYUL = {
       "951faf5cc1ed69540943ccb76466dfbb34047c7d6eec6a81942db91013e55bf4": [
         {
           "tier": "first",
-          "points": 637,
-          "remaining": 363,
+          "points": 639,
+          "remaining": 361,
           "streak": 1,
           "rank": 13
         }
@@ -958,8 +962,8 @@ window.SEOYUL = {
       "a1f906281a8c2c9ec6f08f9dc1fa5304b8e0f7b0a8257471f896800b232913aa": [
         {
           "tier": "first",
-          "points": 329,
-          "remaining": 671,
+          "points": 331,
+          "remaining": 669,
           "streak": 1,
           "rank": 18
         }
@@ -1048,10 +1052,10 @@ window.SEOYUL = {
       "a7cdf5d0586b392473dd0cd08c9ba833240006a8a7310bf9bc8bf1aefdfaeadb": [
         {
           "tier": "first",
-          "points": 42,
-          "remaining": 958,
+          "points": 46,
+          "remaining": 954,
           "streak": 1,
-          "rank": 30
+          "rank": 29
         }
       ]
     },
