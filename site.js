@@ -1381,6 +1381,9 @@
     if (exam.length) groups.push(group('서율 덕력고사', exam.map(e => row(e.rank + '등', e.name))));
     if (awards.length) groups.push(group('오늘의 수상자', awards.map(a => row(a.label, a.name))));
     draws.forEach(d => groups.push(group(d.label, d.picks.map(p => row(p.item, p.name)), 'anv-draw')));
+    // 제목 뒤 🎉 하나(2026-12-22 DJ). 마지막 낱말과 🎉 는 한 덩어리(줄바꿈 안 함)라 휴대폰에서도 같은 줄에 붙어요
+    const tw = String(A.title).trim(), ti = tw.lastIndexOf(' ');
+    const titleHtml = (ti > 0 ? esc(tw.slice(0, ti)) + ' ' : '') + `<span class="anv-nw">${esc(ti > 0 ? tw.slice(ti + 1) : tw)} 🎉</span>`;
     const draw = () => {
       const closed = !!qAt && Date.now() >= qAt;
       const label = Q ? String(Q.label || '서율 덕력고사') : '';
@@ -1389,7 +1392,7 @@
           ? `<div class="anv-quiz"><a class="anv-btn" href="${esc(qUrl)}" target="_blank" rel="noopener" data-track="anniv-quiz">${esc(label)} <span aria-hidden="true">↗</span></a>${Q.deadlineText ? `<span class="anv-dl">${esc(Q.deadlineText)}</span>` : ''}</div>`
           : `<div class="anv-quiz"><span class="anv-btn off">덕력고사 마감</span></div>${groups.length ? '' : '<p class="anv-after">결과는 오늘 방송에서 함께 열어봐요</p>'}`;
       el.innerHTML = `<div class="anv-top">${dm ? `<span class="anv-date">${Number(dm[1])}월 ${Number(dm[2])}일</span>` : ''}${TODAY_SHORT ? `<span class="anv-today">${esc(TODAY_SHORT)}</span>` : ''}</div>`
-        + `<h3 class="anv-title">${esc(A.title)}</h3>`
+        + `<h3 class="anv-title">${titleHtml}</h3>`
         + quiz
         + (groups.length ? `<div class="anv-res">${groups.join('')}</div>` : '');
       return closed;
