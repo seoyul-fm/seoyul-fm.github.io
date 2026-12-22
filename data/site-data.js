@@ -383,7 +383,8 @@ window.SEOYUL = {
         "note": "동주의 모든 발자국에서 느껴지는 섬세함에 나는 항상 감동하곤 해요,\n척하면 척이라는 말 밖엔 :)"
       },
       "2026-12-22": {
-        "name": "greed"
+        "name": "greed",
+        "note": "그리드의 크리스마스 후기를 기다립니다, Merry Christmas :)"
       }
     },
     "heart": {
@@ -651,7 +652,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-22T17:15:25.689Z",
+  "updatedAt": "2026-12-22T17:17:28.525Z",
   "guide": {
     "items": [
       {
@@ -726,7 +727,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-22T17:15:25.681Z",
+    "updatedAt": "2026-12-22T17:17:28.517Z",
     "season": {
       "id": "2026-11",
       "number": 0,
