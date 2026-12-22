@@ -639,7 +639,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-22T05:44:51.696Z",
+  "updatedAt": "2026-12-22T10:00:32.679Z",
   "guide": {
     "items": [
       {
@@ -714,7 +714,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-22T05:44:51.687Z",
+    "updatedAt": "2026-12-22T10:00:32.670Z",
     "season": {
       "id": "2026-11",
       "number": 0,
