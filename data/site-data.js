@@ -639,7 +639,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-22T03:24:23.107Z",
+  "updatedAt": "2026-12-22T05:44:51.696Z",
   "guide": {
     "items": [
       {
@@ -714,7 +714,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-22T03:24:23.098Z",
+    "updatedAt": "2026-12-22T05:44:51.687Z",
     "season": {
       "id": "2026-11",
       "number": 0,
@@ -1366,5 +1366,15 @@ window.SEOYUL = {
         "desc": "오늘의 MVP(스푼 · 좋아요 · 채팅왕) 1등 이름을 발표해요"
       }
     ]
+  },
+  "anniversary": {
+    "title": "함께한 지 2400일",
+    "date": "2026-12-22",
+    "quiz": {
+      "label": "서율 덕력고사",
+      "url": "https://naver.me/FDcPKPHX",
+      "deadlineAt": 1797933600000,
+      "deadlineText": "오늘 19시 마감"
+    }
   }
 };
