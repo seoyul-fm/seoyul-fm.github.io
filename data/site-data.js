@@ -652,7 +652,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-22T17:17:28.525Z",
+  "updatedAt": "2026-12-22T17:42:49.257Z",
   "guide": {
     "items": [
       {
@@ -727,7 +727,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-22T17:17:28.517Z",
+    "updatedAt": "2026-12-22T17:42:49.242Z",
     "season": {
       "id": "2026-11",
       "number": 0,
@@ -1362,6 +1362,90 @@ window.SEOYUL = {
       "url": "https://naver.me/FDcPKPHX",
       "deadlineAt": 1797933600000,
       "deadlineText": "오늘 19시 마감"
+    },
+    "results": {
+      "exam": [
+        {
+          "rank": 1,
+          "name": "ᴄʜɪɴ"
+        },
+        {
+          "rank": 2,
+          "name": "브람스"
+        },
+        {
+          "rank": 3,
+          "name": "차다연"
+        }
+      ],
+      "awards": [
+        {
+          "id": "spoon",
+          "label": "스푼 MVP",
+          "name": "서 동 주"
+        },
+        {
+          "id": "heart",
+          "label": "하트 MVP",
+          "name": "𝙷𝚘𝚛𝚊 𐴑ꯦ"
+        },
+        {
+          "id": "listenChat",
+          "label": "채팅왕",
+          "name": "ᴄʜɪɴ"
+        },
+        {
+          "id": "streak",
+          "label": "연속 출석왕",
+          "name": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩"
+        }
+      ],
+      "draws": [
+        {
+          "id": "gift",
+          "label": "기프티콘 추첨",
+          "picks": [
+            {
+              "item": "스타벅스 5천원",
+              "name": "서 동 주"
+            },
+            {
+              "item": "올리브영 1만원",
+              "name": "chin"
+            },
+            {
+              "item": "치킨",
+              "name": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩"
+            },
+            {
+              "item": "배민 5만원",
+              "name": "𝙷𝚘𝚛𝚊 𐴑ꯦ"
+            },
+            {
+              "item": "쿠팡 기프트카드 5만원",
+              "name": "ᴄʜɪɴ"
+            }
+          ]
+        },
+        {
+          "id": "special",
+          "label": "특별 선물 추첨",
+          "picks": [
+            {
+              "item": "2400일 한정판 손그림 프로필",
+              "name": "chin"
+            },
+            {
+              "item": "손편지",
+              "name": "서 동 주"
+            },
+            {
+              "item": "희귀 룰렛템",
+              "name": "𝙷𝚘𝚛𝚊 𐴑ꯦ"
+            }
+          ]
+        }
+      ]
     }
   }
 };
