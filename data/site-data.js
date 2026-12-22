@@ -495,6 +495,10 @@ window.SEOYUL = {
   },
   "archive": [
     {
+      "image": "assets/archive/2026-12-22_kakaotalk-20261222-10214_5095c8.jpg",
+      "label": "12/21"
+    },
+    {
       "image": "assets/archive/2026-12-11_kakaotalk-20261212-02052_6d40b0.jpg",
       "label": "12/11"
     },
@@ -635,7 +639,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-22T03:23:50.410Z",
+  "updatedAt": "2026-12-22T03:24:23.107Z",
   "guide": {
     "items": [
       {
@@ -710,7 +714,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-22T03:23:50.402Z",
+    "updatedAt": "2026-12-22T03:24:23.098Z",
     "season": {
       "id": "2026-11",
       "number": 0,
