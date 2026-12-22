@@ -639,7 +639,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-22T10:00:32.679Z",
+  "updatedAt": "2026-12-22T16:21:37.180Z",
   "guide": {
     "items": [
       {
@@ -714,7 +714,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-22T10:00:32.670Z",
+    "updatedAt": "2026-12-22T16:21:37.172Z",
     "season": {
       "id": "2026-11",
       "number": 0,
@@ -775,82 +775,82 @@ window.SEOYUL = {
     "ranking": [
       {
         "nickname": "서  동  주",
-        "points": 3270,
+        "points": 3668,
         "tier": "cozy"
       },
       {
         "nickname": "ᴄʜɪɴ",
-        "points": 2854,
-        "tier": "warm"
-      },
-      {
-        "nickname": "greed",
-        "points": 2658,
-        "tier": "warm"
+        "points": 3227,
+        "tier": "cozy"
       },
       {
         "nickname": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩",
-        "points": 2550,
+        "points": 3013,
+        "tier": "cozy"
+      },
+      {
+        "nickname": "greed",
+        "points": 2888,
         "tier": "warm"
       },
       {
-        "nickname": "그 냥",
-        "points": 2438,
+        "nickname": "썬 냠",
+        "points": 2514,
         "tier": "warm"
       }
     ],
     "lookup": {
       "32089ef509a284f4032f968e4d698e78ad0c5ac774ce44797cb5ac292e07a441": [
         {
-          "tier": "warm",
-          "points": 2550,
-          "remaining": 450,
-          "streak": 9,
-          "rank": 4
+          "tier": "cozy",
+          "points": 3013,
+          "remaining": 2987,
+          "streak": 10,
+          "rank": 3
         }
       ],
       "8535a38ad1a6a4e59ab9d93269627bf211177d96c208ce2472dc6fb6783699b0": [
         {
           "tier": "warm",
-          "points": 1156,
-          "remaining": 1844,
-          "streak": 8,
-          "rank": 10
+          "points": 1183,
+          "remaining": 1817,
+          "streak": 1,
+          "rank": 11
         }
       ],
       "030af333855d8f9189b7d21461a6db4518842cfb2a119f5dcdb568bdef79aa13": [
         {
           "tier": "warm",
-          "points": 2438,
-          "remaining": 562,
-          "streak": 1,
-          "rank": 5
+          "points": 2478,
+          "remaining": 522,
+          "streak": 2,
+          "rank": 6
         }
       ],
       "582859ea2eaf02b7efe9a0b0f3b06c2afdd4f98cab2dbc954de11887d6195230": [
         {
           "tier": "warm",
-          "points": 1314,
-          "remaining": 1686,
-          "streak": 7,
+          "points": 1490,
+          "remaining": 1510,
+          "streak": 1,
           "rank": 9
         }
       ],
       "1571a8406a0eaece47e89521fce242abd36e0ac2081061be2b51ca92a6cded25": [
         {
           "tier": "cozy",
-          "points": 3270,
-          "remaining": 2730,
-          "streak": 5,
+          "points": 3668,
+          "remaining": 2332,
+          "streak": 6,
           "rank": 1
         }
       ],
       "53a17036797974d37fceb2d7d1de25b2ac03e930ace7eecd9ae321a647c2282e": [
         {
-          "tier": "warm",
-          "points": 2854,
-          "remaining": 146,
-          "streak": 9,
+          "tier": "cozy",
+          "points": 3227,
+          "remaining": 2773,
+          "streak": 10,
           "rank": 2
         }
       ],
@@ -866,18 +866,18 @@ window.SEOYUL = {
       "3fba7b30e1dec7eba0ed1b6052f6163650c29c243e39c595fdfffd295080b930": [
         {
           "tier": "warm",
-          "points": 2658,
-          "remaining": 342,
-          "streak": 9,
-          "rank": 3
+          "points": 2888,
+          "remaining": 112,
+          "streak": 10,
+          "rank": 4
         }
       ],
       "61a98ea5a6a58bc00b3206171d5137bac3b9003c9b9cc3d3b0b38e61019d2018": [
         {
           "tier": "warm",
-          "points": 1985,
-          "remaining": 1015,
-          "streak": 5,
+          "points": 2214,
+          "remaining": 786,
+          "streak": 6,
           "rank": 7
         }
       ],
@@ -887,7 +887,7 @@ window.SEOYUL = {
           "points": 649,
           "remaining": 351,
           "streak": 6,
-          "rank": 14
+          "rank": 16
         }
       ],
       "f9671085fc237b29a1e940ed2d264adabbf88c8e38dd863820a9291256c265e4": [
@@ -896,7 +896,7 @@ window.SEOYUL = {
           "points": 621,
           "remaining": 379,
           "streak": 3,
-          "rank": 15
+          "rank": 17
         }
       ],
       "f4c62813425b9f0dea04d39c931f9b68f09024a895be08c88a377211c4808380": [
@@ -911,19 +911,19 @@ window.SEOYUL = {
       "56b729bb4a9b61701df0b513fc9e9195b3190242f2766ae47f6b447f09bc4d12": [
         {
           "tier": "warm",
-          "points": 1644,
-          "remaining": 1356,
-          "streak": 8,
+          "points": 1995,
+          "remaining": 1005,
+          "streak": 9,
           "rank": 8
         }
       ],
       "4fa0d8d89bc1b1266a0da0a35c1075aed6ba923d5a34a9cd561fca8fe457d15e": [
         {
-          "tier": "first",
-          "points": 873,
-          "remaining": 127,
-          "streak": 2,
-          "rank": 11
+          "tier": "warm",
+          "points": 1109,
+          "remaining": 1891,
+          "streak": 3,
+          "rank": 12
         }
       ],
       "21319a7b6353f323654b1205c07fc3e425333402a1db870080e43b74b9f245c2": [
@@ -938,28 +938,28 @@ window.SEOYUL = {
       "001fdc0c04cdff42067a4c9498826bd0bb81c453e8b4bfd7d6018e2e2f81b0e1": [
         {
           "tier": "warm",
-          "points": 2119,
-          "remaining": 881,
-          "streak": 6,
-          "rank": 6
+          "points": 2514,
+          "remaining": 486,
+          "streak": 7,
+          "rank": 5
         }
       ],
       "951faf5cc1ed69540943ccb76466dfbb34047c7d6eec6a81942db91013e55bf4": [
         {
-          "tier": "first",
-          "points": 741,
-          "remaining": 259,
-          "streak": 1,
-          "rank": 12
+          "tier": "warm",
+          "points": 1303,
+          "remaining": 1697,
+          "streak": 2,
+          "rank": 10
         }
       ],
       "a6fc64b233246ab79f8580f9f1913a8ad47dbdab1aaefc9ad7aba6d0a8e9eb71": [
         {
           "tier": "first",
-          "points": 569,
-          "remaining": 431,
-          "streak": 2,
-          "rank": 16
+          "points": 669,
+          "remaining": 331,
+          "streak": 3,
+          "rank": 15
         }
       ],
       "8582d26affb6928525e4f027c2cb8c081c355e4aa693e87e2afda35d0c4b2210": [
@@ -968,16 +968,16 @@ window.SEOYUL = {
           "points": 674,
           "remaining": 326,
           "streak": 2,
-          "rank": 13
+          "rank": 14
         }
       ],
       "a1f906281a8c2c9ec6f08f9dc1fa5304b8e0f7b0a8257471f896800b232913aa": [
         {
           "tier": "first",
-          "points": 402,
-          "remaining": 598,
-          "streak": 1,
-          "rank": 18
+          "points": 682,
+          "remaining": 318,
+          "streak": 2,
+          "rank": 13
         }
       ],
       "ef2b69d67b70b5f19dc42066036af26108a1542ed9dba4eb210aa7ce5956eb6d": [
@@ -1004,15 +1004,15 @@ window.SEOYUL = {
           "points": 430,
           "remaining": 570,
           "streak": 2,
-          "rank": 17
+          "rank": 18
         }
       ],
       "a0c1ce770285f0f91f77d1a59054eebcd2ca8a33adc8626930908d0cb35821d0": [
         {
           "tier": "first",
-          "points": 105,
-          "remaining": 895,
-          "streak": 1,
+          "points": 131,
+          "remaining": 869,
+          "streak": 2,
           "rank": 24
         }
       ],
@@ -1141,7 +1141,7 @@ window.SEOYUL = {
       {
         "type": "캐스트",
         "stage": "작업 중",
-        "count": 4
+        "count": 2
       },
       {
         "type": "서율로그",
@@ -1158,36 +1158,20 @@ window.SEOYUL = {
       },
       {
         "type": "캐스트",
-        "title": "요청 캐스트",
-        "stage": "작업 중",
-        "dueAt": "2026-12-31",
-        "dueText": "12월 말까지",
-        "excuse": "대충 구운 건 못 내놓는 병이 있어서… 네 번째 반죽 중이니 조금만 기다려 주세요 🍪",
-        "nickname": "𝙨𝙪𝙞𝙩𝙛𝙞𝙩"
-      },
-      {
-        "type": "캐스트",
-        "title": "플랜2+ 낭독 캐스트 (10월)",
-        "stage": "작업 중",
-        "dueAt": "2026-12-31",
-        "dueText": "12월 말까지",
-        "excuse": "대충 구운 건 못 내놓는 병이 있어서… 네 번째 반죽 중이니 조금만 기다려 주세요 🍪"
-      },
-      {
-        "type": "캐스트",
-        "title": "플랜2+ 낭독 캐스트 (11월)",
-        "stage": "작업 중",
-        "dueAt": "2026-12-31",
-        "dueText": "12월 말까지",
-        "excuse": "대충 구운 건 못 내놓는 병이 있어서… 네 번째 반죽 중이니 조금만 기다려 주세요 🍪"
-      },
-      {
-        "type": "캐스트",
         "title": "플랜2+ 낭독 캐스트 (12월)",
         "stage": "작업 중",
         "dueAt": "2026-12-31",
         "dueText": "12월 말까지",
         "excuse": "대충 구운 건 못 내놓는 병이 있어서… 네 번째 반죽 중이니 조금만 기다려 주세요 🍪"
+      },
+      {
+        "type": "캐스트",
+        "title": "요청 캐스트",
+        "stage": "작업 중",
+        "dueAt": "2027-01-31",
+        "dueText": "1월 말까지",
+        "excuse": "대충 구운 건 못 내놓는 병이 있어서… 네 번째 반죽 중이니 조금만 기다려 주세요 🍪",
+        "nickname": "𝙨𝙪𝙞𝙩𝙛𝙞𝙩"
       },
       {
         "type": "서율로그",
@@ -1201,22 +1185,12 @@ window.SEOYUL = {
       {
         "date": "2026-12-31",
         "type": "캐스트",
-        "title": "요청 캐스트"
-      },
-      {
-        "date": "2026-12-31",
-        "type": "캐스트",
-        "title": "플랜2+ 낭독 캐스트 (10월)"
-      },
-      {
-        "date": "2026-12-31",
-        "type": "캐스트",
-        "title": "플랜2+ 낭독 캐스트 (11월)"
-      },
-      {
-        "date": "2026-12-31",
-        "type": "캐스트",
         "title": "플랜2+ 낭독 캐스트 (12월)"
+      },
+      {
+        "date": "2027-01-31",
+        "type": "캐스트",
+        "title": "요청 캐스트"
       }
     ]
   },
