@@ -488,10 +488,18 @@
   .first-visit .fv-text{flex:1 1 260px;min-width:0}
   .first-visit h3{font-family:var(--title);font-size:19px;margin-bottom:4px}
   .first-visit p{color:#5b5568;font-size:14px}
-  /* 2400일 카드(site.js renderAnniversary): 첫 화면 글 아래, 처음 온 분 카드와 같은 테두리. 결과는 칸마다 한 묶음(넓으면 나란히) */
-  .anniv{position:relative;margin-top:26px;padding:20px 22px 18px;border-radius:18px;background:linear-gradient(130deg,#f4effd,#e6f4f3);box-shadow:0 14px 36px rgba(139,111,209,.18);max-width:520px}
+  /* 2400일 카드(site.js renderAnniversary): 오늘 방송 한 줄 자리(스푼 프로필 · 서율로그 버튼 위), 처음 온 분 카드와 같은 테두리. 결과는 칸마다 한 묶음(넓으면 나란히) */
+  .anniv{position:relative;margin-top:22px;padding:20px 22px 18px;border-radius:18px;background:linear-gradient(130deg,#f4effd,#e6f4f3);box-shadow:0 14px 36px rgba(139,111,209,.18);max-width:520px}
   .anniv::before{content:'';position:absolute;inset:0;border-radius:18px;padding:1.5px;background:linear-gradient(120deg,var(--purple),var(--mint));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .anv-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
   .anv-date{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--mint);font-weight:700}
+  .anv-today{font-size:12.5px;font-weight:700;color:#563c9e}
+  .anv-quiz{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .anv-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:22px;background:linear-gradient(120deg,var(--purple),var(--mint));color:#fff;font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:0 6px 16px rgba(139,111,209,.25)}
+  .anv-btn:hover{filter:brightness(1.05)}
+  .anv-btn.off{background:#ece7f6;color:#7a7290;box-shadow:none}
+  .anv-dl{font-size:13px;font-weight:700;color:var(--purple-deep)}
+  .anv-after{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--ink)}
   .anv-title{font-family:var(--title);font-size:24px;line-height:1.3;margin:2px 0 12px;color:var(--purple-deep)}
   .anv-items{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
   .anv-items li{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 6px;border-radius:20px;background:#fff;border:1px solid #e2daf8;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
