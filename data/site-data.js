@@ -381,6 +381,9 @@ window.SEOYUL = {
         "name": "서 동 주",
         "tag": "내 마법사",
         "note": "동주의 모든 발자국에서 느껴지는 섬세함에 나는 항상 감동하곤 해요,\n척하면 척이라는 말 밖엔 :)"
+      },
+      "2026-12-22": {
+        "name": "greed"
       }
     },
     "heart": {
@@ -466,6 +469,11 @@ window.SEOYUL = {
       },
       "2026-12-21": {
         "name": "서 동 주"
+      },
+      "2026-12-22": {
+        "name": "호 라",
+        "tag": "서율 방송의 기둥",
+        "note": "고매 소매넣기 하길 너무 잘했지, 감동 1,018배!"
       }
     }
   },
@@ -489,11 +497,15 @@ window.SEOYUL = {
       },
       {
         "season": "연말연시",
-        "image": "assets/firstspoon/2026-12-22_kakaotalk-20261222-10215_619ff5.jpg"
+        "image": "assets/firstspoon/2026-12-22_kakaotalk-20261223-02120_73697f.jpg"
       }
     ]
   },
   "archive": [
+    {
+      "image": "assets/archive/2026-12-22_kakaotalk-20261223-02081_120f1b.jpg",
+      "label": "12/22"
+    },
     {
       "image": "assets/archive/2026-12-22_kakaotalk-20261222-10214_5095c8.jpg",
       "label": "12/21"
@@ -639,7 +651,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-22T16:21:37.180Z",
+  "updatedAt": "2026-12-22T17:15:25.689Z",
   "guide": {
     "items": [
       {
@@ -714,7 +726,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-22T16:21:37.172Z",
+    "updatedAt": "2026-12-22T17:15:25.681Z",
     "season": {
       "id": "2026-11",
       "number": 0,
