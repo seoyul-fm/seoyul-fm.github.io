@@ -155,9 +155,17 @@
   // data/site-data.js 가 window.SEOYUL 을 채웁니다. 없으면 아래 기본값으로 폴백합니다.
   const DATA = window.SEOYUL || {};
   const META = DATA.meta || {};
-  // 2400일 카드가 켜져 있나(사이트 데이터 anniversary). 켜져 있으면 HOME 에서: 카드가 오늘 방송 한 줄 자리에 오고(한 줄은 카드 안 작은 글로),
-  // 율무가 먼저 거는 튜토리얼 초대 말과 처음 온 분 카드는 안 떠요(2026-12-22 DJ). 율무를 누르면 지금처럼 말해요.
+  // 2400일 카드가 켜져 있나(사이트 데이터 anniversary). 켜져 있으면 HOME 에서 처음 온 분 카드는 안 떠요(2026-12-22 DJ).
+  // (율무가 HOME 에서 먼저 거는 튜토리얼 초대 말은 2026-12-23 DJ 결정으로 아예 없어졌어요.)
   const ANNIV_ON = PAGE === 'home' && !!(DATA.anniversary && typeof DATA.anniversary === 'object' && DATA.anniversary.title);
+  // 카드가 오늘 방송 한 줄 자리를 차지하는 건 카드 날짜 당일(이 브라우저 날짜) + 결과가 아직 없을 때만(2026-12-23 DJ).
+  // 다른 날이거나 결과가 공개되면 오늘 방송 한 줄은 그대로 보이고, 카드는 스푼 프로필 · 서율로그 버튼 아래로 가요.
+  const ANNIV_IN_PILL = ANNIV_ON && (() => {
+    const A = DATA.anniversary, R = (A.results && typeof A.results === 'object') ? A.results : {};
+    const has = (arr) => Array.isArray(arr) && arr.some(x => x && (String(x.name || '').trim() || has(x.picks)));
+    const n = new Date(), iso = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+    return A.date === iso && !(has(R.exam) || has(R.awards) || has(R.draws));
+  })();
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const resolveUrl = (u) => (u === '@subscribeUrl')
     ? (META.subscribeUrl || 'https://www.spooncast.net/kr/channel/5894715/tab/home?plan=0')
@@ -1322,7 +1330,7 @@
 
   // ===== 오늘 방송 한 줄 (HOME #todayLine) =====
   // 스케줄 달력과 같은 방법으로 오늘을 정해요: 그날 이벤트(휴방 · 시간 변경 포함) → 없으면 정규 요일이면 정규, 아니면 휴방
-  // 2400일 카드가 켜져 있으면 한 줄은 숨기고, 같은 내용을 짧게(이벤트 이름 없이, 예: '오늘 밤 11시, 정규 방송') 카드 안에 넣어요(TODAY_SHORT)
+  // 2400일 카드 날짜 당일(결과 공개 전, ANNIV_IN_PILL)에는 한 줄은 숨기고, 같은 내용을 짧게(이벤트 이름 없이, 예: '오늘 밤 11시, 정규 방송') 카드 안에 넣어요(TODAY_SHORT)
   let TODAY_SHORT = '';
   (function renderTodayLine() {
     const el = document.getElementById('todayLine');
@@ -1347,14 +1355,15 @@
     else if (!text && unpublished) text = '오늘 방송은 아직 정해지지 않았어요. 스푼 공지를 봐 주세요';
     if (!short && unpublished) short = '오늘 방송은 아직 정해지지 않았어요. 스푼 공지를 봐 주세요';
     if (bday) { text += (text ? ' · ' : '') + `${bday.name || ''} 생일이에요`; short += (short ? ' · ' : '') + `${bday.name || ''} 생일이에요`; }
-    if (ANNIV_ON) { TODAY_SHORT = short; el.remove(); return; }
+    if (ANNIV_IN_PILL) { TODAY_SHORT = short; el.remove(); return; }
     if (!text) { el.remove(); return; }
     el.innerHTML = `<span aria-hidden="true">${bday ? '🎂' : '🌙'}</span> ${esc(text)}`;
   })();
 
   // ===== 2400일 카드 (HOME #anniv, 2026-12-22 방송) =====
   // 컨트롤 센터 🌐 웹페이지 › 2400일 카드에서 '홈에 2400일 카드 보이기'를 켰을 때만 사이트 데이터에 anniversary 가 있어요. 없으면 자리째 없애요.
-  // 자리: 오늘 방송 한 줄(#todayLine) 자리(index.html 에서 스푼 프로필 · 서율로그 버튼 위). 한 줄은 숨기고 그 내용을 날짜 옆 작은 글로 넣어요.
+  // 자리: 카드 날짜 당일(결과 공개 전, ANNIV_IN_PILL)에는 오늘 방송 한 줄(#todayLine) 자리(index.html 에서 스푼 프로필 · 서율로그 버튼 위). 한 줄은 숨기고 그 내용을 날짜 옆 작은 글로 넣어요.
+  //   그 밖에는(다음 날 · 결과 공개 뒤) 오늘 방송 한 줄은 그대로 두고 카드를 버튼 아래로 옮겨요. 결과가 공개되면 덕력고사 버튼 · 마감 글 · 오늘 방송 글 없이 날짜 · 제목 · 결과만.
   // 위: 날짜 · 오늘 방송 · 제목 · 서율 덕력고사 링크 버튼(새 창) + 마감 글(예 '오늘 19시 마감'). 링크 · 마감은 컨트롤 센터에서 고쳐요(quiz).
   //   마감 시각(quiz.deadlineAt, 한국 시간 기준 ms)이 지나면(이 브라우저 시계) 버튼은 링크 없는 '덕력고사 마감' + '결과는 오늘 방송에서 함께 열어봐요'.
   //   열어 둔 채 마감 시각이 되면 그때 바뀌어요. (2026-12-22 DJ: 이미지 게임 · 어워즈 칩은 빼고, 폼 링크를 넣음)
@@ -1384,20 +1393,24 @@
     // 제목 뒤 🎉 하나(2026-12-22 DJ). 마지막 낱말과 🎉 는 한 덩어리(줄바꿈 안 함)라 휴대폰에서도 같은 줄에 붙어요
     const tw = String(A.title).trim(), ti = tw.lastIndexOf(' ');
     const titleHtml = (ti > 0 ? esc(tw.slice(0, ti)) + ' ' : '') + `<span class="anv-nw">${esc(ti > 0 ? tw.slice(ti + 1) : tw)} 🎉</span>`;
+    // 결과가 공개되면(2026-12-23) 덕력고사 버튼 · 마감 글 · 오늘 방송 글은 빼고 날짜 · 제목 · 결과만 보여요(다음 날 봐도 '오늘'이 안 나와요)
+    const done = groups.length > 0;
     const draw = () => {
       const closed = !!qAt && Date.now() >= qAt;
       const label = Q ? String(Q.label || '서율 덕력고사') : '';
-      const quiz = !Q ? ''
+      const quiz = (!Q || done) ? ''
         : (!closed && qUrl)
           ? `<div class="anv-quiz"><a class="anv-btn" href="${esc(qUrl)}" target="_blank" rel="noopener" data-track="anniv-quiz">${esc(label)} <span aria-hidden="true">↗</span></a>${Q.deadlineText ? `<span class="anv-dl">${esc(Q.deadlineText)}</span>` : ''}</div>`
-          : `<div class="anv-quiz"><span class="anv-btn off">덕력고사 마감</span></div>${groups.length ? '' : '<p class="anv-after">결과는 오늘 방송에서 함께 열어봐요</p>'}`;
-      el.innerHTML = `<div class="anv-top">${dm ? `<span class="anv-date">${Number(dm[1])}월 ${Number(dm[2])}일</span>` : ''}${TODAY_SHORT ? `<span class="anv-today">${esc(TODAY_SHORT)}</span>` : ''}</div>`
+          : `<div class="anv-quiz"><span class="anv-btn off">덕력고사 마감</span></div>${groups.length || !ANNIV_IN_PILL ? '' : '<p class="anv-after">결과는 오늘 방송에서 함께 열어봐요</p>'}`;
+      el.innerHTML = `<div class="anv-top">${dm ? `<span class="anv-date">${Number(dm[1])}월 ${Number(dm[2])}일</span>` : ''}${TODAY_SHORT && !done ? `<span class="anv-today">${esc(TODAY_SHORT)}</span>` : ''}</div>`
         + `<h3 class="anv-title">${titleHtml}</h3>`
         + quiz
         + (groups.length ? `<div class="anv-res">${groups.join('')}</div>` : '');
       return closed;
     };
     const closed = draw();
+    // 카드 날짜 당일(결과 공개 전)이 아니면 오늘 방송 한 줄이 제자리에 보이고, 카드는 스푼 프로필 · 서율로그 버튼 아래로 가요
+    if (!ANNIV_IN_PILL) { const cta = el.parentNode && el.parentNode.querySelector('.cta'); if (cta) cta.after(el); }
     el.hidden = false;
     // 열어 둔 채 마감 시각이 되면 다시 그려요(하루 안일 때만)
     if (!closed && qAt && qAt - Date.now() < 86400000) setTimeout(draw, Math.max(0, qAt - Date.now()) + 500);
@@ -1763,13 +1776,13 @@
 
   // ===== 율무 안내 캐릭터 (여섯 페이지 공통, 화면 오른쪽 아래) =====
   // 나비처럼 날갯짓하며 둥실 떠 있고, 스크롤하면 살짝 늦게 따라와요. 페이지를 넘겨도 같은 자리에 날아와요. 크기는 PC 104px(761~1199px 는 80px) · 휴대폰 52px(site.css).
-  // 튜토리얼 전: 기본 율무(처음 오셨나요?에서는 요정). 누르면 튜토리얼로 초대해요. HOME 에서는 1.2초 뒤 먼저 말을 걸어요('다음에'를 누르면 이번 방문 동안은 먼저 말을 걸지 않아요).
+  // 튜토리얼 전: 기본 율무(처음 오셨나요?에서는 요정). HOME 이 아닌 페이지에서 누르면 튜토리얼로 초대해요. HOME 에서는 먼저 말을 걸지 않아요(2026-12-23 DJ, 아래 HOME 바로 가기).
   // 튜토리얼 중(처음 오셨나요?): 화면 가운데 칸마다 한마디(6초 뒤 닫혀요). 별을 다 모으면 축하 + 이번 주 비밀 단어(마일리지 공개 + 단어가 있을 때만). 비밀 단어는 이 완료 말에서만 알려 줘요.
   // 튜토리얼 뒤(seoyul.tutorialDone = 1): 페이지마다 다른 모습. 누르면 그 페이지에서 자주 묻는 질문(2~4개)이 뜨고, 질문을 누르면 한두 문장 답 + 갈 곳이 있으면 '보러 가기'.
   //   질문 · 답은 서율님이 확인한 글(2026-12-18, spoon-bot/.agents/tasks/yulmu-faq/faq-draft.md) 그대로예요. 꺼진 기능 · 없는 칸 · 없는 공지의 질문은 안 보여요.
-  // HOME 은 질문 대신 바로 가기(2026-12-19 서율님, 튜토리얼 뒤): 누르면 말풍선 없이 율무 바로 위에 작은 버튼(스케줄 · 오늘의 MVP · 제작 공방 · 아카이브)만 세로로 떠요.
+  // HOME 은 질문 대신 바로 가기(2026-12-19 서율님, 2026-12-23 부터 튜토리얼 전에도): 누르면 말풍선 없이 율무 바로 위에 작은 버튼(스케줄 · 오늘의 MVP · 제작 공방 · 아카이브)만 세로로 떠요.
   //   버튼을 누르면 그 칸으로 가서 잠깐 빛나고 버튼이 닫혀요. 율무를 다시 누르거나 바깥을 눌러도 닫혀요. 안 보이는 칸(예: 제작 공방 비공개)의 버튼은 없어요.
-  //   맨 위 작은 '×'(율무 숨기기)가 다른 페이지의 '숨기기'와 같아요. 튜토리얼 전에는 HOME 도 다른 페이지처럼 튜토리얼 초대(처음 1.2초 뒤 초대도 그대로).
+  //   맨 위 작은 '×'(율무 숨기기)가 다른 페이지의 '숨기기'와 같아요.
   // PC(761px 이상): 말 없이 페이지를 열고 2.6초 뒤, 그 뒤 45초마다 한 번 폴짝(페이지마다 최대 세 번). 말풍선이 열려 있으면 건너뛰고, '움직임 줄이기' 설정이면 안 움직여요.
   // 숨기기 → 이 브라우저에 기억(seoyul.yulmu = off)하고 페이지 맨 아래에 '🌱 율무 부르기' 버튼. 누르면 다시 와요(seoyul.yulmu = on).
   //   처음 오셨나요?에서 별을 다 모았고 단어가 있으면 끝 상자(HOME으로 위)에도 '🌱 율무 부르기'가 생겨요. 누르면 율무가 와서 바로 완료 말(단어)을 해요.
@@ -1949,8 +1962,8 @@
     }
     function tap() {
       if (PAGE === 'guide' && !isDone()) return say({ lines: [STOP_LINES[curStop] || heroLine()], acts: ['hide'] });
+      if (PAGE === 'home') return showJump(); // HOME 은 튜토리얼 전이어도 바로 가기(2026-12-23 DJ)
       if (!isDone()) return say(INVITE);
-      if (PAGE === 'home') return showJump();
       donePending = false;
       showFaq();
     }
@@ -2123,10 +2136,7 @@
 
     // 업데이트 소식 창이 떠 있으면 저절로 뜨는 말은 창을 닫은 뒤에 시작해요(창 위에 겹치지 않게)
     const afterUpdates = (fn) => { if (UPD_OPEN) document.addEventListener('seoyul:updates-closed', fn, { once: true }); else fn(); };
-    // 2400일 카드가 켜져 있으면(ANNIV_ON) HOME 에서 먼저 거는 초대 말은 안 해요. 율무를 누르면 지금처럼 초대해요
-    if (PAGE === 'home' && !ANNIV_ON && !isDone() && SS.get(LATER) !== '1') {
-      afterUpdates(() => setTimeout(() => { if (wrap && !wrap.classList.contains('open')) { hop(); say(INVITE); } }, 1200));
-    }
+    // HOME 에서 먼저 거는 튜토리얼 초대 말은 없어요(2026-12-23 DJ: 누구에게나, 카드와 상관없이). 튜토리얼은 위 메뉴의 처음 오셨나요?에서
     if (PAGE === 'guide') {
       // 별을 다 모으면(이 페이지에서 막 끝났을 때) 축하 + 단어. 율무를 숨겨 두었으면 끝 상자에 '율무 부르기'
       document.addEventListener('seoyul:tutorial-done', () => { if (wrap) { hop(); sayDone(); } else endCall(); });
