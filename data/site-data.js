@@ -376,6 +376,11 @@ window.SEOYUL = {
       },
       "2026-12-20": {
         "status": "off"
+      },
+      "2026-12-21": {
+        "name": "서 동 주",
+        "tag": "내 마법사",
+        "note": "동주의 모든 발자국에서 느껴지는 섬세함에 나는 항상 감동하곤 해요,\n척하면 척이라는 말 밖엔 :)"
       }
     },
     "heart": {
@@ -458,6 +463,9 @@ window.SEOYUL = {
       },
       "2026-12-20": {
         "status": "off"
+      },
+      "2026-12-21": {
+        "name": "서 동 주"
       }
     }
   },
@@ -481,7 +489,7 @@ window.SEOYUL = {
       },
       {
         "season": "연말연시",
-        "image": "assets/firstspoon/2026-12-21_kakaotalk-20261221-14432_d7db3f.jpg"
+        "image": "assets/firstspoon/2026-12-22_kakaotalk-20261222-10215_619ff5.jpg"
       }
     ]
   },
@@ -627,7 +635,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-21T16:26:16.375Z",
+  "updatedAt": "2026-12-22T03:23:50.410Z",
   "guide": {
     "items": [
       {
@@ -702,7 +710,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-21T16:26:16.368Z",
+    "updatedAt": "2026-12-22T03:23:50.402Z",
     "season": {
       "id": "2026-11",
       "number": 0,
