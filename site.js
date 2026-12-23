@@ -1408,12 +1408,34 @@
         + (groups.length ? `<div class="anv-res">${groups.join('')}</div>` : '');
       return closed;
     };
+    // 결과 줄 맞춤(2026-12-23 DJ, 휴대폰에서 '1등' · '연속 출석왕' · 선물 이름이 두 줄로 나뉘던 것):
+    // 이름(등수 · 상 · 선물)은 줄바꿈 없이 한 줄. 네 묶음 모두 같은 이름 칸 너비(--anv-kw)라 닉네임이 같은 세로줄에 서요.
+    // 다 한 줄에 들어가면 가장 긴 이름에 맞추고, 안 들어가면 긴 이름부터 한 줄을 통째로 쓰고(anv-st) 닉네임은 다음 줄 같은 세로줄로 내려가요.
+    const fit = () => {
+      const res = el.querySelector('.anv-res');
+      if (!res) return;
+      const lis = [...res.querySelectorAll('li')];
+      lis.forEach(li => li.classList.remove('anv-st'));
+      const W = Math.min(...[...res.querySelectorAll('.anv-g ul')].map(u => u.clientWidth));
+      res.classList.add('anv-ms');
+      const wOf = (x) => { const r = document.createRange(); r.selectNodeContents(x); return Math.ceil(r.getBoundingClientRect().width); };
+      const rows = lis.map(li => ({ li, k: wOf(li.querySelector('.anv-k')), n: wOf(li.querySelector('.anv-n')) }));
+      res.classList.remove('anv-ms');
+      const GAP = 10;
+      let keep = rows.slice().sort((a, b) => b.k - a.k);
+      while (keep.length > 1 && keep[0].k + GAP + Math.max(...keep.map(r => r.n)) > W) keep[0].li.classList.add('anv-st'), keep.shift();
+      res.style.setProperty('--anv-kw', (keep.length ? keep[0].k : 0) + 'px');
+    };
     const closed = draw();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    let fitRaf = 0;
+    window.addEventListener('resize', () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fit); });
     // 카드 날짜 당일(결과 공개 전)이 아니면 오늘 방송 한 줄이 제자리에 보이고, 카드는 스푼 프로필 · 서율로그 버튼 아래로 가요
     if (!ANNIV_IN_PILL) { const cta = el.parentNode && el.parentNode.querySelector('.cta'); if (cta) cta.after(el); }
     el.hidden = false;
+    fit();
     // 열어 둔 채 마감 시각이 되면 다시 그려요(하루 안일 때만)
-    if (!closed && qAt && qAt - Date.now() < 86400000) setTimeout(draw, Math.max(0, qAt - Date.now()) + 500);
+    if (!closed && qAt && qAt - Date.now() < 86400000) setTimeout(() => { draw(); fit(); }, Math.max(0, qAt - Date.now()) + 500);
   })();
 
   // ===== 업데이트 소식 창 (모든 페이지) =====
