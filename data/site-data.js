@@ -652,7 +652,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-23T01:21:29.008Z",
+  "updatedAt": "2026-12-23T01:23:33.107Z",
   "guide": {
     "items": [
       {
@@ -727,7 +727,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-23T01:21:28.991Z",
+    "updatedAt": "2026-12-23T01:23:33.081Z",
     "season": {
       "id": "2026-11",
       "number": 0,
@@ -1398,6 +1398,52 @@ window.SEOYUL = {
           "id": "streak",
           "label": "연속 출석왕",
           "name": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩"
+        }
+      ],
+      "draws": [
+        {
+          "id": "gift",
+          "label": "기프티콘 추첨",
+          "picks": [
+            {
+              "item": "스타벅스 5천원",
+              "name": "서 동 주"
+            },
+            {
+              "item": "올리브영 1만원",
+              "name": "chin"
+            },
+            {
+              "item": "치킨",
+              "name": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩"
+            },
+            {
+              "item": "배민 5만원",
+              "name": "𝙷𝚘𝚛𝚊 𐴑ꯦ"
+            },
+            {
+              "item": "쿠팡 기프트카드 5만원",
+              "name": "ᴄʜɪɴ"
+            }
+          ]
+        },
+        {
+          "id": "special",
+          "label": "특별 선물 추첨",
+          "picks": [
+            {
+              "item": "2400일 한정판 손그림 프로필",
+              "name": "chin"
+            },
+            {
+              "item": "손편지",
+              "name": "서 동 주"
+            },
+            {
+              "item": "희귀 룰렛템",
+              "name": "𝙷𝚘𝚛𝚊 𐴑ꯦ"
+            }
+          ]
         }
       ]
     }
