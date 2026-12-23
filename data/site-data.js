@@ -652,7 +652,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-23T01:23:33.107Z",
+  "updatedAt": "2026-12-23T03:53:16.265Z",
   "guide": {
     "items": [
       {
@@ -727,7 +727,7 @@ window.SEOYUL = {
     }
   ],
   "mileage": {
-    "updatedAt": "2026-12-23T01:23:33.081Z",
+    "updatedAt": "2026-12-23T03:53:16.232Z",
     "season": {
       "id": "2026-11",
       "number": 0,
