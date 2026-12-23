@@ -18,3 +18,7 @@ data/*.tmp-*
 Thumbs.db
 desktop.ini
 .DS_Store
+# 이 폴더는 전부 공개돼요. 방송 메모·개인 메모·작업 기록은 절대 여기에 두지 마세요.
+# (비공개 메모는 spoon-bot\.agents\tasks\broadcast-notes\private\ 에 둬요)
+.agents/
+*.txt
