@@ -503,7 +503,7 @@ window.SEOYUL = {
       },
       {
         "season": "연말연시",
-        "image": "assets/firstspoon/2026-12-22_kakaotalk-20261223-02120_73697f.jpg"
+        "image": "assets/firstspoon/2026-12-25_year-end-s4.jpg"
       }
     ]
   },
@@ -657,7 +657,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-24T16:20:08.479Z",
+  "updatedAt": "2026-12-24T16:38:17.404Z",
   "guide": {
     "items": [
       {
