@@ -652,7 +652,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-23T04:10:19.805Z",
+  "updatedAt": "2026-12-24T15:00:04.982Z",
   "guide": {
     "items": [
       {
@@ -720,14 +720,9 @@ window.SEOYUL = {
     "workshop": true,
     "menuBoard": true
   },
-  "botEvents": [
-    {
-      "date": "2026-12-22",
-      "name": "서율 2400 DAY 🎉"
-    }
-  ],
+  "botEvents": [],
   "mileage": {
-    "updatedAt": "2026-12-23T04:10:19.789Z",
+    "updatedAt": "2026-12-24T15:00:04.974Z",
     "season": {
       "id": "2026-11",
       "number": 0,
@@ -788,17 +783,17 @@ window.SEOYUL = {
     "ranking": [
       {
         "nickname": "서  동  주",
-        "points": 3668,
+        "points": 3931,
         "tier": "cozy"
       },
       {
         "nickname": "ᴄʜɪɴ",
-        "points": 3227,
+        "points": 3348,
         "tier": "cozy"
       },
       {
         "nickname": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩",
-        "points": 3013,
+        "points": 3157,
         "tier": "cozy"
       },
       {
@@ -808,7 +803,7 @@ window.SEOYUL = {
       },
       {
         "nickname": "썬 냠",
-        "points": 2514,
+        "points": 2700,
         "tier": "warm"
       }
     ],
@@ -816,18 +811,18 @@ window.SEOYUL = {
       "32089ef509a284f4032f968e4d698e78ad0c5ac774ce44797cb5ac292e07a441": [
         {
           "tier": "cozy",
-          "points": 3013,
-          "remaining": 2987,
-          "streak": 10,
+          "points": 3157,
+          "remaining": 2843,
+          "streak": 11,
           "rank": 3
         }
       ],
       "8535a38ad1a6a4e59ab9d93269627bf211177d96c208ce2472dc6fb6783699b0": [
         {
           "tier": "warm",
-          "points": 1183,
-          "remaining": 1817,
-          "streak": 1,
+          "points": 1238,
+          "remaining": 1762,
+          "streak": 2,
           "rank": 11
         }
       ],
@@ -852,18 +847,18 @@ window.SEOYUL = {
       "1571a8406a0eaece47e89521fce242abd36e0ac2081061be2b51ca92a6cded25": [
         {
           "tier": "cozy",
-          "points": 3668,
-          "remaining": 2332,
-          "streak": 6,
+          "points": 3931,
+          "remaining": 2069,
+          "streak": 7,
           "rank": 1
         }
       ],
       "53a17036797974d37fceb2d7d1de25b2ac03e930ace7eecd9ae321a647c2282e": [
         {
           "tier": "cozy",
-          "points": 3227,
-          "remaining": 2773,
-          "streak": 10,
+          "points": 3348,
+          "remaining": 2652,
+          "streak": 11,
           "rank": 2
         }
       ],
@@ -888,9 +883,9 @@ window.SEOYUL = {
       "61a98ea5a6a58bc00b3206171d5137bac3b9003c9b9cc3d3b0b38e61019d2018": [
         {
           "tier": "warm",
-          "points": 2214,
-          "remaining": 786,
-          "streak": 6,
+          "points": 2351,
+          "remaining": 649,
+          "streak": 7,
           "rank": 7
         }
       ],
@@ -951,9 +946,9 @@ window.SEOYUL = {
       "001fdc0c04cdff42067a4c9498826bd0bb81c453e8b4bfd7d6018e2e2f81b0e1": [
         {
           "tier": "warm",
-          "points": 2514,
-          "remaining": 486,
-          "streak": 7,
+          "points": 2700,
+          "remaining": 300,
+          "streak": 8,
           "rank": 5
         }
       ],
@@ -1353,53 +1348,5 @@ window.SEOYUL = {
         "desc": "오늘의 MVP(스푼 · 좋아요 · 채팅왕) 1등 이름을 발표해요"
       }
     ]
-  },
-  "anniversary": {
-    "title": "함께한 지 2400일",
-    "date": "2026-12-22",
-    "quiz": {
-      "label": "서율 덕력고사",
-      "url": "https://naver.me/FDcPKPHX",
-      "deadlineAt": 1797933600000,
-      "deadlineText": "오늘 19시 마감"
-    },
-    "results": {
-      "exam": [
-        {
-          "rank": 1,
-          "name": "ᴄʜɪɴ"
-        },
-        {
-          "rank": 2,
-          "name": "브람스"
-        },
-        {
-          "rank": 3,
-          "name": "차다연"
-        }
-      ],
-      "awards": [
-        {
-          "id": "spoon",
-          "label": "스푼 MVP",
-          "name": "서 동 주"
-        },
-        {
-          "id": "heart",
-          "label": "하트 MVP",
-          "name": "𝙷𝚘𝚛𝚊 𐴑ꯦ"
-        },
-        {
-          "id": "listenChat",
-          "label": "채팅왕",
-          "name": "ᴄʜɪɴ"
-        },
-        {
-          "id": "streak",
-          "label": "연속 출석왕",
-          "name": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩"
-        }
-      ]
-    }
   }
 };
