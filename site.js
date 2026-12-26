@@ -3,7 +3,7 @@
   // (예전 기록 페이지 records.html 은 HOME 의 기록 · 아카이브로 보내 주는 작은 파일이에요. 이 파일을 쓰지 않아요)
   const PAGE = document.body.dataset.page || 'home';
   const PF0 = (window.SEOYUL && window.SEOYUL.publicFeatures) || {};
-  // 상점은 마일리지 공개 + 봇이 보낸 상점이 '교환 가능'(정식 오픈 뒤)일 때만 보여요. 그 전에는 상점 칸 자리에 '1월 공개' 짧은 안내만 있고(품목 · 가격 · 잔액 없음), 상점 보기 버튼은 그 안내로 가요.
+  // 상점은 마일리지 공개 + 봇이 보낸 상점이 '교환 가능'(정식 오픈 뒤)일 때만 보여요. 그 전에는 상점 칸 자리에 '1월 중 공개' 짧은 안내만 있고(품목 · 가격 · 잔액 없음), 상점 보기 버튼은 그 안내로 가요.
   const MI0 = (window.SEOYUL && window.SEOYUL.mileage) || null;
   const SHOP0 = PF0.mileage === true && !!(MI0 && MI0.shop && MI0.shop.open === true);
   const MAILY = (window.SEOYUL && window.SEOYUL.log && /^https:\/\/maily\.so\//.test(String(window.SEOYUL.log.url || ''))) ? window.SEOYUL.log.url : 'https://maily.so/seoyullog';
@@ -20,7 +20,7 @@
   // 예전 한 페이지 시절 주소(#칸 이름) → 새 자리. 봇의 !메뉴판 답이 https://seoyul-fm.github.io/#menuboard 를 알려 줘요.
   // #home · #schedule · #records · #mvp · #workshop · #archive 는 HOME 에 있어서 옮기지 않아요(제작 공방이 공개 전이면 HOME 맨 위에 머물러요).
   // #join(구독 플랜)은 처음 오셨나요?의 더 즐기기로 가요(구독 문을 누르면 플랜 창이 떠요). #log 는 서율로그 페이지로.
-  // 마일리지가 공개 전이면 #mileage · #shop 도 HOME 에 머물러요. 상점이 열리기 전에는 #shop 이 '1월 공개' 안내로 가요.
+  // 마일리지가 공개 전이면 #mileage · #shop 도 HOME 에 머물러요. 상점이 열리기 전에는 #shop 이 '1월 중 공개' 안내로 가요.
   (function oldAnchors() {
     const id = location.hash.slice(1);
     if (PAGE === 'home') {
@@ -99,7 +99,7 @@
   })();
 
   // 베타 기능(마일리지·제작 공방)은 컨트롤 센터 '공개 설정'에서 켠 것만 보여요. 플래그가 없으면 자리째 없애요(섹션 · 빠른 버튼 · 튜토리얼의 별).
-  // 상점(#shop · [data-feature="shop"] 상점 보기 버튼)은 마일리지가 공개되면 남아요. 상점이 열리기 전(SHOP0 아님)에는 #shop 안을 '1월 공개' 안내로 바꿔요.
+  // 상점(#shop · [data-feature="shop"] 상점 보기 버튼)은 마일리지가 공개되면 남아요. 상점이 열리기 전(SHOP0 아님)에는 #shop 안을 '1월 중 공개' 안내로 바꿔요.
   (function hideBetaSections() {
     const ON = { mileage: PF0.mileage === true, workshop: PF0.workshop === true, shop: PF0.mileage === true };
     ['mileage', 'workshop', 'shop'].forEach((id) => {
@@ -115,7 +115,7 @@
       shopSec.innerHTML = '<div class="label">Shop</div><h2>마일리지 상점</h2>'
         + `<div class="mini mi-shop-card mi-shop-lock"><ul class="mi-shop mi-shop-ph" aria-hidden="true">${ph}</ul>`
         + '<div class="mi-lock-cover"><svg class="mi-lock-ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
-        + '<p class="mi-lock-t">마일리지 상점은 1월에 공개될 예정이에요.</p><p class="mi-lock-s">모은 마일리지로 바꿀 수 있는 것들이 열려요.</p></div></div>';
+        + '<p class="mi-lock-t">마일리지 상점은 1월 중 공개돼요.</p><p class="mi-lock-s">모은 마일리지로 바꿀 수 있는 것들이 열려요.</p></div></div>';
     }
   })();
 
@@ -155,17 +155,7 @@
   // data/site-data.js 가 window.SEOYUL 을 채웁니다. 없으면 아래 기본값으로 폴백합니다.
   const DATA = window.SEOYUL || {};
   const META = DATA.meta || {};
-  // 2400일 카드가 켜져 있나(사이트 데이터 anniversary). 켜져 있으면 HOME 에서 처음 온 분 카드는 안 떠요(2026-12-22 DJ).
-  // (율무가 HOME 에서 먼저 거는 튜토리얼 초대 말은 2026-12-23 DJ 결정으로 아예 없어졌어요.)
-  const ANNIV_ON = PAGE === 'home' && !!(DATA.anniversary && typeof DATA.anniversary === 'object' && DATA.anniversary.title);
-  // 카드가 오늘 방송 한 줄 자리를 차지하는 건 카드 날짜 당일(이 브라우저 날짜) + 결과가 아직 없을 때만(2026-12-23 DJ).
-  // 다른 날이거나 결과가 공개되면 오늘 방송 한 줄은 그대로 보이고, 카드는 스푼 프로필 · 서율로그 버튼 아래로 가요.
-  const ANNIV_IN_PILL = ANNIV_ON && (() => {
-    const A = DATA.anniversary, R = (A.results && typeof A.results === 'object') ? A.results : {};
-    const has = (arr) => Array.isArray(arr) && arr.some(x => x && (String(x.name || '').trim() || has(x.picks)));
-    const n = new Date(), iso = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
-    return A.date === iso && !(has(R.exam) || has(R.awards) || has(R.draws));
-  })();
+  // 2400일 카드(사이트 데이터 anniversary)는 2026-12-26 DJ 요청으로 없앴어요. 데이터에 남아 있어도 그리지 않아요.
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const resolveUrl = (u) => (u === '@subscribeUrl')
     ? (META.subscribeUrl || 'https://www.spooncast.net/kr/channel/5894715/tab/home?plan=0')
@@ -379,7 +369,7 @@
       };
     };
     const FALLBACK_SHOP = {
-      status: '1월 오픈 예정', subscriberDiscountPct: 20,
+      status: '1월 중 공개', subscriberDiscountPct: 20,
       items: [
         { name: '신청곡 우선권', price: 200 },
         { name: '입장 인사 커스텀', price: 1000, perSeason: true, subscriberFree: true },
@@ -395,7 +385,7 @@
     const journeyEl = document.getElementById('tierJourney');
     const rankEl = document.getElementById('miRankList');
     const shopListEl = document.getElementById('miShopList');
-    const SHOP_NOTE_CLOSED = '마일리지로 서율의 밤에서 쓸 수 있는 것들. 1월 오픈 · 가격은 바뀔 수 있어요';
+    const SHOP_NOTE_CLOSED = '마일리지로 서율의 밤에서 쓸 수 있는 것들. 1월 중 공개 · 가격은 바뀔 수 있어요';
     if (!seasonEl && !journeyEl && !rankEl && !shopListEl && !document.querySelector('.js-rules-open')) return;
     const accentEl = document.getElementById('mileage') || document.getElementById('tiers');
 
@@ -1330,8 +1320,6 @@
 
   // ===== 오늘 방송 한 줄 (HOME #todayLine) =====
   // 스케줄 달력과 같은 방법으로 오늘을 정해요: 그날 이벤트(휴방 · 시간 변경 포함) → 없으면 정규 요일이면 정규, 아니면 휴방
-  // 2400일 카드 날짜 당일(결과 공개 전, ANNIV_IN_PILL)에는 한 줄은 숨기고, 같은 내용을 짧게(이벤트 이름 없이, 예: '오늘 밤 11시, 정규 방송') 카드 안에 넣어요(TODAY_SHORT)
-  let TODAY_SHORT = '';
   (function renderTodayLine() {
     const el = document.getElementById('todayLine');
     if (!el) return;
@@ -1350,92 +1338,11 @@
     else if (ev && ev.type === 'off') text = '오늘은 쉬어 가요 (휴방)';
     else if (ev && /미정/.test(String(ev.label || ''))) text = '오늘 방송은 아직 정해지지 않았어요. 스푼 공지를 봐 주세요';
     else if (ev) text = `오늘은 ${ev.label || '이벤트'}${ev.time ? ' · ' + timeKo(ev.time) : ''}`;
-    let short = (ev && ev.type === 'reg') ? `오늘 ${timeKo(ev.time || '23:00')}, 정규 방송` : text;
     if (botEv) text = text ? `${text} · ${botEv}` : `오늘은 ${botEv}`;
     else if (!text && unpublished) text = '오늘 방송은 아직 정해지지 않았어요. 스푼 공지를 봐 주세요';
-    if (!short && unpublished) short = '오늘 방송은 아직 정해지지 않았어요. 스푼 공지를 봐 주세요';
-    if (bday) { text += (text ? ' · ' : '') + `${bday.name || ''} 생일이에요`; short += (short ? ' · ' : '') + `${bday.name || ''} 생일이에요`; }
-    if (ANNIV_IN_PILL) { TODAY_SHORT = short; el.remove(); return; }
+    if (bday) text += (text ? ' · ' : '') + `${bday.name || ''} 생일이에요`;
     if (!text) { el.remove(); return; }
     el.innerHTML = `<span aria-hidden="true">${bday ? '🎂' : '🌙'}</span> ${esc(text)}`;
-  })();
-
-  // ===== 2400일 카드 (HOME #anniv, 2026-12-22 방송) =====
-  // 컨트롤 센터 🌐 웹페이지 › 2400일 카드에서 '홈에 2400일 카드 보이기'를 켰을 때만 사이트 데이터에 anniversary 가 있어요. 없으면 자리째 없애요.
-  // 자리: 카드 날짜 당일(결과 공개 전, ANNIV_IN_PILL)에는 오늘 방송 한 줄(#todayLine) 자리(index.html 에서 스푼 프로필 · 서율로그 버튼 위). 한 줄은 숨기고 그 내용을 날짜 옆 작은 글로 넣어요.
-  //   그 밖에는(다음 날 · 결과 공개 뒤) 오늘 방송 한 줄은 그대로 두고 카드를 버튼 아래로 옮겨요. 결과가 공개되면 덕력고사 버튼 · 마감 글 · 오늘 방송 글 없이 날짜 · 제목 · 결과만.
-  // 위: 날짜 · 오늘 방송 · 제목 · 서율 덕력고사 링크 버튼(새 창) + 마감 글(예 '오늘 19시 마감'). 링크 · 마감은 컨트롤 센터에서 고쳐요(quiz).
-  //   마감 시각(quiz.deadlineAt, 한국 시간 기준 ms)이 지나면(이 브라우저 시계) 버튼은 링크 없는 '덕력고사 마감' + '결과는 오늘 방송에서 함께 열어봐요'.
-  //   열어 둔 채 마감 시각이 되면 그때 바뀌어요. (2026-12-22 DJ: 이미지 게임 · 어워즈 칩은 빼고, 폼 링크를 넣음)
-  // 아래 결과(서율 덕력고사 1~3등 · 오늘의 수상자 · 추첨)는 '결과 공개'를 켜고 적은 것만 와요(이름만, 숫자 · 고유닉 없음). 결과가 있으면 '결과는 …' 글은 빼요.
-  // 마일리지가 비공개면 연속 출석왕(출석 = 마일리지 기능)은 데이터에도 없지만, 여기서도 한 번 더 빼요.
-  (function renderAnniversary() {
-    const el = document.getElementById('anniv');
-    if (!el) return;
-    const A = DATA.anniversary;
-    if (!A || typeof A !== 'object' || !A.title) { el.remove(); return; }
-    const MILEAGE_AWARDS = ['streak'];
-    const dm = String(A.date || '').match(/^\d{4}-(\d{2})-(\d{2})$/);
-    const Q = (A.quiz && typeof A.quiz === 'object') ? A.quiz : null;
-    const qUrl = Q && /^https:\/\//i.test(String(Q.url || '')) ? String(Q.url) : '';
-    const qAt = Q && Number(Q.deadlineAt) > 0 ? Number(Q.deadlineAt) : 0;
-    const R = (A.results && typeof A.results === 'object') ? A.results : {};
-    const named = (arr) => (Array.isArray(arr) ? arr : []).filter(x => x && String(x.name || '').trim());
-    const exam = named(R.exam);
-    const awards = named(R.awards).filter(a => PF0.mileage === true || !MILEAGE_AWARDS.includes(a.id));
-    const draws = (Array.isArray(R.draws) ? R.draws : []).map(d => ({ label: d && d.label, picks: named(d && d.picks) })).filter(d => d.label && d.picks.length);
-    const row = (k, name) => `<li><span class="anv-k">${esc(k)}</span><b class="anv-n">${esc(name)}</b></li>`;
-    const group = (title, rows, cls) => `<div class="anv-g${cls ? ' ' + cls : ''}"><div class="anv-gh">${esc(title)}</div><ul>${rows.join('')}</ul></div>`;
-    const groups = [];
-    if (exam.length) groups.push(group('서율 덕력고사', exam.map(e => row(e.rank + '등', e.name))));
-    if (awards.length) groups.push(group('오늘의 수상자', awards.map(a => row(a.label, a.name))));
-    draws.forEach(d => groups.push(group(d.label, d.picks.map(p => row(p.item, p.name)), 'anv-draw')));
-    // 제목 뒤 🎉 하나(2026-12-22 DJ). 마지막 낱말과 🎉 는 한 덩어리(줄바꿈 안 함)라 휴대폰에서도 같은 줄에 붙어요
-    const tw = String(A.title).trim(), ti = tw.lastIndexOf(' ');
-    const titleHtml = (ti > 0 ? esc(tw.slice(0, ti)) + ' ' : '') + `<span class="anv-nw">${esc(ti > 0 ? tw.slice(ti + 1) : tw)} 🎉</span>`;
-    // 결과가 공개되면(2026-12-23) 덕력고사 버튼 · 마감 글 · 오늘 방송 글은 빼고 날짜 · 제목 · 결과만 보여요(다음 날 봐도 '오늘'이 안 나와요)
-    const done = groups.length > 0;
-    const draw = () => {
-      const closed = !!qAt && Date.now() >= qAt;
-      const label = Q ? String(Q.label || '서율 덕력고사') : '';
-      const quiz = (!Q || done) ? ''
-        : (!closed && qUrl)
-          ? `<div class="anv-quiz"><a class="anv-btn" href="${esc(qUrl)}" target="_blank" rel="noopener" data-track="anniv-quiz">${esc(label)} <span aria-hidden="true">↗</span></a>${Q.deadlineText ? `<span class="anv-dl">${esc(Q.deadlineText)}</span>` : ''}</div>`
-          : `<div class="anv-quiz"><span class="anv-btn off">덕력고사 마감</span></div>${groups.length || !ANNIV_IN_PILL ? '' : '<p class="anv-after">결과는 오늘 방송에서 함께 열어봐요</p>'}`;
-      el.innerHTML = `<div class="anv-top">${dm ? `<span class="anv-date">${Number(dm[1])}월 ${Number(dm[2])}일</span>` : ''}${TODAY_SHORT && !done ? `<span class="anv-today">${esc(TODAY_SHORT)}</span>` : ''}</div>`
-        + `<h3 class="anv-title">${titleHtml}</h3>`
-        + quiz
-        + (groups.length ? `<div class="anv-res">${groups.join('')}</div>` : '');
-      return closed;
-    };
-    // 결과 줄 맞춤(2026-12-23 DJ, 휴대폰에서 '1등' · '연속 출석왕' · 선물 이름이 두 줄로 나뉘던 것):
-    // 이름(등수 · 상 · 선물)은 줄바꿈 없이 한 줄. 네 묶음 모두 같은 이름 칸 너비(--anv-kw)라 닉네임이 같은 세로줄에 서요.
-    // 다 한 줄에 들어가면 가장 긴 이름에 맞추고, 안 들어가면 긴 이름부터 한 줄을 통째로 쓰고(anv-st) 닉네임은 다음 줄 같은 세로줄로 내려가요.
-    const fit = () => {
-      const res = el.querySelector('.anv-res');
-      if (!res) return;
-      const lis = [...res.querySelectorAll('li')];
-      lis.forEach(li => li.classList.remove('anv-st'));
-      const W = Math.min(...[...res.querySelectorAll('.anv-g ul')].map(u => u.clientWidth));
-      res.classList.add('anv-ms');
-      const wOf = (x) => { const r = document.createRange(); r.selectNodeContents(x); return Math.ceil(r.getBoundingClientRect().width); };
-      const rows = lis.map(li => ({ li, k: wOf(li.querySelector('.anv-k')), n: wOf(li.querySelector('.anv-n')) }));
-      res.classList.remove('anv-ms');
-      const GAP = 10;
-      let keep = rows.slice().sort((a, b) => b.k - a.k);
-      while (keep.length > 1 && keep[0].k + GAP + Math.max(...keep.map(r => r.n)) > W) keep[0].li.classList.add('anv-st'), keep.shift();
-      res.style.setProperty('--anv-kw', (keep.length ? keep[0].k : 0) + 'px');
-    };
-    const closed = draw();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    let fitRaf = 0;
-    window.addEventListener('resize', () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fit); });
-    // 카드 날짜 당일(결과 공개 전)이 아니면 오늘 방송 한 줄이 제자리에 보이고, 카드는 스푼 프로필 · 서율로그 버튼 아래로 가요
-    if (!ANNIV_IN_PILL) { const cta = el.parentNode && el.parentNode.querySelector('.cta'); if (cta) cta.after(el); }
-    el.hidden = false;
-    fit();
-    // 열어 둔 채 마감 시각이 되면 다시 그려요(하루 안일 때만)
-    if (!closed && qAt && qAt - Date.now() < 86400000) setTimeout(() => { draw(); fit(); }, Math.max(0, qAt - Date.now()) + 500);
   })();
 
   // ===== 업데이트 소식 창 (모든 페이지) =====
@@ -1489,7 +1396,6 @@
     if (PAGE === 'guide') LS.set('seoyul.seenGuide', '1');
     const card = document.getElementById('firstVisit');
     if (!card) return;
-    if (ANNIV_ON) { card.hidden = true; return; } // 2400일 카드가 켜져 있는 동안은 안 띄워요(본 것으로 적지도 않아요: 카드를 끄면 다시 떠요)
     const show = (on) => { card.hidden = !on; };
     show(LS.get('seoyul.seenGuide') !== '1');
     card.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { LS.set('seoyul.seenGuide', '1'); show(false); }));
@@ -1902,7 +1808,7 @@
       mileage: [
         { q: '마일리지는 어떻게 쌓여요?', a: `방송 채팅에 ${cmd('!체크인')} 한 뒤부터 쌓여요. 무엇으로 몇 점인지는 집계 기준 창에 있어요.`, show: rulesShown, act: 'rules' },
         { q: '내 점수는 어디서 봐요?', a: `닉네임으로 찾으면 시즌 점수와 다음 단계까지 남은 점수가 나와요. 방송 중에는 채팅 ${cmd('!내정보')} 로도 볼 수 있어요 ⭐`, show: () => shown(byId('miSearch')), to: () => byId('miSearch'), focus: 'miSearchInput' },
-        { q: '상점은 언제 열려요?', a: '마일리지 상점은 1월에 공개될 예정이에요. 모은 마일리지로 바꿀 수 있는 것들이 열려요.', show: () => !SHOP0 && shown(byId('shop')), to: () => byId('shop') },
+        { q: '상점은 언제 열려요?', a: '마일리지 상점은 1월 중 공개돼요. 모은 마일리지로 바꿀 수 있는 것들이 열려요.', show: () => !SHOP0 && shown(byId('shop')), to: () => byId('shop') },
         { q: '상점은 어떻게 써요?', a: `바꾸기는 방송 채팅 ${cmd('!상점 항목')} 으로 해요. 하루 한 번 바꿀 수 있고, 써도 시즌 점수와 티어는 줄지 않아요.`, show: () => SHOP0 && shown(byId('shop')), to: () => byId('shop') },
         { q: '시즌이 바뀌면 점수는 어떻게 돼요?', a: seasonLine, show: rulesShown, act: 'rules' }
       ],

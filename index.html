@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=15">
+<link rel="stylesheet" href="./site.css?v=16">
 </head>
-<!-- 🏠 HOME: 첫 화면(스푼 프로필 · 서율로그 버튼) · 오늘 방송 한 줄 · 2400일 카드(켰을 때만) · 처음 온 분 카드(한 번만) · 스케줄 · 기록(오늘의 MVP · 첫 스푼의 주인공) · 제작 공방(공개했을 때만) · 아카이브.
+<!-- 🏠 HOME: 첫 화면(스푼 프로필 · 서율로그 버튼) · 오늘 방송 한 줄 · 처음 온 분 카드(한 번만) · 스케줄 · 기록(오늘의 MVP · 첫 스푼의 주인공) · 제작 공방(공개했을 때만) · 아카이브.
      구독 플랜은 처음 오셨나요?의 구독 문을 누르면 뜨는 창에 있어요. 다른 것은 각자 페이지(site.js 의 NAV) -->
 <body data-page="home">
 
@@ -23,8 +23,6 @@
       <p class="tag" id="heroTag">당신의 하루가 적정 온도로 저물기를.</p>
       <p class="about" id="heroAbout">매일 밤 열한 시, 다정을 채울 라디오<br>여러분과 함께 그리는 여정을 이곳에 기록합니다 🫧</p>
       <p class="today-line" id="todayLine"></p>
-      <!-- 2400일 카드(2026-12-22): 컨트롤 센터 🌐 웹페이지 › 2400일 카드에서 켰을 때만 site.js 가 채워요. 카드 날짜 당일(결과 공개 전)에는 위 오늘 방송 한 줄 대신 이 자리에, 그 밖에는 아래 버튼 다음으로 옮겨요. 꺼져 있으면 자리째 없어요 -->
-      <div class="anniv" id="anniv" hidden></div>
       <div class="cta">
         <span class="cta-pair">
           <a class="btn o" id="heroSpoonLink" href="https://www.spooncast.net/kr/channel/5894715/tab/home" target="_blank" rel="noopener" data-track="hero-spoon">스푼 프로필</a>
@@ -132,6 +130,6 @@
   document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
 document.write('<script src="./data/updates.js?v=' + Date.now() + '"><\/script>');
 </script>
-<script src="./site.js?v=15"></script>
+<script src="./site.js?v=16"></script>
 </body>
 </html>

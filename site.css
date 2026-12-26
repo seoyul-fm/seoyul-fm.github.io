@@ -488,37 +488,6 @@
   .first-visit .fv-text{flex:1 1 260px;min-width:0}
   .first-visit h3{font-family:var(--title);font-size:19px;margin-bottom:4px}
   .first-visit p{color:#5b5568;font-size:14px}
-  /* 2400일 카드(site.js renderAnniversary): 오늘 방송 한 줄 자리(스푼 프로필 · 서율로그 버튼 위), 처음 온 분 카드와 같은 테두리. 결과는 칸마다 한 묶음(넓으면 나란히) */
-  .anniv{position:relative;margin-top:22px;padding:20px 22px 18px;border-radius:18px;background:linear-gradient(130deg,#f4effd,#e6f4f3);box-shadow:0 14px 36px rgba(139,111,209,.18);max-width:520px}
-  .anniv::before{content:'';position:absolute;inset:0;border-radius:18px;padding:1.5px;background:linear-gradient(120deg,var(--purple),var(--mint));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-  .anv-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
-  .anv-date{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--mint);font-weight:700}
-  .anv-nw{white-space:nowrap}
-  .anv-today{font-size:12.5px;font-weight:700;color:#563c9e}
-  .anv-quiz{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-  .anv-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:22px;background:linear-gradient(120deg,var(--purple),var(--mint));color:#fff;font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:0 6px 16px rgba(139,111,209,.25)}
-  .anv-btn:hover{filter:brightness(1.05)}
-  .anv-btn.off{background:#ece7f6;color:#7a7290;box-shadow:none}
-  .anv-dl{font-size:13px;font-weight:700;color:var(--purple-deep)}
-  .anv-after{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--ink)}
-  .anv-title{font-family:var(--title);font-size:24px;line-height:1.3;margin:2px 0 12px;color:var(--purple-deep)}
-  .anv-items{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-  .anv-items li{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 6px;border-radius:20px;background:#fff;border:1px solid #e2daf8;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
-  .anv-items i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(120deg,var(--purple),var(--mint));color:#fff;font-style:normal;font-size:12px}
-  .anv-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed #cfc2f1}
-  .anv-gh{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--purple-deep);margin-bottom:6px}
-  .anv-res{word-break:keep-all}
-  /* 이름 칸 너비 --anv-kw 는 site.js(fit)가 네 묶음 공통으로 재서 넣어요. 이름(등수 · 상 · 선물)은 줄바꿈 없음 */
-  .anv-g ul{list-style:none;display:grid;grid-template-columns:var(--anv-kw,max-content) minmax(0,1fr);gap:4px 10px;align-items:baseline;font-size:14px}
-  .anv-g li{display:contents}
-  .anv-k{min-width:0;color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap}
-  .anv-n{min-width:0;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
-  /* 한 줄에 안 들어가는 긴 선물 이름: 이름이 한 줄을 다 쓰고, 닉네임은 다음 줄 같은 세로줄 */
-  .anv-g li.anv-st .anv-k{grid-column:1/-1;white-space:normal}
-  .anv-g li.anv-st .anv-n{grid-column:2;margin-top:-2px}
-  .anv-ms .anv-g ul{grid-template-columns:max-content max-content}
-  .anv-ms .anv-n{white-space:nowrap}
-  @media(max-width:760px){.anniv{max-width:none;margin-top:22px;padding:18px 16px 16px}.anv-title{font-size:22px}}
   .first-visit .fv-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.7);color:var(--purple-deep);font-size:15px;cursor:pointer}
   .quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
   .quick a{padding:9px 16px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink);box-shadow:0 6px 16px rgba(90,70,140,.05);transition:transform .2s,box-shadow .2s}
