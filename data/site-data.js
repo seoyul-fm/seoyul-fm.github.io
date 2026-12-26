@@ -385,6 +385,15 @@ window.SEOYUL = {
       "2026-12-22": {
         "name": "greed",
         "note": "그리드의 크리스마스 후기를 기다립니다, Merry Christmas :)"
+      },
+      "2026-12-24": {
+        "name": "썬 냠",
+        "tag": "우리 꿈수니",
+        "note": "엠부뿌 없다는 말 듣자마자 달려온 도파민왕 꿈수니,, 메리크리스마스도 함께하자🎄"
+      },
+      "2026-12-25": {
+        "name": "브람스",
+        "note": "람스의 텍사스 TBC를 기다리며 ,,"
       }
     },
     "heart": {
@@ -475,6 +484,9 @@ window.SEOYUL = {
         "name": "호 라",
         "tag": "서율 방송의 기둥",
         "note": "고매 소매넣기 하길 너무 잘했지, 감동 1,018배!"
+      },
+      "2026-12-25": {
+        "name": "CHIN"
       }
     }
   },
@@ -498,7 +510,7 @@ window.SEOYUL = {
       },
       {
         "season": "연말연시",
-        "image": "assets/firstspoon/2026-12-22_kakaotalk-20261223-02120_73697f.jpg"
+        "image": "assets/firstspoon/2026-12-26_year-end-s4.jpg"
       }
     ]
   },
@@ -652,7 +664,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-25T16:16:50.877Z",
+  "updatedAt": "2026-12-26T00:54:36.219Z",
   "guide": {
     "items": [
       {
@@ -1158,7 +1170,7 @@ window.SEOYUL = {
       },
       {
         "type": "서율로그",
-        "stage": "완료",
+        "stage": "작업 중",
         "count": 1
       }
     ],
@@ -1171,11 +1183,10 @@ window.SEOYUL = {
       },
       {
         "type": "캐스트",
-        "title": "플랜2+ 낭독 캐스트 (12월)",
+        "title": "플랜2+ 낭독 캐스트",
         "stage": "작업 중",
-        "dueAt": "2026-12-31",
-        "dueText": "12월 말까지",
-        "excuse": "대충 구운 건 못 내놓는 병이 있어서… 네 번째 반죽 중이니 조금만 기다려 주세요 🍪"
+        "dueAt": "2027-01-31",
+        "dueText": "1월 말까지"
       },
       {
         "type": "캐스트",
@@ -1188,17 +1199,22 @@ window.SEOYUL = {
       },
       {
         "type": "서율로그",
-        "title": "서율로그 12월호",
-        "stage": "완료",
-        "dueAt": "2026-12-05",
-        "dueText": "12월 5일까지"
+        "title": "서율로그 1월호",
+        "stage": "작업 중",
+        "dueAt": "2027-01-05",
+        "dueText": "1월 5일까지"
       }
     ],
     "deadlines": [
       {
-        "date": "2026-12-31",
+        "date": "2027-01-05",
+        "type": "서율로그",
+        "title": "서율로그 1월호"
+      },
+      {
+        "date": "2027-01-31",
         "type": "캐스트",
-        "title": "플랜2+ 낭독 캐스트 (12월)"
+        "title": "플랜2+ 낭독 캐스트"
       },
       {
         "date": "2027-01-31",
