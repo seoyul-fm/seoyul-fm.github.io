@@ -817,14 +817,18 @@
   (function renderMonth() {
     const cal = document.getElementById('cal');
     if (!cal) return;
-    // 미리보기 모드: 주소 뒤에 ?nav=1 을 붙이면 ‹ › 로 다른 달(12월 등)을 전체로 볼 수 있어요(로컬 전용, 공개엔 영향 없음).
+    // 미리보기 모드: 주소 뒤에 ?nav=1 을 붙이면 ‹ › 이동 제한 없이 아무 달이나 전체로 볼 수 있어요(로컬 확인용).
     const PREVIEW = new URLSearchParams(location.search).has('nav');
     const now = new Date();
     const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const tIso = iso(now);
     const wd = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
     let dy = now.getFullYear(), dm = now.getMonth();
-    let navLbl = null;
+    let navLbl = null, prevBtn = null, nextBtn = null;
+    // ‹ › 이동 범위: 이번 달 ~ 공개 범위(publicUntil)가 있는 달. ?nav=1 미리보기는 제한 없음.
+    const curIdx = now.getFullYear() * 12 + now.getMonth();
+    const maxIdx = UNTIL ? Math.max(curIdx, Number(UNTIL.slice(0, 4)) * 12 + Number(UNTIL.slice(5, 7)) - 1) : curIdx;
+    const canGo = idx => PREVIEW || (idx >= curIdx && idx <= maxIdx);
     // 제작 공방 "발행 예정": 공개 항목의 마감일. 제작 공방 공개 + 컨트롤 센터 "스케줄 달력에 발행 예정 표시"가 켜져 있을 때만 데이터가 있어요.
     const PUB = {};
     if (DATA.publicFeatures && DATA.publicFeatures.workshop === true && DATA.workshop && Array.isArray(DATA.workshop.deadlines)) {
@@ -925,19 +929,30 @@
       const title = document.getElementById('sch-title');
       if (title) title.textContent = `${m + 1}월 스케줄${(PREVIEW && !isCurMonth) ? ' (미리보기)' : ''}`;
       if (navLbl) navLbl.textContent = `${y}년 ${m + 1}월`;
+      const idx = y * 12 + m;
+      [[prevBtn, idx - 1], [nextBtn, idx + 1]].forEach(([b, to]) => {
+        if (!b) return;
+        b.disabled = !canGo(to);
+        b.style.opacity = b.disabled ? '.35' : '';
+        b.style.cursor = b.disabled ? 'default' : '';
+      });
     }
 
-    if (PREVIEW) {
-      const bar = document.createElement('div');
-      bar.className = 'sch-nav';
-      const prev = document.createElement('button'); prev.textContent = '‹';
-      navLbl = document.createElement('span'); navLbl.className = 'sch-nav-lbl';
-      const next = document.createElement('button'); next.textContent = '›';
-      prev.addEventListener('click', () => { dm--; if (dm < 0) { dm = 11; dy--; } draw(); });
-      next.addEventListener('click', () => { dm++; if (dm > 11) { dm = 0; dy++; } draw(); });
-      bar.appendChild(prev); bar.appendChild(navLbl); bar.appendChild(next);
-      cal.parentNode.insertBefore(bar, cal);
-    }
+    // 월 이동 내비게이션 (MVP 달력과 같은 .sch-nav). 항상 보여요.
+    const bar = document.createElement('div');
+    bar.className = 'sch-nav';
+    prevBtn = document.createElement('button'); prevBtn.textContent = '‹'; prevBtn.setAttribute('aria-label', '이전 달');
+    navLbl = document.createElement('span'); navLbl.className = 'sch-nav-lbl';
+    nextBtn = document.createElement('button'); nextBtn.textContent = '›'; nextBtn.setAttribute('aria-label', '다음 달');
+    const go = step => {
+      const to = dy * 12 + dm + step;
+      if (!canGo(to)) return;
+      dy = Math.floor(to / 12); dm = to % 12; draw();
+    };
+    prevBtn.addEventListener('click', () => go(-1));
+    nextBtn.addEventListener('click', () => go(1));
+    bar.appendChild(prevBtn); bar.appendChild(navLbl); bar.appendChild(nextBtn);
+    cal.parentNode.insertBefore(bar, cal);
     draw();
     // 달력 아래 안내: 공개 범위를 정했으면 "○월 ○일까지 · 그 다음 날 이후는 정해지는 대로"
     const range = document.getElementById('schRange');
