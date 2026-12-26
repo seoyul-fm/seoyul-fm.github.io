@@ -777,7 +777,7 @@
       chipsEl.innerHTML = counts.map(c => `<span class="ws-chip">${esc(c.type)} ${esc(Number(c.count))} · ${esc(c.stage)}</span>`).join('');
       listEl.innerHTML = items.length
         ? rows(items, (ws && ws.excuseLabel) || '🙈 서율의 변명')
-        : '<li class="desc">아직 공개된 제작템이 없어요</li>';
+        : '<li class="desc">아직 공개된 제작 항목이 없어요</li>';
     }
     window.__renderWorkshop = draw;
     draw(DATA.workshop || null);
@@ -1820,7 +1820,7 @@
       menu: [
         { q: '룰렛에 뭐가 나와요?', a: `룰렛 메뉴판에 나오는 항목이 모두 있어요. 방송 채팅 ${cmd('!룰렛메뉴')} 로도 이 주소를 받을 수 있어요 🎰`, show: () => PF0.menuBoard === true && shown(byId('gRoulette')), to: () => byId('gRoulette'), open: 'item' },
         { q: '실드는 뭐예요?', a: `리액션을 막는 방패예요. 채팅에 ${cmd('!실드')} 를 치면 지금 개수를 볼 수 있어요.`, show: always, to: () => byId('rx') },
-        { q: '킵은 어떻게 써요?', a: `룰렛에서 당첨된 건 킵에 보관돼요. 채팅에 ${cmd('!킵')} 으로 번호를 보고 ${cmd('!킵사용 번호')} 로 써요.`, show: always, to: () => byId('words') },
+        { q: '킵은 어떻게 써요?', a: `룰렛에서 당첨된 건 킵에 보관돼요. 채팅에 ${cmd('!킵')} 으로 번호를 보고 ${cmd('!킵사용 번호')} 로 써요. 시즌이 끝날 때까지 안 쓴 킵은 소멸돼요.`, show: always, to: () => byId('words') },
         { q: '연장권은 어떻게 받아요?', a: `깃발(그날 목표 스푼)을 마지막에 채운 분이 1장, 한 방송에 3,000스푼 이상 보낸 분이 2장 받아요. 쓸 때는 채팅에 ${cmd('!연장 개수')} 를 쳐요.`, show: always, to: () => byId('words') }
       ],
       guide: [
