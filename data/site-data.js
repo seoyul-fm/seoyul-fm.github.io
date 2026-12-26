@@ -390,6 +390,10 @@ window.SEOYUL = {
         "name": "썬 냠",
         "tag": "우리 꿈수니",
         "note": "엠부뿌 없다는 말 듣자마자 달려온 도파민왕 꿈수니,, 메리크리스마스도 함께하자🎄"
+      },
+      "2026-12-25": {
+        "name": "브람스",
+        "note": "람스의 텍사스 TBC를 기다리며 ,,"
       }
     },
     "heart": {
@@ -480,6 +484,9 @@ window.SEOYUL = {
         "name": "호 라",
         "tag": "서율 방송의 기둥",
         "note": "고매 소매넣기 하길 너무 잘했지, 감동 1,018배!"
+      },
+      "2026-12-25": {
+        "name": "CHIN"
       }
     }
   },
@@ -503,7 +510,7 @@ window.SEOYUL = {
       },
       {
         "season": "연말연시",
-        "image": "assets/firstspoon/2026-12-25_year-end-s4.jpg"
+        "image": "assets/firstspoon/2026-12-26_year-end-s4.jpg"
       }
     ]
   },
@@ -657,7 +664,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-24T16:38:17.404Z",
+  "updatedAt": "2026-12-26T00:54:36.219Z",
   "guide": {
     "items": [
       {
