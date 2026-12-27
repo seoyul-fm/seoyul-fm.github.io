@@ -15,20 +15,40 @@
   .hn-k{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--purple-deep);padding:2px 8px;border-radius:999px;background:rgba(139,111,209,.09);line-height:1.5}
   .hn-v{font-weight:700;color:var(--ink);word-break:keep-all}
   .hn-long{padding-top:8px;border-top:1px dashed #ddd4f1}
-  .hn-link{flex:none;flex-shrink:0;margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--purple-deep);background:#fff;border:1px solid #d7cdf0;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
-  .hn-long-foot{flex:1 1 100%;display:flex;align-items:center;gap:4px 10px;min-width:0}
-  .hn-note{flex:1 1 auto;min-width:0;font-size:9.5px;line-height:1.45;font-weight:600;letter-spacing:-.04em;color:#756e8c;white-space:nowrap}
-  .hn-link:hover{transform:translateY(-1px);background:#f6f1ff;box-shadow:0 6px 14px rgba(139,111,209,.14)}
-  .hn-link:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+  .hn-long-foot{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+  .hn-note{flex:1 1 100%;min-width:0;font-size:10px;line-height:1.45;font-weight:600;letter-spacing:-.04em;color:#756e8c;white-space:nowrap}
+  .hn-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+  .hn-link{flex:none;flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--purple-deep);background:#fff;border:1px solid #d7cdf0;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+  .hn-example{flex:none;flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--purple-deep);background:#f5f0ff;border:1px dashed #b9a8e6;white-space:nowrap;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+  .hn-link:hover,.hn-example:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(139,111,209,.14)}
+  .hn-link:hover{background:#f6f1ff}
+  .hn-example:hover{background:#ece3ff}
+  .hn-link:focus-visible,.hn-example:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
   .hn-ev .hn-v{color:var(--purple-deep);text-decoration:underline;text-underline-offset:3px}
+  /* 예시 편지지 미리보기 팝업 (HOME '예시 보기' 버튼) */
+  .letter-modal{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(35,29,54,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .letter-modal.on{display:flex}
+  .lm-card{position:relative;display:flex;max-width:100%;max-height:100%;animation:lmIn .22s ease}
+  .lm-card img{display:block;max-width:min(94vw,560px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);width:auto;height:auto;border-radius:16px;box-shadow:0 24px 60px rgba(16,12,34,.5);background:#fdfbf7}
+  .lm-close{position:absolute;top:-10px;right:-10px;width:40px;height:40px;border-radius:50%;border:1.5px solid #d8cef0;background:#fff;color:var(--purple-deep);font-size:16px;font-weight:700;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(20,16,40,.28);transition:transform .2s,background .2s}
+  .lm-close:hover{background:#f4eeff;transform:scale(1.06)}
+  .lm-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @keyframes lmIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
   @media(max-width:760px){
     .home-note{margin-top:10px;padding:10px 10px 11px;border-radius:13px;gap:5px}
     .hn-row{font-size:13px;gap:4px 7px}
     .hn-k{font-size:10.5px;padding:2px 7px}
     .hn-long{padding-top:7px}
-    .hn-link{padding:4px 10px;font-size:11.5px}
-    .hn-long-foot{gap:4px 6px}
-    .hn-note{font-size:9px;line-height:1.5;letter-spacing:-.04em}
+    .hn-link{padding:4px 11px;font-size:11.5px}
+    .hn-example{padding:4px 11px;font-size:11.5px}
+    .hn-long-foot{gap:6px 8px}
+    .hn-note{font-size:10px;line-height:1.5;letter-spacing:-.04em}
+  }
+  @media(max-width:360px){
+    .hn-note{font-size:9.5px;letter-spacing:-.045em}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .lm-card{animation:none}
   }
 </style>
 </head>
@@ -149,6 +169,14 @@
   <div class="lb-cap" id="lbCap"></div>
 </div>
 
+<!-- 예시 편지지 미리보기 팝업: HOME '예시 보기' 버튼을 누르면 열려요 (× · 바깥 누르기 · Esc 로 닫힘) -->
+<div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-label="예시 편지지 미리보기" aria-hidden="true">
+  <div class="lm-card">
+    <img id="letterModalImg" src="" alt="2027년 12월의 나에게 쓰는 편지 예시 편지지" />
+    <button type="button" class="lm-close" id="letterModalClose" aria-label="예시 편지지 닫기">✕</button>
+  </div>
+</div>
+
 <script>
   // 발행 직후에도 최신 데이터가 보이도록 매번 새 주소(?v=시각)로 불러와요. document.write 라서 site.js 보다 먼저 window.SEOYUL 이 채워져요.
   document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
@@ -191,20 +219,70 @@ document.write('<script src="./data/updates.js?v=' + Date.now() + '"><\/script>'
       if (str(lt.title)) r.append(el('hn-v', 'span', str(lt.title)));
       const url = str(lt.url);
       const noteText = str(lt.note);
-      const foot = (noteText || url) ? el('hn-long-foot', 'div') : null;
-      // 상품 안내 문구는 '쓰러가기 →' 바로 왼쪽에 작은 회색 글씨로 (좁은 화면에서는 깨지지 않게 줄바꿈)
+      const exampleImg = str(lt.exampleImg);
+      const foot = (noteText || url || exampleImg) ? el('hn-long-foot', 'div') : null;
+      // 상품 안내 문구는 한 줄 그대로 두고, 그 아래 오른쪽에 '예시 보기'·'쓰러가기 →' 버튼을 나란히 둬요
       if (noteText) foot.append(el('hn-note', 'span', noteText));
+      const actions = (url || exampleImg) ? el('hn-actions', 'div') : null;
+      if (exampleImg) {
+        const b = el('hn-example', 'button', '예시 보기');
+        b.type = 'button';
+        b.dataset.img = exampleImg;
+        b.dataset.track = 'home-longterm-example';
+        b.setAttribute('aria-haspopup', 'dialog');
+        b.setAttribute('aria-controls', 'letterModal');
+        actions.append(b);
+      }
       if (url) {
         const a = el('hn-link', 'a', str(lt.cta) || '보러가기 →');
         a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.dataset.track = 'home-longterm';
-        foot.append(a);
+        actions.append(a);
       }
+      if (actions) foot.append(actions);
       if (foot) r.append(foot);
       rows.push(r);
     }
     if (!rows.length) return;
     box.append(...rows);
     box.hidden = false;
+
+    // 예시 편지지 팝업: '예시 보기'를 누르면 열려요. × 버튼 · 바깥(어두운 곳) 누르기 · Esc 로 닫아요.
+    const modal = document.getElementById('letterModal');
+    const modalImg = document.getElementById('letterModalImg');
+    const modalClose = document.getElementById('letterModalClose');
+    if (!modal || !modalImg || !modalClose) return;
+    let lastFocus = null;
+    let prevOverflow = '';
+    const openExample = (src) => {
+      if (!src) return;
+      modalImg.src = src;
+      lastFocus = document.activeElement;
+      prevOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      modal.classList.add('on');
+      modal.setAttribute('aria-hidden', 'false');
+      modalClose.focus({ preventScroll: true });
+    };
+    const closeExample = () => {
+      if (!modal.classList.contains('on')) return;
+      modal.classList.remove('on');
+      modal.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = prevOverflow;
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+      lastFocus = null;
+    };
+    box.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('.hn-example') : null;
+      if (btn) openExample(btn.dataset.img || '');
+    });
+    modalClose.addEventListener('click', closeExample);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeExample(); });
+    modalImg.addEventListener('error', () => { if (modal.classList.contains('on')) closeExample(); });
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('on')) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeExample(); }
+      else if (e.key === 'Tab') { e.preventDefault(); modalClose.focus({ preventScroll: true }); }
+    });
   })();
 </script>
 </body>
