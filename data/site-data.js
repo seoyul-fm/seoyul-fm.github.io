@@ -16,7 +16,7 @@ window.SEOYUL = {
     },
     "requestTheme": {
       "show": true,
-      "text": "올 한 해 유독 자주 돌려 들은, 나의 2026 최애곡"
+      "text": "올 한 해 유독 자주 들은, 나의 2026 최애곡"
     },
     "event": {
       "show": false,
@@ -719,7 +719,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-26T23:07:50.752Z",
+  "updatedAt": "2026-12-27T05:50:05.047Z",
   "guide": {
     "items": [
       {
@@ -803,7 +803,7 @@ window.SEOYUL = {
     "botGuide": "e33adc6f89d1d411"
   },
   "mileage": {
-    "updatedAt": "2026-12-26T23:07:50.738Z",
+    "updatedAt": "2026-12-27T05:50:05.035Z",
     "season": {
       "id": "2026-11",
       "number": 0,
