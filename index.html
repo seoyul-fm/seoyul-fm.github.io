@@ -9,27 +9,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./site.css?v=17">
 <style>
-  /* HOME 공지 두 줄 (2026-12-27): 방송·신청곡 테마 / 2027년 연말의 나에게 쓰는 편지. index.html 안에만 두는 작은 규칙이에요. */
-  .home-note{margin:4px 0 0;padding:14px 18px;border-radius:18px;background:linear-gradient(130deg,#f6f1ff,#eef7f6);border:1px solid #e4dcf6;box-shadow:0 10px 26px rgba(90,70,140,.06);display:flex;flex-direction:column;gap:9px}
-  .hn-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:14px;line-height:1.6;color:var(--ink);min-width:0}
-  .hn-item{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;min-width:0}
-  .hn-k{flex:none;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--purple-deep)}
-  .hn-v{font-weight:700;color:var(--ink)}
-  .hn-sep{flex:none;color:#b9afd6}
-  .hn-letter{justify-content:space-between;align-items:center;gap:8px 14px;padding-top:10px;border-top:1px dashed #dcd3f0}
-  .hn-txt{color:#5b5568;font-size:13.5px}
-  .hn-link{flex:none;display:inline-block;padding:6px 15px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.5;color:#fff;background:linear-gradient(120deg,var(--purple-deep),var(--mint));box-shadow:0 5px 14px rgba(139,111,209,.22);white-space:nowrap;transition:transform .2s,box-shadow .2s}
-  .hn-link:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(139,111,209,.28)}
+  /* HOME 히어로 · 오늘 방송 한 줄 아래 작은 공지 (2026-12-27): data/site-data.js 의 homeNote 를 읽어 그려요. index.html 안에만 두는 작은 규칙이에요. */
+  .home-note{margin:12px 0 0;max-width:460px;padding:11px 14px 12px;border-radius:14px;background:rgba(255,255,255,.58);border:1px solid #e4dcf6;box-shadow:0 8px 22px rgba(90,70,140,.05);display:flex;flex-direction:column;gap:6px;text-align:left}
+  .hn-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0;font-size:13.5px;line-height:1.55;color:var(--ink)}
+  .hn-k{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--purple-deep);padding:2px 8px;border-radius:999px;background:rgba(139,111,209,.09);line-height:1.5}
+  .hn-v{font-weight:700;color:var(--ink);word-break:keep-all}
+  .hn-long{padding-top:8px;border-top:1px dashed #ddd4f1}
+  .hn-link{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--purple-deep);background:#fff;border:1px solid #d7cdf0;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+  .hn-link:hover{transform:translateY(-1px);background:#f6f1ff;box-shadow:0 6px 14px rgba(139,111,209,.14)}
   .hn-link:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+  .hn-ev .hn-v{color:var(--purple-deep);text-decoration:underline;text-underline-offset:3px}
   @media(max-width:760px){
-    .home-note{padding:12px 14px;border-radius:16px;gap:8px}
-    .hn-row{font-size:13px;gap:3px 6px}
-    .hn-item{display:flex;gap:0 6px}
-    .hn-sep{display:none}
-    .hn-k{font-size:11.5px}
-    .hn-letter{padding-top:8px;gap:6px 10px}
-    .hn-txt{font-size:13px}
-    .hn-link{padding:5px 13px;font-size:12.5px;margin-left:auto}
+    .home-note{margin-top:10px;padding:10px 12px;border-radius:13px;gap:5px}
+    .hn-row{font-size:13px;gap:4px 7px}
+    .hn-k{font-size:10.5px;padding:2px 7px}
+    .hn-long{padding-top:7px}
+    .hn-link{padding:4px 11px;font-size:12px}
   }
 </style>
 </head>
@@ -47,6 +42,7 @@
       <p class="tag" id="heroTag">당신의 하루가 적정 온도로 저물기를.</p>
       <p class="about" id="heroAbout">매일 밤 열한 시, 다정을 채울 라디오<br>여러분과 함께 그리는 여정을 이곳에 기록합니다 🫧</p>
       <p class="today-line" id="todayLine"></p>
+      <div class="home-note" id="homeNote" hidden aria-label="오늘의 공지"></div>
       <div class="cta">
         <span class="cta-pair">
           <a class="btn o" id="heroSpoonLink" href="https://www.spooncast.net/kr/channel/5894715/tab/home" target="_blank" rel="noopener" data-track="hero-spoon">스푼 프로필</a>
@@ -77,19 +73,6 @@
       <a class="btn p" href="guide.html" data-track="firstvisit-start">✨ 튜토리얼 시작</a>
       <button type="button" class="fv-x" data-close aria-label="닫기" data-track="firstvisit-close">✕</button>
     </aside>
-  </section>
-
-  <!-- 오늘의 공지 두 줄: 방송·신청곡 테마 / 1년 뒤, 2027년 연말의 나에게 쓰는 편지 -->
-  <section class="home-note" id="homeNote" aria-label="오늘의 공지">
-    <div class="hn-row hn-themes">
-      <span class="hn-item"><span class="hn-k">방송 테마</span><strong class="hn-v">2026 랩업 · 올해의 ( )</strong></span>
-      <span class="hn-sep" aria-hidden="true">·</span>
-      <span class="hn-item"><span class="hn-k">신청곡 테마</span><strong class="hn-v">&quot;올 한 해 유독 자주 돌려 들은, 나의 2026 최애곡&quot;</strong></span>
-    </div>
-    <div class="hn-row hn-letter">
-      <span class="hn-txt">1년 뒤, 2027년 연말의 나에게 쓰는 편지</span>
-      <a class="hn-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfzSAEpEQ0OVpThaf16NrTdklC5ves2BuKk7uHgpHNdkoxRdA/viewform" target="_blank" rel="noopener" data-track="home-letter-form">편지 쓰러가기 →</a>
-    </div>
   </section>
 
   <section class="sec reveal" id="schedule">
@@ -168,5 +151,52 @@
 document.write('<script src="./data/updates.js?v=' + Date.now() + '"><\/script>');
 </script>
 <script src="./site.js?v=17"></script>
+<script>
+  // ===== 오늘 방송 한 줄 아래 작은 공지 (HOME #homeNote) =====
+  // data/site-data.js 의 homeNote 를 읽어 show 가 true 인 블록만 그려요. 모두 false 거나 내용이 없으면 숨김 그대로 둬요.
+  (function renderHomeNote() {
+    const box = document.getElementById('homeNote');
+    if (!box) return;
+    const data = (window.SEOYUL && window.SEOYUL.homeNote) || (window.SITE_DATA && window.SITE_DATA.homeNote) || null;
+    if (!data) return;
+    const str = (v) => String(v == null ? '' : v).trim();
+    const on = (o) => !!(o && o.show);
+    const el = (cls, tag, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const rows = [];
+    if (on(data.broadcastTheme) && str(data.broadcastTheme.text)) {
+      const r = el('hn-row hn-theme', 'div');
+      r.append(el('hn-k', 'span', '방송 테마'), el('hn-v', 'span', str(data.broadcastTheme.text)));
+      rows.push(r);
+    }
+    if (on(data.requestTheme) && str(data.requestTheme.text)) {
+      const r = el('hn-row hn-theme', 'div');
+      r.append(el('hn-k', 'span', '신청곡 테마'), el('hn-v', 'span', '"' + str(data.requestTheme.text) + '"'));
+      rows.push(r);
+    }
+    if (on(data.event) && str(data.event.text)) {
+      const url = str(data.event.url);
+      const r = el('hn-row hn-ev', url ? 'a' : 'div');
+      if (url) { r.href = url; r.target = '_blank'; r.rel = 'noopener'; r.dataset.track = 'home-event'; }
+      r.append(el('hn-k', 'span', '이벤트'), el('hn-v', 'span', str(data.event.text)));
+      rows.push(r);
+    }
+    const lt = data.longTerm;
+    if (on(lt) && (str(lt.title) || str(lt.label))) {
+      const r = el('hn-row hn-long', 'div');
+      if (str(lt.label)) r.append(el('hn-k', 'span', str(lt.label)));
+      if (str(lt.title)) r.append(el('hn-v', 'span', str(lt.title)));
+      const url = str(lt.url);
+      if (url) {
+        const a = el('hn-link', 'a', str(lt.cta) || '보러가기 →');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.dataset.track = 'home-longterm';
+        r.append(a);
+      }
+      rows.push(r);
+    }
+    if (!rows.length) return;
+    box.append(...rows);
+    box.hidden = false;
+  })();
+</script>
 </body>
 </html>

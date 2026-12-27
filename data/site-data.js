@@ -9,6 +9,28 @@ window.SEOYUL = {
     "mailyUrl": "https://seoyul-fm.github.io/#log",
     "instagramUrl": "https://instagram.com/idledays.yl"
   },
+  "homeNote": {
+    "broadcastTheme": {
+      "show": false,
+      "text": ""
+    },
+    "requestTheme": {
+      "show": true,
+      "text": "올 한 해 유독 자주 돌려 들은, 나의 2026 최애곡"
+    },
+    "event": {
+      "show": false,
+      "text": "",
+      "url": ""
+    },
+    "longTerm": {
+      "show": true,
+      "label": "장기 컨텐츠",
+      "title": "2027년의 나에게 · 타임캡슐 편지함",
+      "cta": "쓰러가기 →",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfzSAEpEQ0OVpThaf16NrTdklC5ves2BuKk7uHgpHNdkoxRdA/viewform"
+    }
+  },
   "schedule": {
     "regular": {
       "weekdays": [
