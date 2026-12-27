@@ -18,7 +18,10 @@
   .lv-label{margin-bottom:18px}
   .lv-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px;box-shadow:0 10px 30px rgba(90,70,140,.06)}
   .lv-card + .lv-card{margin-top:14px}
-  .lv-kicker{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.05em;color:var(--purple-deep);margin-bottom:8px}
+  .lv-kicker{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.05em;color:var(--purple-deep);margin-bottom:6px}
+  .lv-title{font-family:var(--title);font-size:26px;font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+  .lv-div{height:1px;background:var(--line);margin:16px 0 14px}
+  .lv-sublabel{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--purple-deep);margin-bottom:4px}
   .lv-quote{font-family:var(--title);font-size:22px;font-weight:700;line-height:1.7;letter-spacing:-.01em;word-break:keep-all}
   .lv-chip{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;background:#efe9fb;color:var(--purple-deep)}
   .lv-h{font-family:var(--title);font-size:19px;font-weight:700;margin-bottom:12px}
@@ -32,7 +35,6 @@
   .lv-sub{margin-top:14px;font-size:12.5px;color:var(--muted)}
   .lv-lead{font-size:13.5px;color:var(--muted);line-height:1.7}
   .lv-go{display:flex;justify-content:center;align-items:center;margin-top:16px;padding:15px 24px;font-size:15px}
-  .lv-pill{display:inline-block;padding:7px 14px;border-radius:16px;background:linear-gradient(120deg,#f3effd,#dff1ee);border:1px solid #cfc2f1;color:#563c9e;font-size:13px;font-weight:700;line-height:1.6;letter-spacing:-.01em}
   .lv-gentle{margin-top:14px;font-size:14px;line-height:1.9;color:#5b5568}
   .lv-toast{position:fixed;left:50%;bottom:30px;z-index:120;transform:translate(-50%,10px);padding:9px 18px;border-radius:999px;background:#3e3654;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 8px 22px rgba(30,22,60,.28)}
   .lv-toast.show{opacity:1;transform:translate(-50%,0)}
@@ -40,10 +42,10 @@
     .lv-wrap{padding-top:84px;padding-bottom:24px}
     .lv-card{padding:22px 20px 20px;border-radius:18px}
     .lv-card + .lv-card{margin-top:12px}
+    .lv-title{font-size:22px}
     .lv-quote{font-size:19px}
     .lv-h{font-size:17.5px}
     .lv-cmd code{font-size:14px}
-    .lv-pill{font-size:12px;padding:6px 11px}
     .lv-toast{bottom:calc(58px + env(safe-area-inset-bottom) + 16px)}
   }
   @media(prefers-reduced-motion:reduce){.lv-toast{transition:none}}
@@ -59,9 +61,12 @@
   <div class="lv-wrap">
     <div class="label lv-label">On-Air</div>
 
-    <!-- 1. 오늘의 신청곡 테마 -->
+    <!-- 1. 오늘의 방송 테마 · 신청곡 테마 -->
     <section class="lv-card reveal" id="theme">
-      <p class="lv-kicker">2026.12.27 (일) · 오늘의 테마</p>
+      <p class="lv-kicker">2026.12.27 (일) · 오늘의 방송 테마</p>
+      <h2 class="lv-title">2026 랩업 · 올해의 ( )</h2>
+      <div class="lv-div" aria-hidden="true"></div>
+      <p class="lv-sublabel">신청곡 테마</p>
       <p class="lv-quote">"올 한 해 유독 자주 돌려 들은, 나의 2026 최애곡"</p>
       <span class="lv-chip">일반 3곡 · 우선권 별도</span>
     </section>
@@ -87,7 +92,6 @@
     <!-- 4. 오늘의 방송 안내 -->
     <section class="lv-card reveal" id="guide">
       <h2 class="lv-h">오늘의 방송 안내</h2>
-      <p class="lv-pill">1부 23:00 정규 · 2부 00:00 심야 · 연장 프리모드</p>
       <p class="lv-gentle">채팅이 흐르다 서운하거나 엇갈리는 순간엔 감정을 그대로 얹지 말고 한 템포만 쉬어가주세요. 늘 지켜 주셔서 고마워요 🌙</p>
     </section>
   </div>
