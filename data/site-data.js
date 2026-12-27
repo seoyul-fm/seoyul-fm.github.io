@@ -725,7 +725,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-27T17:00:48.372Z",
+  "updatedAt": "2026-12-27T17:07:16.844Z",
   "guide": {
     "items": [
       {
@@ -809,7 +809,7 @@ window.SEOYUL = {
     "botGuide": "e33adc6f89d1d411"
   },
   "mileage": {
-    "updatedAt": "2026-12-27T17:00:48.362Z",
+    "updatedAt": "2026-12-27T17:07:16.835Z",
     "season": {
       "id": "2026-11",
       "number": 0,
@@ -870,7 +870,7 @@ window.SEOYUL = {
     "ranking": [
       {
         "nickname": "서  동  주",
-        "points": 4858,
+        "points": 4863,
         "tier": "cozy"
       },
       {
@@ -880,17 +880,17 @@ window.SEOYUL = {
       },
       {
         "nickname": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩",
-        "points": 3896,
+        "points": 3897,
         "tier": "cozy"
       },
       {
         "nickname": "썬 냠",
-        "points": 3786,
+        "points": 3795,
         "tier": "cozy"
       },
       {
         "nickname": "⠋ 장 미ꅠ ⣠",
-        "points": 2987,
+        "points": 2988,
         "tier": "warm"
       }
     ],
@@ -898,8 +898,8 @@ window.SEOYUL = {
       "32089ef509a284f4032f968e4d698e78ad0c5ac774ce44797cb5ac292e07a441": [
         {
           "tier": "cozy",
-          "points": 3896,
-          "remaining": 2104,
+          "points": 3897,
+          "remaining": 2103,
           "streak": 13,
           "rank": 3
         }
@@ -907,8 +907,8 @@ window.SEOYUL = {
       "8535a38ad1a6a4e59ab9d93269627bf211177d96c208ce2472dc6fb6783699b0": [
         {
           "tier": "warm",
-          "points": 1475,
-          "remaining": 1525,
+          "points": 1478,
+          "remaining": 1522,
           "streak": 1,
           "rank": 11
         }
@@ -916,8 +916,8 @@ window.SEOYUL = {
       "030af333855d8f9189b7d21461a6db4518842cfb2a119f5dcdb568bdef79aa13": [
         {
           "tier": "warm",
-          "points": 2871,
-          "remaining": 129,
+          "points": 2872,
+          "remaining": 128,
           "streak": 1,
           "rank": 7
         }
@@ -934,8 +934,8 @@ window.SEOYUL = {
       "1571a8406a0eaece47e89521fce242abd36e0ac2081061be2b51ca92a6cded25": [
         {
           "tier": "cozy",
-          "points": 4858,
-          "remaining": 1142,
+          "points": 4863,
+          "remaining": 1137,
           "streak": 9,
           "rank": 1
         }
@@ -970,8 +970,8 @@ window.SEOYUL = {
       "61a98ea5a6a58bc00b3206171d5137bac3b9003c9b9cc3d3b0b38e61019d2018": [
         {
           "tier": "warm",
-          "points": 2987,
-          "remaining": 13,
+          "points": 2988,
+          "remaining": 12,
           "streak": 9,
           "rank": 5
         }
@@ -1033,8 +1033,8 @@ window.SEOYUL = {
       "001fdc0c04cdff42067a4c9498826bd0bb81c453e8b4bfd7d6018e2e2f81b0e1": [
         {
           "tier": "cozy",
-          "points": 3786,
-          "remaining": 2214,
+          "points": 3795,
+          "remaining": 2205,
           "streak": 10,
           "rank": 4
         }
@@ -1042,8 +1042,8 @@ window.SEOYUL = {
       "951faf5cc1ed69540943ccb76466dfbb34047c7d6eec6a81942db91013e55bf4": [
         {
           "tier": "warm",
-          "points": 1682,
-          "remaining": 1318,
+          "points": 1683,
+          "remaining": 1317,
           "streak": 2,
           "rank": 9
         }
@@ -1069,8 +1069,8 @@ window.SEOYUL = {
       "a1f906281a8c2c9ec6f08f9dc1fa5304b8e0f7b0a8257471f896800b232913aa": [
         {
           "tier": "warm",
-          "points": 1012,
-          "remaining": 1988,
+          "points": 1013,
+          "remaining": 1987,
           "streak": 1,
           "rank": 13
         }
@@ -1222,7 +1222,7 @@ window.SEOYUL = {
     }
   },
   "tutorial": {
-    "word": "오르골",
+    "word": "헤드폰",
     "points": 30
   },
   "workshop": {
