@@ -1,5 +1,5 @@
-  // 이 파일 하나를 일곱 페이지가 같이 써요: HOME index.html · ON-AIR live.html · 공지사항 notice.html · 마일리지 mileage.html · 서율로그 log.html · 메뉴판 menu.html · 처음 오셨나요? guide.html
-  // 페이지 이름은 <body data-page="home|live|notice|mileage|log|menu|guide">. 그리는 함수마다 자기 칸이 없는 페이지에서는 그냥 지나가요.
+  // 이 파일 하나를 여섯 페이지가 같이 써요: HOME index.html · 공지사항 notice.html · 마일리지 mileage.html · 서율로그 log.html · 메뉴판 menu.html · 처음 오셨나요? guide.html
+  // 페이지 이름은 <body data-page="home|notice|mileage|log|menu|guide">. 그리는 함수마다 자기 칸이 없는 페이지에서는 그냥 지나가요.
   // (예전 기록 페이지 records.html 은 HOME 의 기록 · 아카이브로 보내 주는 작은 파일이에요. 이 파일을 쓰지 않아요)
   const PAGE = document.body.dataset.page || 'home';
   const PF0 = (window.SEOYUL && window.SEOYUL.publicFeatures) || {};
@@ -39,12 +39,11 @@
   // ===== 위 메뉴 · 휴대폰 아래 탭 · 더보기 · 아래 링크 (메뉴 목록은 여기 한 곳에만) =====
   // feature 가 있는 메뉴는 컨트롤 센터 '공개 설정'에서 켠 것만 보여요.
   // 순서를 바꾸려면 NAV(위 메뉴 · 아래 링크) · TABS(휴대폰 아래 탭) · MORE(더보기 안)만 고치면 돼요.
-  // 컴퓨터 위 메뉴 = HOME · ON-AIR · 공지사항 · 마일리지(공개했을 때만) · 서율로그 · 메뉴판 · ✨처음 오셨나요?
-  // 휴대폰: 아래 탭 = HOME · 공지사항 · 마일리지(공개했을 때만) · 서율로그 · 더보기. '더보기' 안 = ON-AIR · 메뉴판 · 처음 오셨나요?
+  // 컴퓨터 위 메뉴 = HOME · 공지사항 · 마일리지(공개했을 때만) · 서율로그 · 메뉴판 · ✨처음 오셨나요?
+  // 휴대폰: 아래 탭 = HOME · 공지사항 · 마일리지(공개했을 때만) · 서율로그 · 더보기. '더보기' 안 = 메뉴판 · 처음 오셨나요?
   // 서율로그 바로 가기(메일리)는 HOME 첫 화면의 '스푼 프로필' 옆 버튼이에요.
   const NAV = [
     { key: 'home', href: 'index.html', label: 'HOME', emo: '🏠', page: 'home' },
-    { key: 'live', href: 'live.html', label: 'ON-AIR', emo: '📡', page: 'live', note: '방송 들으며 옆에 켜 두기' },
     { key: 'notice', href: 'notice.html', label: '공지사항', emo: '📌', page: 'notice', note: '방송 약속과 혜택 기준' },
     { key: 'mileage', href: 'mileage.html', label: '마일리지', emo: '🌙', page: 'mileage', feature: 'mileage' },
     { key: 'log', href: 'log.html', label: '서율로그', emo: '🪶', page: 'log', note: '한 달에 한 번 오는 편지' },
@@ -52,7 +51,7 @@
     { key: 'guide', href: 'guide.html', label: '✨처음 오셨나요?', short: '처음 오셨나요?', emo: '✨', page: 'guide', hi: true, note: '별을 켜며 2분 둘러보기' }
   ];
   const TABS = ['home', 'notice', 'mileage', 'log'];
-  const MORE = ['live', 'menu', 'guide'];
+  const MORE = ['menu', 'guide'];
   (function buildNav() {
     const items = NAV.filter(n => !n.feature || PF0[n.feature] === true);
     const tabs = TABS.map(k => items.find(n => n.key === k)).filter(Boolean);
