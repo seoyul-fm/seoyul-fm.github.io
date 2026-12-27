@@ -12,8 +12,6 @@
 <style>
   /* ===== ON-AIR (live.html): 방송 들으며 옆에 켜 두는 네 칸 ===== */
   body[data-page="live"] main{max-width:640px}
-  /* 방송을 들으며 켜 두는 조용한 페이지라 율무는 숨겨요(다른 페이지는 그대로) */
-  body[data-page="live"] .ym{display:none}
   .lv-wrap{padding-top:104px;padding-bottom:36px}
   .lv-label{margin-bottom:18px}
   .lv-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px;box-shadow:0 10px 30px rgba(90,70,140,.06)}
@@ -43,7 +41,6 @@
     .lv-quote{font-size:19px}
     .lv-h{font-size:17.5px}
     .lv-cmd code{font-size:14px}
-    .lv-pill{font-size:12px;padding:6px 11px}
     .lv-toast{bottom:calc(58px + env(safe-area-inset-bottom) + 16px)}
   }
   @media(prefers-reduced-motion:reduce){.lv-toast{transition:none}}
