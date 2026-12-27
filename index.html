@@ -29,7 +29,10 @@
   .letter-modal{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(35,29,54,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   .letter-modal.on{display:flex}
   .lm-card{position:relative;display:flex;max-width:100%;max-height:100%;animation:lmIn .22s ease}
-  .lm-card img{display:block;max-width:min(94vw,560px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);width:auto;height:auto;border-radius:16px;box-shadow:0 24px 60px rgba(16,12,34,.5);background:#fdfbf7}
+  /* 편지지 PNG가 세로로 길어요(900×3042): 화면 안에 억지로 축소하지 않고 카드 안에서 위아래로 스크롤해 읽어요 */
+  .lm-scroll{display:block;max-width:min(94vw,560px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:16px;box-shadow:0 24px 60px rgba(16,12,34,.5);background:#fdfbf7;scrollbar-width:none}
+  .lm-scroll::-webkit-scrollbar{display:none}
+  .lm-scroll img{display:block;width:100%;height:auto;border-radius:16px;background:#fdfbf7}
   .lm-close{position:absolute;top:-10px;right:-10px;width:40px;height:40px;border-radius:50%;border:1.5px solid #d8cef0;background:#fff;color:var(--purple-deep);font-size:16px;font-weight:700;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(20,16,40,.28);transition:transform .2s,background .2s}
   .lm-close:hover{background:#f4eeff;transform:scale(1.06)}
   .lm-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -172,7 +175,9 @@
 <!-- 예시 편지지 미리보기 팝업: HOME '예시 보기' 버튼을 누르면 열려요 (× · 바깥 누르기 · Esc 로 닫힘) -->
 <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-label="예시 편지지 미리보기" aria-hidden="true">
   <div class="lm-card">
-    <img id="letterModalImg" src="" alt="2027년 12월의 나에게 쓰는 편지 예시 편지지" />
+    <div class="lm-scroll" id="letterModalScroll">
+      <img id="letterModalImg" src="" alt="2027년 12월의 나에게 쓰는 편지 예시 편지지" />
+    </div>
     <button type="button" class="lm-close" id="letterModalClose" aria-label="예시 편지지 닫기">✕</button>
   </div>
 </div>
@@ -250,6 +255,7 @@ document.write('<script src="./data/updates.js?v=' + Date.now() + '"><\/script>'
     const modal = document.getElementById('letterModal');
     const modalImg = document.getElementById('letterModalImg');
     const modalClose = document.getElementById('letterModalClose');
+    const modalScroll = document.getElementById('letterModalScroll');
     if (!modal || !modalImg || !modalClose) return;
     let lastFocus = null;
     let prevOverflow = '';
@@ -261,6 +267,7 @@ document.write('<script src="./data/updates.js?v=' + Date.now() + '"><\/script>'
       document.documentElement.style.overflow = 'hidden';
       modal.classList.add('on');
       modal.setAttribute('aria-hidden', 'false');
+      if (modalScroll) modalScroll.scrollTop = 0;
       modalClose.focus({ preventScroll: true });
     };
     const closeExample = () => {
