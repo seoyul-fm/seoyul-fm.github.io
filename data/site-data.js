@@ -419,9 +419,6 @@ window.SEOYUL = {
       "2026-12-29": {
         "status": "off"
       },
-      "2026-12-30": {
-        "status": "off"
-      },
       "2026-12-20": {
         "status": "off"
       },
@@ -520,9 +517,6 @@ window.SEOYUL = {
         "status": "off"
       },
       "2026-12-29": {
-        "status": "off"
-      },
-      "2026-12-30": {
         "status": "off"
       },
       "2026-12-20": {
