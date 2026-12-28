@@ -59,10 +59,6 @@ window.SEOYUL = {
         "type": "off",
         "label": "휴방"
       },
-      "2026-12-30": {
-        "type": "reg",
-        "label": "휴방"
-      },
       "2026-12-08": {
         "type": "off",
         "label": "휴방"
@@ -725,7 +721,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-28T08:00:19.407Z",
+  "updatedAt": "2026-12-28T08:06:01.741Z",
   "guide": {
     "items": [
       {
@@ -809,7 +805,7 @@ window.SEOYUL = {
     "botGuide": "e33adc6f89d1d411"
   },
   "mileage": {
-    "updatedAt": "2026-12-28T08:00:19.365Z",
+    "updatedAt": "2026-12-28T08:06:01.714Z",
     "season": {
       "id": "2026-11",
       "number": 0,
@@ -870,22 +866,22 @@ window.SEOYUL = {
     "ranking": [
       {
         "nickname": "서  동  주",
-        "points": 4922,
+        "points": 4927,
         "tier": "cozy"
       },
       {
         "nickname": "ᴄʜɪɴ",
-        "points": 4235,
+        "points": 4241,
         "tier": "cozy"
       },
       {
         "nickname": "秀𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩",
-        "points": 3950,
+        "points": 3956,
         "tier": "cozy"
       },
       {
         "nickname": "썬 냠",
-        "points": 3949,
+        "points": 3956,
         "tier": "cozy"
       },
       {
@@ -898,8 +894,8 @@ window.SEOYUL = {
       "32089ef509a284f4032f968e4d698e78ad0c5ac774ce44797cb5ac292e07a441": [
         {
           "tier": "cozy",
-          "points": 3950,
-          "remaining": 2050,
+          "points": 3956,
+          "remaining": 2044,
           "streak": 14,
           "rank": 3
         }
@@ -934,8 +930,8 @@ window.SEOYUL = {
       "1571a8406a0eaece47e89521fce242abd36e0ac2081061be2b51ca92a6cded25": [
         {
           "tier": "cozy",
-          "points": 4922,
-          "remaining": 1078,
+          "points": 4927,
+          "remaining": 1073,
           "streak": 10,
           "rank": 1
         }
@@ -943,8 +939,8 @@ window.SEOYUL = {
       "53a17036797974d37fceb2d7d1de25b2ac03e930ace7eecd9ae321a647c2282e": [
         {
           "tier": "cozy",
-          "points": 4235,
-          "remaining": 1765,
+          "points": 4241,
+          "remaining": 1759,
           "streak": 14,
           "rank": 2
         }
@@ -1033,8 +1029,8 @@ window.SEOYUL = {
       "001fdc0c04cdff42067a4c9498826bd0bb81c453e8b4bfd7d6018e2e2f81b0e1": [
         {
           "tier": "cozy",
-          "points": 3949,
-          "remaining": 2051,
+          "points": 3956,
+          "remaining": 2044,
           "streak": 11,
           "rank": 4
         }
@@ -1042,8 +1038,8 @@ window.SEOYUL = {
       "951faf5cc1ed69540943ccb76466dfbb34047c7d6eec6a81942db91013e55bf4": [
         {
           "tier": "warm",
-          "points": 1818,
-          "remaining": 1182,
+          "points": 1839,
+          "remaining": 1161,
           "streak": 3,
           "rank": 9
         }
