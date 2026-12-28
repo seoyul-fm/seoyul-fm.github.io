@@ -571,7 +571,7 @@ window.SEOYUL = {
       },
       {
         "season": "연말연시",
-        "image": "assets/firstspoon/2026-12-26_year-end-s4.jpg"
+        "image": "assets/firstspoon/2026-12-28_year-end-s4.jpg"
       }
     ]
   },
