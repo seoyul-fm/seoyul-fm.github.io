@@ -721,7 +721,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-30T17:08:56.026Z",
+  "updatedAt": "2026-12-30T17:10:48.176Z",
   "guide": {
     "items": [
       {
@@ -805,7 +805,7 @@ window.SEOYUL = {
     "botGuide": "e33adc6f89d1d411"
   },
   "mileage": {
-    "updatedAt": "2026-12-30T17:08:56.009Z",
+    "updatedAt": "2026-12-30T17:10:48.160Z",
     "season": {
       "id": "2026-11",
       "number": 0,
