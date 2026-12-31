@@ -445,6 +445,9 @@ window.SEOYUL = {
       },
       "2026-12-30": {
         "status": "none"
+      },
+      "2026-12-31": {
+        "name": "썬 냠"
       }
     },
     "heart": {
@@ -544,6 +547,9 @@ window.SEOYUL = {
       },
       "2026-12-30": {
         "status": "none"
+      },
+      "2026-12-31": {
+        "name": "✿𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩"
       }
     }
   },
@@ -721,7 +727,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-31T16:13:03.202Z",
+  "updatedAt": "2026-12-31T16:30:19.975Z",
   "guide": {
     "items": [
       {
@@ -804,8 +810,14 @@ window.SEOYUL = {
     "botEvents": "f7e3cb21a5b8fc40",
     "botGuide": "e33adc6f89d1d411"
   },
+  "mvpAuto": {
+    "2026-12-31": {
+      "spoon": "0c484fc98144d57f",
+      "heart": "0c35fba4572d26ee"
+    }
+  },
   "mileage": {
-    "updatedAt": "2026-12-31T16:13:03.180Z",
+    "updatedAt": "2026-12-31T16:30:19.966Z",
     "season": {
       "id": "2027-01",
       "number": 1,
