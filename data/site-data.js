@@ -721,7 +721,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-31T03:35:00.000Z",
+  "updatedAt": "2026-12-31T16:13:03.202Z",
   "guide": {
     "items": [
       {
@@ -805,19 +805,19 @@ window.SEOYUL = {
     "botGuide": "e33adc6f89d1d411"
   },
   "mileage": {
-    "updatedAt": "2026-12-30T21:28:26.826Z",
+    "updatedAt": "2026-12-31T16:13:03.180Z",
     "season": {
-      "id": "2026-11",
-      "number": 0,
-      "beta": true,
-      "emoji": "🌠",
-      "name": "별똥별",
-      "label": "🌠 별똥별 (베타)",
-      "accent": "#c49af0",
-      "start": "2026-11-01",
-      "end": "2026-12-31",
-      "startAt": 1793458800000,
-      "endAt": 1798729200000,
+      "id": "2027-01",
+      "number": 1,
+      "beta": false,
+      "emoji": "❄️",
+      "name": "눈꽃",
+      "label": "❄️ 눈꽃",
+      "accent": "#9cc3ea",
+      "start": "2027-01-01",
+      "end": "2027-02-28",
+      "startAt": 1798729200000,
+      "endAt": 1803826800000,
       "officialStart": "2027-01-01",
       "betaServicePoints": 500
     },
@@ -865,318 +865,318 @@ window.SEOYUL = {
     ],
     "ranking": [
       {
-        "nickname": "서 동 주",
-        "points": 5673,
-        "tier": "cozy"
+        "nickname": " 한",
+        "points": 500,
+        "tier": "first"
       },
       {
-        "nickname": "ᴄʜɪɴ",
-        "points": 4933,
-        "tier": "cozy"
+        "nickname": "10,000,000",
+        "points": 500,
+        "tier": "first"
       },
       {
-        "nickname": "✿𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩",
-        "points": 4402,
-        "tier": "cozy"
+        "nickname": "Panda",
+        "points": 500,
+        "tier": "first"
       },
       {
-        "nickname": "썬 냠",
-        "points": 4378,
-        "tier": "cozy"
+        "nickname": "greed",
+        "points": 500,
+        "tier": "first"
       },
       {
-        "nickname": "⠋ 장 미ꅠ ⣠🎂-⁸",
-        "points": 3366,
-        "tier": "cozy"
+        "nickname": "woori. 우 리",
+        "points": 500,
+        "tier": "first"
       }
     ],
     "lookup": {
       "5e13eb9fd33daa84f84309a8b722d189b9e268faa674c0692ad3ff366e7fde1a": [
         {
-          "tier": "cozy",
-          "points": 4402,
-          "remaining": 1598,
-          "streak": 15,
-          "rank": 3
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
+          "streak": 16,
+          "rank": 9
         }
       ],
       "8535a38ad1a6a4e59ab9d93269627bf211177d96c208ce2472dc6fb6783699b0": [
         {
-          "tier": "warm",
-          "points": 1610,
-          "remaining": 1390,
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
           "streak": 3,
-          "rank": 10
+          "rank": 18
         }
       ],
       "030af333855d8f9189b7d21461a6db4518842cfb2a119f5dcdb568bdef79aa13": [
         {
-          "tier": "cozy",
-          "points": 3216,
-          "remaining": 2784,
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 6
+          "rank": 13
         }
       ],
       "582859ea2eaf02b7efe9a0b0f3b06c2afdd4f98cab2dbc954de11887d6195230": [
         {
-          "tier": "warm",
-          "points": 1490,
-          "remaining": 1510,
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 11
+          "rank": 19
         }
       ],
       "1571a8406a0eaece47e89521fce242abd36e0ac2081061be2b51ca92a6cded25": [
         {
-          "tier": "cozy",
-          "points": 5673,
-          "remaining": 327,
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
           "streak": 11,
-          "rank": 1
+          "rank": 24
         }
       ],
       "53a17036797974d37fceb2d7d1de25b2ac03e930ace7eecd9ae321a647c2282e": [
         {
-          "tier": "cozy",
-          "points": 4933,
-          "remaining": 1067,
-          "streak": 15,
-          "rank": 2
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
+          "streak": 16,
+          "rank": 7
         }
       ],
       "68a758d73eb8c80aaaba86d4da17d16bcb5b7917b54fb7813d0bbbdaed5c5f05": [
         {
           "tier": "first",
-          "points": 172,
-          "remaining": 828,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 25
+          "rank": 28
         }
       ],
       "3fba7b30e1dec7eba0ed1b6052f6163650c29c243e39c595fdfffd295080b930": [
         {
-          "tier": "warm",
-          "points": 2888,
-          "remaining": 112,
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
           "streak": 10,
-          "rank": 7
+          "rank": 4
         }
       ],
-      "9bfe8dae6a1942c3e9981825e9b3a2ea79b9a8fed0ff7e9d205a153f6038113a": [
+      "b6e6449dc58d95588a5d9e13018924ecab9c0880dca7771ce520691e057f0b44": [
         {
-          "tier": "cozy",
-          "points": 3366,
-          "remaining": 2634,
-          "streak": 11,
-          "rank": 5
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
+          "streak": 12,
+          "rank": 11
         }
       ],
       "2d796b9b34ed10982a7241f9b58f535b27f4a932a76bc823e0ea00d340d3384b": [
         {
           "tier": "first",
-          "points": 649,
-          "remaining": 351,
+          "points": 500,
+          "remaining": 500,
           "streak": 6,
-          "rank": 17
+          "rank": 8
         }
       ],
       "f9671085fc237b29a1e940ed2d264adabbf88c8e38dd863820a9291256c265e4": [
         {
           "tier": "first",
-          "points": 779,
-          "remaining": 221,
-          "streak": 2,
-          "rank": 14
+          "points": 500,
+          "remaining": 500,
+          "streak": 1,
+          "rank": 10
         }
       ],
       "238a95082e96776f06009fdd0d62f37a9122c8c59d0b700f844f074afebbad71": [
         {
           "tier": "first",
-          "points": 54,
-          "remaining": 946,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 29
+          "rank": 14
         }
       ],
       "56b729bb4a9b61701df0b513fc9e9195b3190242f2766ae47f6b447f09bc4d12": [
         {
-          "tier": "warm",
-          "points": 2661,
-          "remaining": 339,
-          "streak": 2,
-          "rank": 8
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
+          "streak": 3,
+          "rank": 23
         }
       ],
       "4fa0d8d89bc1b1266a0da0a35c1075aed6ba923d5a34a9cd561fca8fe457d15e": [
         {
-          "tier": "warm",
-          "points": 1333,
-          "remaining": 1667,
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 12
+          "rank": 32
         }
       ],
       "21319a7b6353f323654b1205c07fc3e425333402a1db870080e43b74b9f245c2": [
         {
           "tier": "first",
-          "points": 283,
-          "remaining": 717,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 21
+          "rank": 5
         }
       ],
       "001fdc0c04cdff42067a4c9498826bd0bb81c453e8b4bfd7d6018e2e2f81b0e1": [
         {
-          "tier": "cozy",
-          "points": 4378,
-          "remaining": 1622,
-          "streak": 12,
-          "rank": 4
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
+          "streak": 13,
+          "rank": 26
         }
       ],
       "951faf5cc1ed69540943ccb76466dfbb34047c7d6eec6a81942db91013e55bf4": [
         {
-          "tier": "warm",
-          "points": 2363,
-          "remaining": 637,
-          "streak": 4,
-          "rank": 9
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
+          "streak": 5,
+          "rank": 31
         }
       ],
       "a6fc64b233246ab79f8580f9f1913a8ad47dbdab1aaefc9ad7aba6d0a8e9eb71": [
         {
           "tier": "first",
-          "points": 733,
-          "remaining": 267,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 15
+          "rank": 22
         }
       ],
       "8582d26affb6928525e4f027c2cb8c081c355e4aa693e87e2afda35d0c4b2210": [
         {
           "tier": "first",
-          "points": 674,
-          "remaining": 326,
+          "points": 500,
+          "remaining": 500,
           "streak": 2,
-          "rank": 16
+          "rank": 2
         }
       ],
       "a1f906281a8c2c9ec6f08f9dc1fa5304b8e0f7b0a8257471f896800b232913aa": [
         {
-          "tier": "warm",
-          "points": 1013,
-          "remaining": 1987,
+          "tier": "first",
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 13
+          "rank": 15
         }
       ],
       "ef2b69d67b70b5f19dc42066036af26108a1542ed9dba4eb210aa7ce5956eb6d": [
         {
           "tier": "first",
-          "points": 395,
-          "remaining": 605,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 19
+          "rank": 20
         }
       ],
       "4093f1bda5f5bad1cbafb1a71a4e06f9d8c9a9e032561dc8252c2f35a7f783df": [
         {
           "tier": "first",
-          "points": 54,
-          "remaining": 946,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 30
+          "rank": 25
         }
       ],
       "67b2999e1246b5615ec9ce62b8ddc0546b4263789cfa867626c6fa5e5e1d257b": [
         {
           "tier": "first",
-          "points": 430,
-          "remaining": 570,
+          "points": 500,
+          "remaining": 500,
           "streak": 2,
-          "rank": 18
+          "rank": 29
         }
       ],
       "a0c1ce770285f0f91f77d1a59054eebcd2ca8a33adc8626930908d0cb35821d0": [
         {
           "tier": "first",
-          "points": 245,
-          "remaining": 755,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 22
+          "rank": 12
         }
       ],
       "e979e5e510558053cf0613f9a6e6d80f3a1468a17fb99486bdce6857f789c8a1": [
         {
           "tier": "first",
-          "points": 199,
-          "remaining": 801,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 23
+          "rank": 17
         }
       ],
       "1539c54338f6e056688d5f8ffa69222e49165409a6ab7fe4846c2191cd5aec78": [
         {
           "tier": "first",
-          "points": 172,
-          "remaining": 828,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 24
+          "rank": 16
         }
       ],
       "fb26f4a161f70877c2dd9d88adbad3c6e7f75eac4b5b1a161afe825a5fb2c655": [
         {
           "tier": "first",
-          "points": 345,
-          "remaining": 655,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 20
+          "rank": 30
         }
       ],
       "89233692031a62c60e6ef602b4cd9f3cb52a6dd8013fe9873c36101a7e3920e0": [
         {
           "tier": "first",
-          "points": 93,
-          "remaining": 907,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 27
+          "rank": 1
         }
       ],
       "d2312b8306d2a11e265d4db5b3213e25a8c476ebdec99341352c651e1e956200": [
         {
           "tier": "first",
-          "points": 82,
-          "remaining": 918,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 28
+          "rank": 21
         }
       ],
       "3f8702202244c8e6450cb359c6f9effd71a6fab543587a97e339e677eebf7137": [
         {
           "tier": "first",
-          "points": 21,
-          "remaining": 979,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 32
+          "rank": 27
         }
       ],
       "409299b9094bde2e2fd8e0d4454d2b245187a13f3f21042530633c34e1cec9f7": [
         {
           "tier": "first",
-          "points": 27,
-          "remaining": 973,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 31
+          "rank": 6
         }
       ],
       "a7cdf5d0586b392473dd0cd08c9ba833240006a8a7310bf9bc8bf1aefdfaeadb": [
         {
           "tier": "first",
-          "points": 148,
-          "remaining": 852,
+          "points": 500,
+          "remaining": 500,
           "streak": 1,
-          "rank": 26
+          "rank": 3
         }
       ]
     },
