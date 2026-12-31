@@ -447,7 +447,9 @@ window.SEOYUL = {
         "status": "none"
       },
       "2026-12-31": {
-        "name": "썬 냠"
+        "name": "썬 냠",
+        "tag": "우리 꿈수니",
+        "note": "27년에는 꿈수니도 나도 더 잘될거양 🐑"
       }
     },
     "heart": {
@@ -727,7 +729,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-31T16:30:19.975Z",
+  "updatedAt": "2026-12-31T16:34:28.579Z",
   "guide": {
     "items": [
       {
@@ -812,12 +814,11 @@ window.SEOYUL = {
   },
   "mvpAuto": {
     "2026-12-31": {
-      "spoon": "0c484fc98144d57f",
       "heart": "0c35fba4572d26ee"
     }
   },
   "mileage": {
-    "updatedAt": "2026-12-31T16:30:19.966Z",
+    "updatedAt": "2026-12-31T16:34:28.569Z",
     "season": {
       "id": "2027-01",
       "number": 1,
