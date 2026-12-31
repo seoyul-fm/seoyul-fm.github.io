@@ -581,6 +581,10 @@ window.SEOYUL = {
   },
   "archive": [
     {
+      "image": "assets/archive/2026-12-31_43f1b9a3-31bc-41f0-ab1a-_49bbf7.jpg",
+      "label": "12/331"
+    },
+    {
       "image": "assets/archive/2026-12-22_kakaotalk-20261223-02081_120f1b.jpg",
       "label": "12/22"
     },
@@ -729,7 +733,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-31T16:53:33.547Z",
+  "updatedAt": "2026-12-31T17:04:30.345Z",
   "guide": {
     "items": [
       {
@@ -818,7 +822,7 @@ window.SEOYUL = {
     }
   },
   "mileage": {
-    "updatedAt": "2026-12-31T16:53:33.539Z",
+    "updatedAt": "2026-12-31T17:04:30.337Z",
     "season": {
       "id": "2027-01",
       "number": 1,
@@ -876,323 +880,8 @@ window.SEOYUL = {
         "image": ""
       }
     ],
-    "ranking": [
-      {
-        "nickname": " 한",
-        "points": 500,
-        "tier": "first"
-      },
-      {
-        "nickname": "10,000,000",
-        "points": 500,
-        "tier": "first"
-      },
-      {
-        "nickname": "Panda",
-        "points": 500,
-        "tier": "first"
-      },
-      {
-        "nickname": "greed",
-        "points": 500,
-        "tier": "first"
-      },
-      {
-        "nickname": "woori. 우 리",
-        "points": 500,
-        "tier": "first"
-      }
-    ],
-    "lookup": {
-      "5e13eb9fd33daa84f84309a8b722d189b9e268faa674c0692ad3ff366e7fde1a": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 16,
-          "rank": 9
-        }
-      ],
-      "8535a38ad1a6a4e59ab9d93269627bf211177d96c208ce2472dc6fb6783699b0": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 3,
-          "rank": 18
-        }
-      ],
-      "030af333855d8f9189b7d21461a6db4518842cfb2a119f5dcdb568bdef79aa13": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 13
-        }
-      ],
-      "582859ea2eaf02b7efe9a0b0f3b06c2afdd4f98cab2dbc954de11887d6195230": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 19
-        }
-      ],
-      "1571a8406a0eaece47e89521fce242abd36e0ac2081061be2b51ca92a6cded25": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 11,
-          "rank": 24
-        }
-      ],
-      "53a17036797974d37fceb2d7d1de25b2ac03e930ace7eecd9ae321a647c2282e": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 16,
-          "rank": 7
-        }
-      ],
-      "68a758d73eb8c80aaaba86d4da17d16bcb5b7917b54fb7813d0bbbdaed5c5f05": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 28
-        }
-      ],
-      "3fba7b30e1dec7eba0ed1b6052f6163650c29c243e39c595fdfffd295080b930": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 10,
-          "rank": 4
-        }
-      ],
-      "b6e6449dc58d95588a5d9e13018924ecab9c0880dca7771ce520691e057f0b44": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 12,
-          "rank": 11
-        }
-      ],
-      "2d796b9b34ed10982a7241f9b58f535b27f4a932a76bc823e0ea00d340d3384b": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 6,
-          "rank": 8
-        }
-      ],
-      "f9671085fc237b29a1e940ed2d264adabbf88c8e38dd863820a9291256c265e4": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 10
-        }
-      ],
-      "238a95082e96776f06009fdd0d62f37a9122c8c59d0b700f844f074afebbad71": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 14
-        }
-      ],
-      "56b729bb4a9b61701df0b513fc9e9195b3190242f2766ae47f6b447f09bc4d12": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 3,
-          "rank": 23
-        }
-      ],
-      "4fa0d8d89bc1b1266a0da0a35c1075aed6ba923d5a34a9cd561fca8fe457d15e": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 32
-        }
-      ],
-      "21319a7b6353f323654b1205c07fc3e425333402a1db870080e43b74b9f245c2": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 5
-        }
-      ],
-      "001fdc0c04cdff42067a4c9498826bd0bb81c453e8b4bfd7d6018e2e2f81b0e1": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 13,
-          "rank": 26
-        }
-      ],
-      "951faf5cc1ed69540943ccb76466dfbb34047c7d6eec6a81942db91013e55bf4": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 5,
-          "rank": 31
-        }
-      ],
-      "a6fc64b233246ab79f8580f9f1913a8ad47dbdab1aaefc9ad7aba6d0a8e9eb71": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 22
-        }
-      ],
-      "8582d26affb6928525e4f027c2cb8c081c355e4aa693e87e2afda35d0c4b2210": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 2,
-          "rank": 2
-        }
-      ],
-      "a1f906281a8c2c9ec6f08f9dc1fa5304b8e0f7b0a8257471f896800b232913aa": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 15
-        }
-      ],
-      "ef2b69d67b70b5f19dc42066036af26108a1542ed9dba4eb210aa7ce5956eb6d": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 20
-        }
-      ],
-      "4093f1bda5f5bad1cbafb1a71a4e06f9d8c9a9e032561dc8252c2f35a7f783df": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 25
-        }
-      ],
-      "67b2999e1246b5615ec9ce62b8ddc0546b4263789cfa867626c6fa5e5e1d257b": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 2,
-          "rank": 29
-        }
-      ],
-      "a0c1ce770285f0f91f77d1a59054eebcd2ca8a33adc8626930908d0cb35821d0": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 12
-        }
-      ],
-      "e979e5e510558053cf0613f9a6e6d80f3a1468a17fb99486bdce6857f789c8a1": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 17
-        }
-      ],
-      "1539c54338f6e056688d5f8ffa69222e49165409a6ab7fe4846c2191cd5aec78": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 16
-        }
-      ],
-      "fb26f4a161f70877c2dd9d88adbad3c6e7f75eac4b5b1a161afe825a5fb2c655": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 30
-        }
-      ],
-      "89233692031a62c60e6ef602b4cd9f3cb52a6dd8013fe9873c36101a7e3920e0": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 1
-        }
-      ],
-      "d2312b8306d2a11e265d4db5b3213e25a8c476ebdec99341352c651e1e956200": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 21
-        }
-      ],
-      "3f8702202244c8e6450cb359c6f9effd71a6fab543587a97e339e677eebf7137": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 27
-        }
-      ],
-      "409299b9094bde2e2fd8e0d4454d2b245187a13f3f21042530633c34e1cec9f7": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 6
-        }
-      ],
-      "a7cdf5d0586b392473dd0cd08c9ba833240006a8a7310bf9bc8bf1aefdfaeadb": [
-        {
-          "tier": "first",
-          "points": 500,
-          "remaining": 500,
-          "streak": 1,
-          "rank": 3
-        }
-      ]
-    },
+    "ranking": [],
+    "lookup": {},
     "rules": {
       "enabled": true,
       "listenPerMinute": 1,
