@@ -729,7 +729,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-31T16:37:50.190Z",
+  "updatedAt": "2026-12-31T16:53:33.547Z",
   "guide": {
     "items": [
       {
@@ -808,7 +808,7 @@ window.SEOYUL = {
     }
   ],
   "generatedHash": {
-    "workshop": "8e8b79c3dc77e16e",
+    "workshop": "9e280206e3ea2f2f",
     "botEvents": "f7e3cb21a5b8fc40",
     "botGuide": "e33adc6f89d1d411"
   },
@@ -818,7 +818,7 @@ window.SEOYUL = {
     }
   },
   "mileage": {
-    "updatedAt": "2026-12-31T16:37:50.182Z",
+    "updatedAt": "2026-12-31T16:53:33.539Z",
     "season": {
       "id": "2027-01",
       "number": 1,
@@ -1280,19 +1280,19 @@ window.SEOYUL = {
       },
       {
         "type": "캐스트",
-        "title": "플랜2+ 낭독 캐스트",
-        "stage": "작업 중",
-        "dueAt": "2027-01-31",
-        "dueText": "1월 말까지"
-      },
-      {
-        "type": "캐스트",
         "title": "요청 캐스트",
         "stage": "작업 중",
         "dueAt": "2027-01-31",
         "dueText": "1월 말까지",
         "excuse": "대충 구운 건 못 내놓는 병이 있어서… 네 번째 반죽 중이니 조금만 기다려 주세요 🍪",
         "nickname": "𝙨𝙪𝙞𝙩𝙛𝙞𝙩"
+      },
+      {
+        "type": "캐스트",
+        "title": "플랜2+ 낭독 캐스트",
+        "stage": "작업 중",
+        "dueAt": "2027-01-31",
+        "dueText": "1월 말까지"
       },
       {
         "type": "서율로그",
@@ -1311,12 +1311,12 @@ window.SEOYUL = {
       {
         "date": "2027-01-31",
         "type": "캐스트",
-        "title": "플랜2+ 낭독 캐스트"
+        "title": "요청 캐스트"
       },
       {
         "date": "2027-01-31",
         "type": "캐스트",
-        "title": "요청 캐스트"
+        "title": "플랜2+ 낭독 캐스트"
       }
     ]
   },
