@@ -575,7 +575,7 @@ window.SEOYUL = {
       },
       {
         "season": "연말연시",
-        "image": "assets/firstspoon/2026-12-28_year-end-s4.jpg"
+        "image": "assets/firstspoon/2026-12-31_9839158c-a5b7-4aa5-b82d-_331b3c.png"
       }
     ]
   },
@@ -729,7 +729,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-31T16:34:28.579Z",
+  "updatedAt": "2026-12-31T16:37:50.190Z",
   "guide": {
     "items": [
       {
@@ -818,7 +818,7 @@ window.SEOYUL = {
     }
   },
   "mileage": {
-    "updatedAt": "2026-12-31T16:34:28.569Z",
+    "updatedAt": "2026-12-31T16:37:50.182Z",
     "season": {
       "id": "2027-01",
       "number": 1,
