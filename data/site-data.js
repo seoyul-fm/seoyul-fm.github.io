@@ -721,7 +721,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-30T21:28:26.839Z",
+  "updatedAt": "2026-12-31T03:35:00.000Z",
   "guide": {
     "items": [
       {
@@ -1269,8 +1269,8 @@ window.SEOYUL = {
         "type": "캐스트",
         "title": "플랜2+ 낭독 캐스트",
         "stage": "작업 중",
-        "dueAt": "2027-01-20",
-        "dueText": "1월 20일까지"
+        "dueAt": "2027-01-31",
+        "dueText": "1월 말까지"
       },
       {
         "type": "캐스트",
@@ -1296,7 +1296,7 @@ window.SEOYUL = {
         "title": "서율로그 1월호"
       },
       {
-        "date": "2027-01-20",
+        "date": "2027-01-31",
         "type": "캐스트",
         "title": "플랜2+ 낭독 캐스트"
       },
