@@ -133,19 +133,23 @@ window.SEOYUL = {
       },
       "2027-01-10": {
         "type": "event",
-        "label": "💎 구독 방송"
+        "label": "💎 구독 방송",
+        "time": "23:00"
       },
       "2027-01-17": {
         "type": "event",
-        "label": "💎 구독 방송"
+        "label": "💎 구독 방송",
+        "time": "23:00"
       },
       "2027-01-24": {
         "type": "event",
-        "label": "💎 구독 방송"
+        "label": "💎 구독 방송",
+        "time": "23:00"
       },
       "2027-01-03": {
         "type": "event",
-        "label": "💎 구독 방송"
+        "label": "💎 구독 방송",
+        "time": "23:00"
       }
     },
     "publicUntil": "2027-01-31"
@@ -584,6 +588,10 @@ window.SEOYUL = {
       {
         "season": "연말연시",
         "image": "assets/firstspoon/2026-12-31_9839158c-a5b7-4aa5-b82d-_331b3c.png"
+      },
+      {
+        "season": "신년운세",
+        "image": "assets/firstspoon/2027-01-01_c2bedc12-d4b7-4f1e-acfa-_9143b1.jpg"
       }
     ]
   },
@@ -741,7 +749,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2027-01-01T16:35:11.185Z",
+  "updatedAt": "2027-01-01T16:57:33.212Z",
   "guide": {
     "items": [
       {
@@ -830,7 +838,7 @@ window.SEOYUL = {
     }
   },
   "mileage": {
-    "updatedAt": "2027-01-01T16:35:11.176Z",
+    "updatedAt": "2027-01-01T16:57:33.205Z",
     "season": {
       "id": "2027-01",
       "number": 1,
