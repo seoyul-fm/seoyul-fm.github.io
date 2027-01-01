@@ -133,19 +133,19 @@ window.SEOYUL = {
       },
       "2027-01-10": {
         "type": "event",
-        "label": "🎨 구독 작업방"
+        "label": "💎 구독 방송"
       },
       "2027-01-17": {
         "type": "event",
-        "label": "🎨 구독 작업방"
+        "label": "💎 구독 방송"
       },
       "2027-01-24": {
         "type": "event",
-        "label": "🎨 구독 작업방"
+        "label": "💎 구독 방송"
       },
       "2027-01-03": {
         "type": "event",
-        "label": "🎨 구독 작업방"
+        "label": "💎 구독 방송"
       }
     },
     "publicUntil": "2027-01-31"
@@ -733,7 +733,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-31T17:04:30.345Z",
+  "updatedAt": "2026-12-31T17:31:42.969Z",
   "guide": {
     "items": [
       {
@@ -822,7 +822,7 @@ window.SEOYUL = {
     }
   },
   "mileage": {
-    "updatedAt": "2026-12-31T17:04:30.337Z",
+    "updatedAt": "2026-12-31T17:31:42.961Z",
     "season": {
       "id": "2027-01",
       "number": 1,
