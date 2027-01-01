@@ -35,6 +35,7 @@
   .lead{font-size:16px;font-weight:700;color:var(--purple-deep)}
   .note{color:var(--muted);font-size:13.5px;margin-top:2px}
   .banner{margin-top:16px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card2);color:var(--purple-deep)}
+  .banner.pre{white-space:pre-line;word-break:keep-all;text-align:center;line-height:1.7;font-weight:700;background:#fdeff3;border-color:#f3cfdb;color:#98405f}
   .banner.full{background:#eaf7f8;border-color:#c9e9ec;color:#2b7f87}
   form{margin-top:18px}
   fieldset{border:0;min-width:0}
@@ -107,6 +108,9 @@
   </section>
   <footer>© 서율 · 스푼 라디오 · <a href="./">서율 라디오 홈</a></footer>
 </main>
+<script>
+  document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
+</script>
 <script src="./req-config.js"></script>
 <script>
 (function () {
@@ -114,6 +118,8 @@
   var TXT = {
     prep: '편지함을 준비하고 있어요.',
     closed: '지금은 편지를 받지 않아요. 방송 중에 다시 와 주세요 🌙',
+    pre: function (day, theme) { return '📅 ' + day + ' 신청곡 테마' + (theme ? '\n"' + theme + '"' : ''); },
+    donePre: function (day) { return '✅ 잘 전달됐어요! ' + day + ' 방송에서 만나요 🎧'; },
     full: '오늘 일반 신청곡 자리가 다 찼어요. 보내 주시면 DJ가 확인해요. 사연은 언제든 좋아요.',
     nick: "닉네임을 넣어 주세요. 이름 없이 보내려면 아래 '익명으로 보내기'를 눌러 주세요.",
     empty: '신청곡이나 사연 중 하나는 써 주세요.',
@@ -137,6 +143,19 @@
   var sending = false;
   var closed = false;
   var timer = null;
+  var preOn = false;     // 방송 전 미리 받는 중
+
+  // 미리 받기: HOME 홈 공지에 신청곡 테마와 방송 날짜가 올라가 있고, 그 날짜가 오늘(한국)부터 max 일 안일 때만
+  function preInfo(max) {
+    var rt = ((window.SEOYUL || {}).homeNote || {}).requestTheme || {};
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(rt.show === true && typeof rt.date === 'string' ? rt.date : '');
+    if (!m) return null;
+    var at = Date.UTC(+m[1], m[2] - 1, +m[3]);
+    var left = at / 86400000 - Math.floor((Date.now() + 32400000) / 86400000);
+    if (!(left >= 0 && left <= max)) return null;
+    return { date: rt.date, day: +m[2] + '/' + +m[3] + '(' + '일월화수목금토'.charAt(new Date(at).getUTCDay()) + ')', theme: String(rt.text || '').trim() };
+  }
+  var pre = preInfo(14);
 
   function showBanner(kind) {
     if (!kind) { banner.hidden = true; banner.textContent = ''; banner.className = 'banner'; return; }
@@ -236,6 +255,7 @@
       story: t,
       website: $('website').value
     };
+    if (pre) payload.pre = pre.date; // 방송 전이면 이 방송 편지로 모아 둬요(방송 중이면 중계가 무시)
     sending = true;
     send.disabled = true;
     msg.textContent = '';
@@ -249,7 +269,7 @@
         reqId = null;
         markSent();
         song.value = ''; story.value = '';
-        doneText.textContent = s ? TXT.doneSong : TXT.doneStory;
+        doneText.textContent = preOn ? TXT.donePre(pre.day) : s ? TXT.doneSong : TXT.doneStory;
         form.hidden = true;
         done.hidden = false;
         startCool();
@@ -289,7 +309,14 @@
     .then(function (r) { return r.json(); })
     .then(function (res) {
       if (!res || res.ok !== true || closed) return;
-      if (res.state === 'closed') setClosed();
+      if (res.state === 'closed') {
+        if (pre && res.pre) { // 중계가 미리 받기를 아는 버전일 때만
+          preOn = true;
+          banner.className = 'banner pre';
+          banner.textContent = TXT.pre(pre.day, pre.theme);
+          banner.hidden = false;
+        } else setClosed();
+      }
       else if (res.state === 'full') showBanner('full');
     })
     .catch(function () { /* 상태를 못 받아도 편지함은 열어 둬요 */ });

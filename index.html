@@ -17,6 +17,9 @@
   .hn-long{padding-top:8px;border-top:1px dashed #ddd4f1}
   .hn-long-foot{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
   .hn-note{flex:1 1 100%;min-width:0;font-size:10px;line-height:1.45;font-weight:600;letter-spacing:-.04em;color:#756e8c;white-space:nowrap}
+  /* 신청곡 테마: 첫 줄 = 날짜 머리말, 둘째 줄 = 테마 + 신청하기 → */
+  .hn-req-line{flex:1 1 100%;display:flex;align-items:center;gap:10px;min-width:0}
+  .hn-req-line .hn-v{flex:1 1 auto;min-width:0}
   .hn-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
   .hn-link{flex:none;flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--purple-deep);background:#fff;border:1px solid #d7cdf0;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
   .hn-example{flex:none;flex-shrink:0;display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--purple-deep);background:#f5f0ff;border:1px dashed #b9a8e6;white-space:nowrap;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
@@ -207,8 +210,15 @@ document.write('<script src="./data/updates.js?v=' + Date.now() + '"><\/script>'
       rows.push(r);
     }
     if (on(data.requestTheme) && str(data.requestTheme.text)) {
-      const r = el('hn-row hn-theme', 'div');
-      r.append(el('hn-k', 'span', '신청곡 테마'), el('hn-v', 'span', '"' + str(data.requestTheme.text) + '"'));
+      // 방송 날짜를 골랐으면 머리말이 '📅 1/4(월) 신청곡 테마'. 오른쪽 '신청하기 →' = 편지함
+      const r = el('hn-row hn-theme hn-req', 'div');
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str(data.requestTheme.date));
+      const day = m ? `📅 ${+m[2]}/${+m[3]}(${'일월화수목금토'[new Date(Date.UTC(+m[1], m[2] - 1, +m[3])).getUTCDay()]}) ` : '';
+      const go = el('hn-link', 'a', '신청하기 →');
+      go.href = 'req.html'; go.dataset.track = 'home-request';
+      const line = el('hn-req-line', 'div');
+      line.append(el('hn-v', 'span', '"' + str(data.requestTheme.text) + '"'), go);
+      r.append(el('hn-k', 'span', day + '신청곡 테마'), line);
       rows.push(r);
     }
     if (on(data.event) && str(data.event.text)) {
