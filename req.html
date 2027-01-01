@@ -35,7 +35,7 @@
   .lead{font-size:16px;font-weight:700;color:var(--purple-deep)}
   .note{color:var(--muted);font-size:13.5px;margin-top:2px}
   .banner{margin-top:16px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card2);color:var(--purple-deep)}
-  .banner.pre{background:#fdeff3;border-color:#f3cfdb;color:#98405f}
+  .banner.pre{white-space:pre-line;word-break:keep-all;text-align:center;line-height:1.7;font-weight:700;background:#fdeff3;border-color:#f3cfdb;color:#98405f}
   .banner.full{background:#eaf7f8;border-color:#c9e9ec;color:#2b7f87}
   form{margin-top:18px}
   fieldset{border:0;min-width:0}
@@ -118,7 +118,7 @@
   var TXT = {
     prep: '편지함을 준비하고 있어요.',
     closed: '지금은 편지를 받지 않아요. 방송 중에 다시 와 주세요 🌙',
-    pre: function (day, theme) { return '💌 ' + day + ' 방송 편지를 미리 받고 있어요.' + (theme ? ' 신청곡 테마는 "' + theme + '"예요.' : ''); },
+    pre: function (day, theme) { return '📅 ' + day + ' 신청곡 테마' + (theme ? '\n"' + theme + '"' : ''); },
     donePre: function (day) { return '✅ 잘 전달됐어요! ' + day + ' 방송에서 만나요 🎧'; },
     full: '오늘 일반 신청곡 자리가 다 찼어요. 보내 주시면 DJ가 확인해요. 사연은 언제든 좋아요.',
     nick: "닉네임을 넣어 주세요. 이름 없이 보내려면 아래 '익명으로 보내기'를 눌러 주세요.",
