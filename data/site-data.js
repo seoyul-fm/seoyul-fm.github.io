@@ -15,8 +15,8 @@ window.SEOYUL = {
       "text": ""
     },
     "requestTheme": {
-      "show": false,
-      "text": "올 한 해 유독 자주 들은, 나의 2026 최애곡"
+      "show": true,
+      "text": "2027년 첫 월요병과 함께할 노래"
     },
     "event": {
       "show": false,
