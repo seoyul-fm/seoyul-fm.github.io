@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=17">
+<link rel="stylesheet" href="./site.css?v=18">
 <style>
   /* HOME 히어로 · 오늘 방송 한 줄 아래 작은 공지 (2026-12-27): data/site-data.js 의 homeNote 를 읽어 그려요. index.html 안에만 두는 작은 규칙이에요. */
   .home-note{margin:12px 0 0;max-width:460px;padding:11px 14px 12px;border-radius:14px;background:rgba(255,255,255,.58);border:1.5px solid #9f86e0;box-shadow:0 8px 22px rgba(90,70,140,.07);display:flex;flex-direction:column;gap:6px;text-align:left}
@@ -55,7 +55,7 @@
   }
 </style>
 </head>
-<!-- 🏠 HOME: 첫 화면(스푼 프로필 · 서율로그 버튼) · 오늘 방송 한 줄 · 처음 온 분 카드(한 번만) · 스케줄 · 기록(오늘의 MVP · 첫 스푼의 주인공) · 제작 공방(공개했을 때만) · 아카이브.
+<!-- 🏠 HOME: 첫 화면(스푼 프로필 · 서율로그 · 편지함 버튼) · 오늘 방송 한 줄 · 처음 온 분 카드(한 번만) · 스케줄 · 기록(오늘의 MVP · 첫 스푼의 주인공) · 제작 공방(공개했을 때만) · 아카이브.
      구독 플랜은 처음 오셨나요?의 구독 문을 누르면 뜨는 창에 있어요. 다른 것은 각자 페이지(site.js 의 NAV) -->
 <body data-page="home">
 
@@ -74,6 +74,7 @@
         <span class="cta-pair">
           <a class="btn o" id="heroSpoonLink" href="https://www.spooncast.net/kr/channel/5894715/tab/home" target="_blank" rel="noopener" data-track="hero-spoon">스푼 프로필</a>
           <a class="btn o" id="heroLogLink" href="https://maily.so/seoyullog" target="_blank" rel="noopener" data-track="hero-log">🪶 서율로그</a>
+          <a class="btn o" id="heroLetterLink" href="req.html" data-track="hero-letter">📮 편지함</a>
         </span>
       </div>
     </div>
@@ -187,7 +188,7 @@
   document.write('<script src="./data/site-data.js?v=' + Date.now() + '"><\/script>');
 document.write('<script src="./data/updates.js?v=' + Date.now() + '"><\/script>');
 </script>
-<script src="./site.js?v=17"></script>
+<script src="./site.js?v=18"></script>
 <script>
   // ===== 오늘 방송 한 줄 아래 작은 공지 (HOME #homeNote) =====
   // data/site-data.js 의 homeNote 를 읽어 show 가 true 인 블록만 그려요. 모두 false 거나 내용이 없으면 숨김 그대로 둬요.

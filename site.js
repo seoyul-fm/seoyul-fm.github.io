@@ -66,7 +66,8 @@
     if (tab) tab.innerHTML = tabs.map(n => `<a ${attrs(n, 'tab')}><span class="ti" aria-hidden="true">${n.emo}</span><span class="tl">${n.short || n.label}</span></a>`).join('')
       + `<button type="button" class="tab-more" id="tabMore" data-pages="${more.map(n => n.page).join(' ')}" aria-haspopup="dialog" aria-controls="moreSheet" data-track="tab-more"><span class="ti" aria-hidden="true">⋯</span><span class="tl">더보기</span></button>`;
     const foot = document.getElementById('footLinks');
-    if (foot) foot.innerHTML = items.map(n => `<a href="${n.href}" data-track="footer-${n.key}">${n.short || n.label}</a>`).join('');
+    if (foot) foot.innerHTML = items.map(n => `<a href="${n.href}" data-track="footer-${n.key}">${n.short || n.label}</a>`).join('')
+      + '<a href="req.html" data-track="footer-letter">📮 편지함</a>'; // 편지함은 위 메뉴에는 없고 여기와 HOME 첫 화면 버튼에만 있어요
     if (tab) {
       // 더보기: 아래에서 올라오는 작은 창. 닫기 = ✕ · 바깥 · Esc · 메뉴를 고르면
       const sheet = document.createElement('div');

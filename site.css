@@ -645,6 +645,13 @@
   /* 두 버튼도 각자 톤온톤: 스푼 프로필 = 물빛 민트, 서율로그 = 세이지 그린. 크기(.btn)는 그대로, 글자는 바탕과 대비 4.5 이상 */
   #heroSpoonLink{background:linear-gradient(120deg,#e8f6f7,#c6e9ec);border-color:#a9dbdf;color:#1d6970;box-shadow:0 6px 16px rgba(63,176,186,.12)}
   #heroLogLink{background:linear-gradient(120deg,#ecf5ef,#cfe7d8);border-color:#b2d6bf;color:#2d6845;box-shadow:0 6px 16px rgba(95,168,122,.12)}
+  /* 편지함(req.html) = 옅은 핑크. 휴대폰에서는 세 버튼이 한 줄에 들어가게 안쪽 여백만 줄여요 */
+  #heroLetterLink{background:linear-gradient(120deg,#fdf1f5,#f9dce6);border-color:#efc0d0;color:#98405f;box-shadow:0 6px 16px rgba(214,120,155,.12)}
+  @media(max-width:480px){
+    .hero .cta-pair{gap:8px}
+    .hero .cta-pair .btn{padding:12px 16px;font-size:13.5px}
+  }
+  @media(max-width:350px){.hero .cta-pair .btn{padding:12px 11px}}
 
   /* ----- 처음 오셨나요? › 더 즐기기: 구독 문(버튼) · 구독 플랜 창 ----- */
   button.door{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
