@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>📮 편지함 · 서율</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet">
+<!-- 📮 편지함: 공지 링크로 들어와 닉네임(또는 익명) + 신청곡 한 줄('가수 - 제목') · 사연 중 하나 이상을 DJ에게만 보내요.
+     보내는 곳은 req-config.js 의 Apps Script 웹 앱 주소 하나뿐이에요. site.css · site.js · site-data.js 는 안 써요(혼자 서는 페이지).
+     보내는 모양 { action:'submit', id, nick, anon, song, story, website } — 칸의 회색 예시 글(placeholder)은 값이 아니라서 안 보내져요. -->
+<style>
+  :root{
+    --bg:#f7f5fb; --card:#ffffff; --card2:#f3f0fa;
+    --line:#e8e3f1; --ink:#322d3f; --muted:#8c86a0;
+    --purple:#8b6fd1; --purple-deep:#6f54bd; --green:#5fa87a; --mint:#3fb0ba; --err:#b4506a;
+    --sans:'Noto Sans KR',sans-serif; --title:'Gowun Batang',serif; --mono:'Song Myung',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:hidden}
+  body{font-family:var(--sans);color:var(--ink);line-height:1.65;word-break:keep-all;min-height:100vh;
+    background-color:#e9e8f8;
+    background-image:radial-gradient(520px 320px at 88% -6%,rgba(139,111,209,.16),transparent),
+                     radial-gradient(520px 360px at 4% 96%,rgba(63,176,186,.14),transparent),
+                     linear-gradient(180deg,#f7f7fe 0,#eeeefb 55%,#e2e9f5 100%);
+    background-repeat:no-repeat;background-attachment:fixed;
+    padding:28px 16px 32px;display:flex;flex-direction:column;align-items:center}
+  a{color:inherit}
+  .wrap{width:100%;max-width:520px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(90,70,140,.08);padding:26px 20px 22px}
+  .label{font-family:var(--mono);display:inline-block;font-size:15px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+    background:linear-gradient(90deg,var(--purple),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1{font-family:var(--title);font-size:28px;font-weight:700;letter-spacing:-.01em;margin:6px 0 4px}
+  .lead{font-size:16px;font-weight:700;color:var(--purple-deep)}
+  .note{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .banner{margin-top:16px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card2);color:var(--purple-deep)}
+  .banner.full{background:#eaf7f8;border-color:#c9e9ec;color:#2b7f87}
+  form{margin-top:18px}
+  fieldset{border:0;min-width:0}
+  .row{margin-bottom:14px}
+  .row label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+  .row .opt{color:var(--muted);font-weight:500}
+  .row .req{color:var(--purple)}
+  input[type=text],textarea{display:block;width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:#fcfbfe;
+    border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
+  textarea{resize:vertical;min-height:96px;line-height:1.5}
+  input[type=text]::placeholder,textarea::placeholder{color:#bdb7cc;opacity:1}
+  input[type=text]:focus,textarea:focus{border-color:#c6b5ec;box-shadow:0 0 0 3px rgba(139,111,209,.14);background:#fff}
+  input[type=text]:disabled{background:#f1eff6;color:var(--muted);cursor:not-allowed}
+  input[type=text]:disabled::placeholder{color:#cfcadb}
+  [aria-invalid=true]{border-color:#e3a3b4 !important;box-shadow:0 0 0 3px rgba(180,80,106,.10) !important}
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin:2px 0 14px;cursor:pointer;width:max-content;max-width:100%}
+  .check input{width:18px;height:18px;accent-color:var(--purple)}
+  .both{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  .btn{display:block;width:100%;padding:14px 20px;border-radius:30px;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;color:#fff;
+    background:linear-gradient(120deg,var(--purple),var(--mint))}
+  .btn:disabled{cursor:default;background:linear-gradient(120deg,#cfc4ea,#b5dfe3)}
+  .msg{min-height:1.4em;margin-top:10px;font-size:14px;color:var(--err);text-align:center}
+  .done{margin-top:18px;padding:22px 18px;border-radius:16px;background:#ecf7f0;border:1px solid #cbe8d5;text-align:center}
+  .done p{font-size:16px;font-weight:700;color:#3f8a5c;margin-bottom:14px}
+  .done .btn{background:linear-gradient(120deg,var(--green),var(--mint))}
+  .done .btn:disabled{background:linear-gradient(120deg,#b9dcc6,#b5dfe3)}
+  footer{margin-top:18px;text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:var(--purple-deep);text-decoration:underline;text-underline-offset:3px}
+  [hidden]{display:none !important}
+  @media (min-width:560px){ .card{padding:32px 30px 26px} h1{font-size:32px} body{padding-top:48px} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card">
+    <div class="label">Letter Box</div>
+    <h1>📮 편지함</h1>
+    <p class="lead">신청곡 or 사연 보내기</p>
+    <p class="note">보낸 편지는 채팅에 안 나오고 DJ만 봐요.</p>
+    <div class="banner" id="banner" role="status" hidden></div>
+    <form id="form" novalidate autocomplete="off">
+      <fieldset id="fields">
+        <div class="row">
+          <label for="nick">닉네임 <span class="req" id="nickReq">*</span><span class="opt" id="nickAnon" hidden>(익명으로 보내요)</span></label>
+          <input type="text" id="nick" name="nick" maxlength="20" placeholder="서 율">
+        </div>
+        <div class="row">
+          <label for="song">신청곡 <span class="opt">(선택 · 가수 - 제목)</span></label>
+          <input type="text" id="song" name="song" maxlength="80" placeholder="아이유 - Love wins all">
+        </div>
+        <div class="row">
+          <label for="story">사연 <span class="opt">(선택)</span></label>
+          <textarea id="story" name="story" maxlength="300" rows="4" placeholder="요즘 퇴근길마다 이 노래만 들어요. 오늘 하루 수고한 나한테 주는 선물로 신청해요 🎧"></textarea>
+        </div>
+        <label class="check"><input type="checkbox" id="anon" name="anon"> 익명으로 보내기</label>
+        <p class="both">신청곡 · 사연 중 하나만 써도 돼요.</p>
+        <div class="hp" aria-hidden="true">
+          <label for="website">website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn" id="send">보내기</button>
+      </fieldset>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+    <div class="done" id="done" hidden>
+      <p id="doneText"></p>
+      <button type="button" class="btn" id="again">하나 더 보내기</button>
+    </div>
+  </section>
+  <footer>© 서율 · 스푼 라디오 · <a href="./">서율 라디오 홈</a></footer>
+</main>
+<script src="./req-config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var TXT = {
+    prep: '편지함을 준비하고 있어요.',
+    closed: '지금은 편지를 받지 않아요. 방송 중에 다시 와 주세요 🌙',
+    full: '오늘 일반 신청곡 자리가 다 찼어요. 보내 주시면 DJ가 확인해요. 사연은 언제든 좋아요.',
+    nick: "닉네임을 넣어 주세요. 이름 없이 보내려면 아래 '익명으로 보내기'를 눌러 주세요.",
+    empty: '신청곡이나 사연 중 하나는 써 주세요.',
+    busy: '지금 편지가 많아요. 잠시 후 다시 보내 주세요.',
+    net: '전송이 안 됐을 수 있어요. 다시 보내도 한 번만 접수돼요.',
+    doneSong: '✅ 신청곡이 전달됐어요! 방송에서 만나요 🎧',
+    doneStory: '💌 사연이 전달됐어요! 고마워요 🌙',
+    send: '보내기',
+    again: '하나 더 보내기',
+    wait: function (n) { return '잠시 후 다시 보낼 수 있어요 (' + n + '초)'; }
+  };
+  var COOL_MS = 60000;
+  var KEY = 'seoyul.req.lastAt';
+  var cfg = window.SEOYUL_REQUEST || {};
+  var relayUrl = typeof cfg.relayUrl === 'string' ? cfg.relayUrl.trim() : '';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), fields = $('fields'), banner = $('banner'), msg = $('msg'), send = $('send');
+  var done = $('done'), doneText = $('doneText'), again = $('again'), anon = $('anon');
+  var nick = $('nick'), song = $('song'), story = $('story'), nickReq = $('nickReq'), nickAnon = $('nickAnon');
+  var reqId = null;      // 성공할 때까지 같은 번호 → 다시 보내도 한 번만 접수
+  var sending = false;
+  var closed = false;
+  var timer = null;
+
+  function showBanner(kind) {
+    if (!kind) { banner.hidden = true; banner.textContent = ''; banner.className = 'banner'; return; }
+    banner.className = 'banner ' + kind;
+    banner.textContent = TXT[kind];
+    banner.hidden = false;
+  }
+  function setClosed() {
+    closed = true;
+    showBanner('closed');
+    form.hidden = true;
+    done.hidden = true;
+  }
+  function lastAt() {
+    try { var v = Number(window.localStorage.getItem(KEY)); return isFinite(v) ? v : 0; } catch (e) { return 0; }
+  }
+  function markSent() {
+    try { window.localStorage.setItem(KEY, String(Date.now())); } catch (e) { /* 저장 못 해도 괜찮아요 */ }
+  }
+  function coolLeft() {
+    var left = lastAt() + COOL_MS - Date.now();
+    if (left > COOL_MS) left = COOL_MS;   // 기기 시계가 바뀐 경우
+    return left > 0 ? Math.ceil(left / 1000) : 0;
+  }
+  function tick() {
+    var n = coolLeft();
+    if (n > 0) {
+      again.disabled = true; again.textContent = TXT.wait(n);
+      if (!sending) { send.disabled = true; send.textContent = TXT.wait(n); }
+      return;
+    }
+    clearInterval(timer); timer = null;
+    again.disabled = false; again.textContent = TXT.again;
+    if (!sending && relayUrl) { send.disabled = false; send.textContent = TXT.send; }
+  }
+  function startCool() {
+    if (timer) clearInterval(timer);
+    tick();
+    if (coolLeft() > 0) timer = setInterval(tick, 1000);
+  }
+  function newId() {
+    var hex = '';
+    try {
+      var b = new Uint8Array(4);
+      window.crypto.getRandomValues(b);
+      for (var i = 0; i < b.length; i++) hex += ('0' + b[i].toString(16)).slice(-2);
+    } catch (e) {
+      for (var j = 0; j < 8; j++) hex += Math.floor(Math.random() * 16).toString(16);
+    }
+    return Date.now().toString(36) + hex;
+  }
+  // 틀린 칸 표시(빨간 테두리) · 지우기
+  function mark(els) {
+    [nick, song, story].forEach(function (e) { e.removeAttribute('aria-invalid'); });
+    for (var i = 0; i < els.length; i++) els[i].setAttribute('aria-invalid', 'true');
+  }
+  function fail(text, els) {
+    msg.textContent = text;
+    mark(els);
+    if (els.length) els[0].focus();
+  }
+  [nick, song, story].forEach(function (e) {
+    e.addEventListener('input', function () {
+      if (!e.hasAttribute('aria-invalid')) return;
+      mark([]);
+      msg.textContent = '';
+    });
+  });
+
+  // 익명: 닉네임 칸을 잠그고(안 보냄) 꼭 넣지 않아도 돼요
+  function syncAnon() {
+    var on = anon.checked;
+    nick.disabled = on;
+    nickReq.hidden = on;
+    nickAnon.hidden = !on;
+    if (on && nick.hasAttribute('aria-invalid')) { mark([]); msg.textContent = ''; }
+  }
+  anon.addEventListener('change', syncAnon);
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending || closed || !relayUrl || coolLeft() > 0) return;
+    var isAnon = anon.checked;
+    var n = isAnon ? '' : nick.value.trim();
+    var s = song.value.trim();
+    var t = story.value.trim();
+    if (!isAnon && !n) { fail(TXT.nick, [nick]); return; }
+    if (!s && !t) { fail(TXT.empty, [song, story]); return; }
+    mark([]);
+    if (!reqId) reqId = newId();
+    var payload = {
+      action: 'submit',
+      id: reqId,
+      nick: n,
+      anon: isAnon,
+      song: s,
+      story: t,
+      website: $('website').value
+    };
+    sending = true;
+    send.disabled = true;
+    msg.textContent = '';
+    fetch(relayUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      sending = false;
+      if (res && res.ok === true) {
+        reqId = null;
+        markSent();
+        song.value = ''; story.value = '';
+        doneText.textContent = s ? TXT.doneSong : TXT.doneStory;
+        form.hidden = true;
+        done.hidden = false;
+        startCool();
+        return;
+      }
+      var code = res && res.code;
+      if (code === 'closed') { setClosed(); return; }
+      send.disabled = false;
+      if (code === 'busy') msg.textContent = TXT.busy;
+      else if (code === 'nick') fail(TXT.nick, [nick]);
+      else if (code === 'invalid') fail(TXT.empty, [song, story]);
+      else msg.textContent = TXT.net;
+    }).catch(function () {
+      sending = false;
+      send.disabled = false;
+      msg.textContent = TXT.net;
+    });
+  });
+
+  again.addEventListener('click', function () {
+    if (coolLeft() > 0) return;
+    done.hidden = true;
+    form.hidden = false;
+    msg.textContent = '';
+    song.focus();
+  });
+
+  syncAnon();
+  if (!relayUrl) {
+    showBanner('prep');
+    fields.disabled = true;
+    return;
+  }
+  startCool();
+  // 지금 받는 중인지(open · full · closed)만 물어봐요. 실패하면 그냥 열어 둬요.
+  fetch(relayUrl + (relayUrl.indexOf('?') < 0 ? '?' : '&') + 'action=status', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res || res.ok !== true || closed) return;
+      if (res.state === 'closed') setClosed();
+      else if (res.state === 'full') showBanner('full');
+    })
+    .catch(function () { /* 상태를 못 받아도 편지함은 열어 둬요 */ });
+})();
+</script>
+</body>
+</html>
