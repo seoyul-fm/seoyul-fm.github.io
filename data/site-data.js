@@ -16,7 +16,8 @@ window.SEOYUL = {
     },
     "requestTheme": {
       "show": true,
-      "text": "2027년 첫 월요병과 함께할 노래"
+      "text": "2027년 첫 월요병과 함께할 노래",
+      "date": "2027-01-04"
     },
     "event": {
       "show": false,
@@ -749,7 +750,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2027-01-01T16:57:33.212Z",
+  "updatedAt": "2027-01-01T17:51:01.635Z",
   "guide": {
     "items": [
       {
@@ -838,7 +839,7 @@ window.SEOYUL = {
     }
   },
   "mileage": {
-    "updatedAt": "2027-01-01T16:57:33.205Z",
+    "updatedAt": "2027-01-01T17:51:01.628Z",
     "season": {
       "id": "2027-01",
       "number": 1,
