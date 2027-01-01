@@ -452,7 +452,9 @@ window.SEOYUL = {
         "note": "27년에는 꿈수니도 나도 더 잘될거양 🐑"
       },
       "2027-01-01": {
-        "name": "서 동 주"
+        "name": "서 동 주",
+        "tag": "내 마법사",
+        "note": "27년에도 함께할 우리는 분명 행운가득일거야, 올해도 잘 부탁해요 동주 - 🍀"
       }
     },
     "heart": {
@@ -739,7 +741,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2027-01-01T16:18:04.397Z",
+  "updatedAt": "2027-01-01T16:35:11.185Z",
   "guide": {
     "items": [
       {
@@ -824,12 +826,11 @@ window.SEOYUL = {
   },
   "mvpAuto": {
     "2027-01-01": {
-      "spoon": "d87684d23916b5ac",
       "heart": "100f49f214eaef33"
     }
   },
   "mileage": {
-    "updatedAt": "2027-01-01T16:18:04.382Z",
+    "updatedAt": "2027-01-01T16:35:11.176Z",
     "season": {
       "id": "2027-01",
       "number": 1,
