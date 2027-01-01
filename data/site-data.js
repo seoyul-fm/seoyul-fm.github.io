@@ -450,6 +450,9 @@ window.SEOYUL = {
         "name": "썬 냠",
         "tag": "우리 꿈수니",
         "note": "27년에는 꿈수니도 나도 더 잘될거양 🐑"
+      },
+      "2027-01-01": {
+        "name": "서 동 주"
       }
     },
     "heart": {
@@ -552,6 +555,9 @@ window.SEOYUL = {
       },
       "2026-12-31": {
         "name": "✿𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩"
+      },
+      "2027-01-01": {
+        "status": "none"
       }
     }
   },
@@ -733,7 +739,7 @@ window.SEOYUL = {
       "url": "https://maily.so/seoyullog"
     }
   ],
-  "updatedAt": "2026-12-31T17:31:42.969Z",
+  "updatedAt": "2027-01-01T16:18:04.397Z",
   "guide": {
     "items": [
       {
@@ -817,12 +823,13 @@ window.SEOYUL = {
     "botGuide": "e33adc6f89d1d411"
   },
   "mvpAuto": {
-    "2026-12-31": {
-      "heart": "0c35fba4572d26ee"
+    "2027-01-01": {
+      "spoon": "d87684d23916b5ac",
+      "heart": "100f49f214eaef33"
     }
   },
   "mileage": {
-    "updatedAt": "2026-12-31T17:31:42.961Z",
+    "updatedAt": "2027-01-01T16:18:04.382Z",
     "season": {
       "id": "2027-01",
       "number": 1,
@@ -880,8 +887,98 @@ window.SEOYUL = {
         "image": ""
       }
     ],
-    "ranking": [],
-    "lookup": {},
+    "ranking": [
+      {
+        "nickname": "서 동 주",
+        "points": 999,
+        "tier": "first"
+      },
+      {
+        "nickname": "썬 냠",
+        "points": 712,
+        "tier": "first"
+      },
+      {
+        "nickname": "ᴄʜɪɴ",
+        "points": 538,
+        "tier": "first"
+      },
+      {
+        "nickname": "✿𓈒 𝙨𝙪𝙞𝙩𝙛𝙞𝙩",
+        "points": 377,
+        "tier": "first"
+      },
+      {
+        "nickname": "⠋ 장 미ꅠ ⣠🎂-⁶",
+        "points": 370,
+        "tier": "first"
+      }
+    ],
+    "lookup": {
+      "5e13eb9fd33daa84f84309a8b722d189b9e268faa674c0692ad3ff366e7fde1a": [
+        {
+          "tier": "first",
+          "points": 377,
+          "remaining": 623,
+          "streak": 17,
+          "rank": 4
+        }
+      ],
+      "1571a8406a0eaece47e89521fce242abd36e0ac2081061be2b51ca92a6cded25": [
+        {
+          "tier": "first",
+          "points": 999,
+          "remaining": 1,
+          "streak": 1,
+          "rank": 1
+        }
+      ],
+      "53a17036797974d37fceb2d7d1de25b2ac03e930ace7eecd9ae321a647c2282e": [
+        {
+          "tier": "first",
+          "points": 538,
+          "remaining": 462,
+          "streak": 17,
+          "rank": 3
+        }
+      ],
+      "cd8691f669d9691c562d37fd539739527497219c2e966627602a6afced159b73": [
+        {
+          "tier": "first",
+          "points": 370,
+          "remaining": 630,
+          "streak": 13,
+          "rank": 5
+        }
+      ],
+      "001fdc0c04cdff42067a4c9498826bd0bb81c453e8b4bfd7d6018e2e2f81b0e1": [
+        {
+          "tier": "first",
+          "points": 712,
+          "remaining": 288,
+          "streak": 14,
+          "rank": 2
+        }
+      ],
+      "951faf5cc1ed69540943ccb76466dfbb34047c7d6eec6a81942db91013e55bf4": [
+        {
+          "tier": "first",
+          "points": 256,
+          "remaining": 744,
+          "streak": 6,
+          "rank": 6
+        }
+      ],
+      "b6aaaa0b0067e6bd02b5f7f2c1be720ab1ec45282b3d0de5968c42ca98a27a0f": [
+        {
+          "tier": "first",
+          "points": 97,
+          "remaining": 903,
+          "streak": 1,
+          "rank": 7
+        }
+      ]
+    },
     "rules": {
       "enabled": true,
       "listenPerMinute": 1,
